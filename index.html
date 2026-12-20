@@ -552,19 +552,20 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div><label id="labA">First team name</label><input id="teamA" value="" placeholder="Example: GCL" maxlength="28"></div>
 <div><label id="labB">Second team name</label><input id="teamB" value="" placeholder="Example: JCL" maxlength="28"></div>
 <div><label id="labOvers">Overs per innings</label><select id="maxOvers"><option value="1">1 over</option><option value="5">5 overs</option><option value="10">10 overs</option><option value="15">15 overs</option><option value="20">20 overs</option><option value="25">25 overs</option><option value="30">30 overs</option><option value="40">40 overs</option><option value="50">50 overs</option><option value="custom">Choose manually</option></select><input id="customOvers" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter overs (1–100)" class="hidden" style="margin-top:8px"></div>
-<div><label for="maxOversPerBowler">Maximum overs per bowler</label><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"><small class="muted">A bowler cannot exceed this limit.</small></div>
+<div class="bowler-limit-cell"><details class="bowler-limit-details"><summary>Maximum overs per bowler</summary><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"><small class="muted">A bowler cannot exceed this limit.</small></details></div>
 <div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select><small class="muted">Choose how many overs the powerplay will last.</small></div>
  <div><label for="playerCount">Players per team</label><select id="playerCount"><option value="11" selected>11 players (standard)</option><option value="manual">Select manually</option></select><select id="manualPlayerCount" class="hidden" style="margin-top:8px"><option value="1">1 players</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div>
 <div><label id="labMatch">Match / tournament</label><input id="matchName" value="JCL T20 Match" maxlength="45"></div>
 <div><label for="matchCountry">Match country</label><select id="matchCountry"><option value="India" selected>India</option><option value="Other">Other country</option></select></div>
 <div><label for="matchState">State / region</label><input id="matchState" value="Punjab" placeholder="Example: Punjab" maxlength="35"></div>
 <div><label for="matchCity">City / ground (optional)</label><input id="matchCity" value="" placeholder="Example: Jalandhar" maxlength="45"></div>
+<div class="setup-extra-cell"><button type="button" class="btn soft" id="extraSetupBtn">Extra Options ⚙</button></div>
 <div class="hidden"><label id="labStriker">Opening striker</label><input id="strikerName" value="" placeholder="Example: Love" maxlength="24"></div>
 <div class="hidden"><label id="labNon">Non-striker</label><input id="nonName" value="" placeholder="Example: Gurpreet" maxlength="24"></div>
 <div class="hidden"><label id="labBowler">Opening bowler</label><input id="bowlerName" value="" placeholder="Example: Aditya" maxlength="24"></div>
 
 </div>
-<div class="rowbtn" style="margin-top:10px"><button type="button" class="btn soft" id="extraSetupBtn">Extra Options ⚙</button></div>
+
  <div class="setup-start-wrap"><button class="btn green setup-start" id="startBtn">START NEW MATCH</button></div>
 </section>
 <section class="card overlay-wrap wide">
@@ -1178,6 +1179,168 @@ body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{
 }
 body.theme-grey-black.match-live .scorecard .runbtn[data-run="4"]{background:#087d62!important}
 body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{background:#6530c8!important}
+
+</style>
+<style>
+
+/* JCL compact professional header and green-white consistency */
+body.theme-green-white header{
+  background:#087d62!important;
+  border-bottom:1px solid #066a53!important;
+  color:#fff!important;
+}
+body.theme-green-white header .brand h1,
+body.theme-green-white header .tag{color:#fff!important}
+body.theme-green-white .btn.green,
+body.theme-green-white .btn.soft,
+body.theme-green-white #googleSignInBtn,
+body.theme-green-white #signOutBtn,
+body.theme-green-white #homeBack,
+body.theme-green-white #extraSetupBtn,
+body.theme-green-white #startBtn,
+body.theme-green-white .setup-start{
+  background:#087d62!important;color:#fff!important;border-color:#066a53!important;
+}
+body.theme-green-white #googleSignInArea .home-action{
+  background:#087d62!important;color:#fff!important;border-color:#066a53!important;
+}
+body.theme-green-white #homePanel .home-card{
+  background:#fff!important;color:#1d2832!important;border-color:#d5e6dc!important;
+}
+body.theme-green-white #homePanel .guide-step{
+  background:#f0faf4!important;color:#20352a!important;border:1px solid #d4e9db!important;
+}
+body.theme-green-white #homePanel .guide-step b,
+body.theme-green-white #homePanel .guide-step strong,
+body.theme-green-white #homePanel h2{color:#176b3b!important}
+body.theme-green-white #homePanel #homeBack{
+  background:#087d62!important;color:#fff!important;border-color:#066a53!important;
+}
+body.theme-green-white #homePanel .home-item,
+body.theme-green-white #homePanel .home-item .btn{
+  background:#f6fbf7!important;color:#20352a!important;border-color:#d4e9db!important;
+}
+body.theme-green-white #homePanel .home-item .btn{
+  background:#087d62!important;color:#fff!important;border-color:#066a53!important;
+}
+body.theme-green-white .home-live-card{
+  background:#00a982!important;color:#fff!important;border-color:#008d6d!important;
+}
+body.theme-green-white .home-live-heading,
+body.theme-green-white .home-live-match b,
+body.theme-green-white .home-empty-live{color:#fff!important}
+body.theme-green-white .home-live-match{
+  background:#078e70!important;border-color:#57c6a9!important;color:#fff!important;
+}
+body.theme-green-white .home-live-match small{color:#e8fff7!important}
+body.theme-green-white .home-resume-btn{background:#087d62!important;color:#fff!important;border-color:#066a53!important}
+
+/* Compact header: logo + title at left, three icon-only controls at right */
+header .brand{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;min-width:0!important;
+}
+header .brand>div{flex:1 1 auto!important;min-width:0!important}
+header .brand h1{
+  font-size:clamp(14px,3.5vw,19px)!important;
+  line-height:1.12!important;white-space:nowrap!important;
+  overflow:visible!important;margin:0!important;
+}
+header .brand .tag{display:none!important}
+header .brand .logo-img{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+}
+header .brand .header-home-btn,
+header .brand .header-scoreboard-btn,
+header .brand .header-share-btn{
+  flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+  max-width:34px!important;height:34px!important;min-height:34px!important;
+  padding:3px!important;border-radius:9px!important;font-size:17px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+header .brand .header-home-btn span,
+header .brand .header-scoreboard-btn span,
+header .brand .header-share-btn span{display:none!important}
+@media(max-width:420px){
+  header{padding:8px 8px!important}
+  header .brand{gap:5px!important}
+  header .brand .logo-img{width:35px!important;height:35px!important;flex-basis:35px!important}
+  header .brand h1{font-size:14px!important;letter-spacing:-.25px!important}
+  header .brand .header-home-btn,
+  header .brand .header-scoreboard-btn,
+  header .brand .header-share-btn{
+    flex-basis:31px!important;width:31px!important;min-width:31px!important;
+    max-width:31px!important;height:31px!important;min-height:31px!important;
+    font-size:16px!important;
+  }
+}
+
+/* Fit match setup on one phone screen */
+@media(max-width:600px){
+  body:not(.match-live) main{padding:8px 10px 12px!important;margin:0 auto!important}
+  body:not(.match-live) header{padding:8px!important}
+  body:not(.match-live) .setup.card{
+    padding:12px!important;margin:0!important;border-radius:14px!important;
+  }
+  body:not(.match-live) .setup .score-head{
+    margin:0 0 8px!important;min-height:0!important;padding:0!important;
+    display:flex!important;align-items:center!important;gap:8px!important;
+  }
+  body:not(.match-live) .setup .score-head h2{font-size:17px!important;margin:0!important}
+  body:not(.match-live) .setup .score-head .btn{font-size:12px!important;padding:7px 9px!important;min-height:34px!important}
+  body:not(.match-live) .setup .grid2{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:8px 9px!important;
+  }
+  body:not(.match-live) .setup .grid2>div{min-width:0!important;margin:0!important}
+  body:not(.match-live) .setup label{font-size:11px!important;line-height:1.2!important;margin:0 0 4px!important}
+  body:not(.match-live) .setup input,
+  body:not(.match-live) .setup select{
+    min-width:0!important;width:100%!important;height:42px!important;
+    min-height:42px!important;padding:7px 9px!important;font-size:14px!important;
+    border-radius:9px!important;
+  }
+  body:not(.match-live) .setup .bowler-limit-details{
+    border:1px solid #cbd8d0;border-radius:9px;padding:0 8px;background:#fff;
+    min-height:42px;
+  }
+  body:not(.match-live) .setup .bowler-limit-details summary{
+    list-style:none;display:flex;align-items:center;min-height:40px;
+    font-size:11px;font-weight:750;color:#50645a;cursor:pointer;
+  }
+  body:not(.match-live) .setup .bowler-limit-details summary::-webkit-details-marker{display:none}
+  body:not(.match-live) .setup .bowler-limit-details summary:after{content:"⌄";margin-left:auto;font-size:16px}
+  body:not(.match-live) .setup .bowler-limit-details[open]{padding-bottom:7px}
+  body:not(.match-live) .setup .bowler-limit-details[open] summary{min-height:28px}
+  body:not(.match-live) .setup .bowler-limit-details input{height:36px!important;min-height:36px!important}
+  body:not(.match-live) .setup .bowler-limit-details small{display:block;font-size:10px;line-height:1.2;margin-top:3px}
+  body:not(.match-live) .setup-extra-cell{
+    display:flex!important;align-items:flex-end!important;min-width:0!important;
+  }
+  body:not(.match-live) #extraSetupBtn{
+    width:100%!important;min-height:42px!important;height:42px!important;
+    padding:5px 6px!important;font-size:12px!important;white-space:nowrap!important;
+    border-radius:9px!important;
+  }
+  body:not(.match-live) .setup-start-wrap{margin-top:9px!important}
+  body:not(.match-live) .setup-start{
+    min-height:48px!important;height:48px!important;font-size:16px!important;
+    padding:8px!important;border-radius:10px!important;
+  }
+  body:not(.match-live) .setup .muted{font-size:10px!important}
+}
+
+/* Green & White match setup controls */
+body.theme-green-white:not(.match-live) .setup input,
+body.theme-green-white:not(.match-live) .setup select,
+body.theme-green-white:not(.match-live) .setup .bowler-limit-details{
+  border-color:#b9dfc9!important;
+}
+body.theme-green-white:not(.match-live) .setup .score-head h2{color:#176b3b!important}
+body.theme-green-white:not(.match-live) .setup .setup-start,
+body.theme-green-white:not(.match-live) .setup #extraSetupBtn{
+  background:#087d62!important;color:#fff!important;border-color:#066a53!important;
+}
 
 </style>
 </body></html>`;

@@ -871,7 +871,52 @@ function buildPrintableScorecard(){
   .extras{margin:5px 8px;padding:6px;background:#f5f6f7;font-size:9px;line-height:1.35}
   .foot{text-align:center;color:#7a858b;font-size:8px;margin-top:7px}
   @media print{@page{size:A4 portrait;margin:8mm}html,body{width:auto;height:auto;min-height:0;overflow:visible}body{padding:0}.top,.innings-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.innings-card{break-inside:auto;page-break-inside:auto}.score-section{break-inside:avoid;page-break-inside:avoid}}
-  </style></head><body><header class="top"><div class="brand">CRICKET SCORER BY JCL<div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${escHtml(state.teams[0])} vs ${escHtml(state.teams[1])} · ${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
+  </style>
+<style>
+/* Final home-screen spacing pass: move branding upward and give action cards more height. */
+#jclHome.home-shell{min-height:calc(100svh - 24px)!important;padding:10px 10px 18px!important;align-items:stretch!important;justify-content:flex-start!important}
+#jclHome .home-card{min-height:calc(100svh - 48px)!important;justify-content:flex-start!important;gap:0!important;padding:22px 16px 26px!important}
+#jclHome .home-card>img.home-logo-img{width:76px!important;height:76px!important;margin:4px auto 8px!important}
+#jclHome .home-card h1{font-size:23px!important;margin:3px 0 5px!important;line-height:1.15!important}
+#jclHome .home-card .home-sub{font-size:14px!important;margin:2px 0 18px!important}
+#jclHome .signed-row{margin:8px 0 14px!important;min-height:48px!important}
+#jclHome .home-live-card{min-height:154px!important;padding:18px 18px!important;margin:8px 0 14px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+#jclHome .home-live-heading{font-size:15px!important;margin-bottom:11px!important;letter-spacing:1px!important}
+#jclHome .home-live-match{padding:13px 0 7px!important;gap:12px!important}
+#jclHome .home-live-match b{font-size:18px!important;line-height:1.25!important}
+#jclHome .home-live-match small{font-size:12px!important;line-height:1.35!important}
+#jclHome .home-resume-btn{min-height:46px!important;padding:8px 15px!important;font-size:14px!important}
+#jclHome .home-dashboard-grid{margin:10px 0 12px!important;gap:12px!important}
+#jclHome .home-dashboard-tile{min-height:142px!important;padding:16px!important;gap:6px!important}
+#jclHome .home-dashboard-tile .home-tile-icon{width:40px!important;height:40px!important;font-size:23px!important;margin-bottom:5px!important}
+#jclHome .home-dashboard-tile strong{font-size:18px!important;line-height:1.2!important}
+#jclHome .home-dashboard-tile small{font-size:12px!important;line-height:1.3!important}
+#jclHome .home-quick-grid{gap:9px!important;margin:0!important}
+#jclHome .home-quick-grid>.home-action{min-height:104px!important;padding:12px 5px!important;font-size:12px!important;line-height:1.3!important;border-radius:13px!important}
+@media(max-width:420px){
+ #jclHome.home-shell{padding:8px 8px 14px!important}
+ #jclHome .home-card{padding:18px 12px 22px!important;min-height:calc(100svh - 40px)!important}
+ #jclHome .home-card>img.home-logo-img{width:70px!important;height:70px!important}
+ #jclHome .home-card h1{font-size:21px!important}
+ #jclHome .home-card .home-sub{font-size:13px!important;margin-bottom:15px!important}
+ #jclHome .home-live-card{min-height:145px!important;padding:15px 12px!important}
+ #jclHome .home-live-match b{font-size:17px!important}
+ #jclHome .home-dashboard-tile{min-height:132px!important;padding:13px!important}
+ #jclHome .home-dashboard-tile strong{font-size:16px!important}
+ #jclHome .home-dashboard-tile small{font-size:11px!important}
+ #jclHome .home-quick-grid>.home-action{min-height:94px!important;font-size:11px!important;padding:10px 3px!important}
+}
+@media(max-height:720px){
+ #jclHome .home-card{padding-top:12px!important;padding-bottom:14px!important}
+ #jclHome .home-card>img.home-logo-img{width:56px!important;height:56px!important;margin-bottom:5px!important}
+ #jclHome .home-card .home-sub{margin-bottom:8px!important}
+ #jclHome .signed-row{margin:4px 0 7px!important;min-height:38px!important}
+ #jclHome .home-live-card{min-height:112px!important;padding:10px!important;margin:5px 0 8px!important}
+ #jclHome .home-dashboard-tile{min-height:102px!important}
+ #jclHome .home-quick-grid>.home-action{min-height:70px!important}
+}
+</style>
+</head><body><header class="top"><div class="brand">CRICKET SCORER BY JCL<div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${escHtml(state.teams[0])} vs ${escHtml(state.teams[1])} · ${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
   <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script></body></html>`;
 }

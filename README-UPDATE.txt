@@ -1,21 +1,18 @@
-Cricket Scorer by JCL — consolidated scoring-screen update
+Cricket Scorer by JCL – Home Screen and Resume Update
 
-Included:
-- Fixed the missing innings-label render target and added safer fallbacks for selected striker, non-striker, and bowler display.
-- Live Match home panel now displays only the latest active match.
-- Kept the JCL blue-grey header and the existing JCL scoring palette (0 white, 1/2 blue, 3 purple, 4 green, 6 purple, Custom white dashed, OUT red). The accidental Cricbuzz reference image was not used.
-- Reduced the live scoring header/player-card spacing and button sizing for a more compact single-screen layout.
-- Arranged WIDE, NO BALL, BYE, LEG BYE, PENALTY, and RETIRE in one row on mobile.
-- Renamed the existing default overlay theme label to “JCL Theme”. No additional theme artwork was created; the two new theme reference photos are still pending.
-- Preserved the previously added bowler-over limit, selectable powerplay duration, and live scorecard overlay work.
+Files:
+- index.html: compact home dashboard, latest active match only, green Live Matches card, compact three-action row, and safer resume-state restoration.
+- overlay.html: retained from the previous consolidated update.
 
-Deployment:
-1. Replace the hosted index.html and overlay.html with the files in this ZIP.
-2. Clear the browser cache / hard refresh the scoring page.
-3. Test a fresh match: enter the two opening batters and bowler, then verify all three names appear in the live scoring panel.
-4. Test the six extras buttons on the target phone width and verify the full row fits.
+Home screen changes:
+1. Live Matches displays only the newest non-completed match, ordered by CreatedAtMs.
+2. Older matches remain available through Match History.
+3. The Live Matches card is green and more compact; team names wrap rather than being clipped.
+4. Resume now validates the match ID, shows an opening state, reports the actual failure reason, and normalizes older saved-state fields before rendering.
+5. New Match and Multiple Matches remain the two main tiles.
+6. Match History, How to Go Live, and Instructions are three compact buttons below them. Their detailed content opens only after tapping.
+7. Removed the always-visible instruction paragraph and compacted the mobile home screen to reduce scrolling.
 
 Validation:
-- Inline JavaScript syntax checked with Node.js.
-- ZIP integrity checked.
-- Firebase / PRISM behavior and real-device visual fit still require a live device test.
+- Inline JavaScript syntax checked successfully.
+- Firebase account ownership, cloud data availability, and resume behavior still require a real-device test with the account that owns the match.

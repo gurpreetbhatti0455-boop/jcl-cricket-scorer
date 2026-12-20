@@ -286,12 +286,9 @@ body.match-live .scorecard>.rowbtn{padding-left:10px;padding-right:10px}
    <div class="home-dashboard-grid">
     <button id="homeNewMatch" class="home-dashboard-tile new-match-tile"><span class="home-tile-icon">🏏</span><strong>New Match</strong><small>Start scoring a new match</small></button>
     <button id="homeMultipleMatches" class="home-dashboard-tile multiple-tile"><span class="home-tile-icon">▦</span><strong>Multiple Matches</strong><small>Manage match sessions</small></button>
-    <button id="homeHistory" class="home-dashboard-tile history-tile"><span class="home-tile-icon">◷</span><strong>Match History</strong><small>Open previous scorecards</small></button>
    </div>
-   <div class="home-secondary-grid"><button id="homePrism" class="btn home-action">▶ How to Go Live (PRISM Guide)</button><button id="homeInstructions" class="btn home-action">ⓘ Instructions</button></div>
+   <div class="home-secondary-grid home-quick-grid"><button id="homeHistory" class="btn home-action">◷<br>Match History</button><button id="homePrism" class="btn home-action">▶<br>How to Go Live</button><button id="homeInstructions" class="btn home-action">ⓘ<br>Instructions</button></div>
    <p id="homeStatus" class="status" role="status"></p>
-   <div class="guide-step" style="margin-top:18px"><b>Instructions</b><br>1. Tap <b>New Match</b> to start a fresh match.<br>2. Every match gets its own unique Match ID automatically. Enter the match country, state and city/ground for the broadcast header.<br>3. Your score is saved against that same ID and appears in <b>Match History</b>.<br>4. Use <b>Match History</b> to open a previous single match, resume it, or copy its overlay link.<br>5. Use <b>Multiple Matches</b> when you want to score several matches with a shared team list. End the session to finalize its points table.<br>6. For a live stream, copy the match Overlay Link and add it in PRISM Live Studio.<br><br>Old matches are no longer shown in a separate Live Matches list. Their saved records remain in Match History.</div>
-   <a class="delete-account-link" href="delete-account.html">Delete My Account</a>
   </div>
  </div>
 </section>
@@ -1412,7 +1409,10 @@ window.__JCL_getFirebasePayload=()=>{
  return {MatchCode:jclMatchId,AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:striker.name||"",StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:non.name||"",NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
 };
 window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
- if(!saved||!saved.current)throw new Error("This match does not contain a restorable saved state.");
+ if(!saved||typeof saved!=="object"||!saved.current||typeof saved.current!=="object")throw new Error("This match does not contain a restorable saved state. Open Match History and check whether the match has synced to Firebase.");
+ // Normalize older saved matches before rendering so missing optional fields cannot stop Resume.
+ saved=clone(saved);saved.teams=Array.isArray(saved.teams)&&saved.teams.length>=2?saved.teams:["Team 1","Team 2"];saved.innings=Array.isArray(saved.innings)?saved.innings:[];saved.inningsNo=Math.max(1,Number(saved.inningsNo)||1);saved.maxOvers=Math.max(1,Number(saved.maxOvers)||20);saved.playerCount=Math.max(1,Number(saved.playerCount)||11);
+ const c=saved.current;c.batters=Array.isArray(c.batters)?c.batters:[{name:"",runs:0,balls:0},{name:"",runs:0,balls:0}];while(c.batters.length<2)c.batters.push({name:"",runs:0,balls:0});c.bowlers=c.bowlers&&typeof c.bowlers==="object"?c.bowlers:{};c.deliveryLog=Array.isArray(c.deliveryLog)?c.deliveryLog:[];c.partnerships=Array.isArray(c.partnerships)?c.partnerships:[];c.fallOfWickets=Array.isArray(c.fallOfWickets)?c.fallOfWickets:[];c.extras=c.extras&&typeof c.extras==="object"?c.extras:{};c.striker=Number.isInteger(c.striker)?c.striker:0;c.nonStriker=Number.isInteger(c.nonStriker)?c.nonStriker:1;c.batting=Number(c.batting)===1?1:0;c.runs=Number(c.runs)||0;c.wickets=Number(c.wickets)||0;c.legalBalls=Number(c.legalBalls)||0;
  state=saved; manualTarget=Number(saved.manualTarget)>0?Number(saved.manualTarget):null; jclMatchId=docId; undoStack=Array.isArray(savedUndoStack)?savedUndoStack.slice(-12):[]; widePending=false; pendingBowlerSelection=false;
  $("teamA").value=state.teams?.[0]||"Team 1"; $("teamB").value=state.teams?.[1]||"Team 2"; $("matchName").value=state.matchName||"JCL Match"; $("matchCountry").value=state.matchCountry||"India"; $("matchState").value=state.matchState||""; $("matchCity").value=state.matchCity||"";
  $("maxOvers").value=String(state.maxOvers||20);$("maxOversPerBowler").value=String(state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers||20));syncPowerplayOptions(state.maxOvers||20,String(state.powerplayOvers||""));$("maxOversPerBowler").max=String(state.maxOvers||20); $("playerCount").value=String(state.playerCount||11)=== "11"?"11":"manual"; $("manualPlayerCount").value=String(state.playerCount||11); $("manualPlayerCount").classList.toggle("hidden",$("playerCount").value!=="manual"); $("currentBowler").value=state.current.bowler||"Bowler 1";
@@ -1500,16 +1500,16 @@ async function renderHomeDashboard(){
  try{
   if(!window.__JCL_listMatches){host.innerHTML='<div class="home-empty-live">Sign in to view your live matches.</div>';return;}
   const matches=await window.__JCL_listMatches("history");
-  const live=(matches||[]).filter(m=>String(m.Status||"live").toLowerCase()!=="completed").slice(0,1);
+  const live=(matches||[]).filter(m=>String(m.Status||"live").toLowerCase()!=="completed").sort((a,b)=>Number(b.CreatedAtMs||0)-Number(a.CreatedAtMs||0)).slice(0,1);
   if(!live.length){host.innerHTML='<div class="home-empty-live">No live match right now. Start a New Match below.</div>';return;}
   host.innerHTML=live.map(m=>{
    const a=m.TeamA||"Team A",b=m.TeamB||"Team B";
    const scoreA=historyScoreFor(m,a),scoreB=historyScoreFor(m,b);
    const current=m.FullState?.current||{};
    const liveScore=current.runs!==undefined?`${current.runs}/${current.wickets||0} · ${Math.floor((current.legalBalls||0)/6)}.${(current.legalBalls||0)%6} ov`:"Match in progress";
-   return `<div class="home-live-match"><div><b>${esc(a)} vs ${esc(b)}</b><small>${esc(liveScore)}${m.Toss?` · ${esc(m.Toss)}`:""}</small></div><button class="btn green" data-home-resume="${esc(m.id||"")}">Resume</button></div>`;
+   return `<div class="home-live-match"><div class="home-live-match-info"><b>${esc(a)} vs ${esc(b)}</b><small>${esc(liveScore)}${m.Toss?` · ${esc(m.Toss)}`:""}</small></div><button class="btn green home-resume-btn" data-home-resume="${esc(m.id||"")}">Resume</button></div>`;
   }).join("");
-  host.querySelectorAll("[data-home-resume]").forEach(btn=>btn.onclick=()=>window.__JCL_openRemoteMatch(btn.dataset.homeResume).catch(e=>alert(e.message)));
+  host.querySelectorAll("[data-home-resume]").forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.homeResume;if(!id){alert("This match is missing its Match ID. Open Match History and try again.");return;}const old=btn.textContent;btn.disabled=true;btn.textContent="Opening…";try{await window.__JCL_openRemoteMatch(id);}catch(e){console.error("Resume match failed",e);alert("Could not resume this match: "+(e?.message||String(e)));btn.disabled=false;btn.textContent=old;}});
  }catch(e){host.innerHTML='<div class="home-empty-live">Could not load live matches. Open Match History to refresh.</div>';}
 }
 
@@ -1586,3 +1586,34 @@ $("homeInstructions").onclick=()=>showPanel("Instructions",`<div class="guide-st
 const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");renderHomeDashboard();}else{document.body.classList.add("home-mode");}
 </script>
 </body></html>
+
+<style>
+/* Compact JCL home screen: latest live match, green live tile, and three quick actions. */
+.home-shell{min-height:100svh;padding:6px 8px!important;align-items:center!important;background:#f2f5f3!important}
+.home-card{width:min(620px,100%);padding:10px 12px!important;border-radius:18px!important}
+.home-card>img.home-logo-img{width:58px!important;height:58px!important;margin:0 auto 4px!important;border-radius:13px!important}
+.home-card h1{font-size:18px!important;line-height:1.15;margin:2px 0!important}
+.home-card .home-sub{font-size:11px!important;margin:2px 0 7px!important}
+.signed-row{margin:4px 0 7px!important;font-size:11px!important}
+.signed-row .btn{min-height:32px!important;padding:6px 10px!important;font-size:11px!important}
+.home-live-card{margin:7px 0 9px!important;padding:9px 10px!important;border:0!important;border-radius:13px!important;background:#00a982!important;color:#fff!important;box-shadow:0 3px 10px #007d6128}
+.home-live-heading{color:#fff!important;font-size:11px!important;margin:0 0 5px!important;text-align:center}
+.home-live-heading .live-dot{background:#fff!important;box-shadow:0 0 0 3px #ffffff38!important;width:7px;height:7px}
+.home-empty-live{color:#eafff7!important;padding:5px 2px!important;text-align:center}
+.home-live-match{gap:7px!important;padding:7px 0 2px!important;border-top:1px solid #ffffff55!important}
+.home-live-match-info{min-width:0;flex:1;text-align:center}
+.home-live-match b{display:block;color:#fff!important;font-size:14px!important;line-height:1.2;overflow-wrap:anywhere}
+.home-live-match small{color:#e8fff8!important;font-size:10px!important;line-height:1.25;margin-top:3px!important}
+.home-resume-btn{flex:0 0 auto;min-height:34px!important;padding:6px 12px!important;font-size:12px!important;background:#fff!important;color:#007e60!important;border:0!important;border-radius:9px!important}
+.home-dashboard-grid{margin:8px 0!important;gap:8px!important}
+.home-dashboard-tile{min-height:88px!important;padding:10px!important;border-radius:13px!important;gap:3px!important}
+.home-dashboard-tile .home-tile-icon{width:29px;height:29px;font-size:17px;margin:0 0 2px!important}
+.home-dashboard-tile strong{font-size:15px!important;line-height:1.1}
+.home-dashboard-tile small{font-size:10px!important;line-height:1.2}
+.home-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:7px 0 2px!important}
+.home-quick-grid .home-action{margin:0!important;min-width:0!important;min-height:49px!important;padding:6px 3px!important;text-align:center!important;font-size:10px!important;line-height:1.2!important;border-radius:10px!important;white-space:normal!important}
+#homeStatus{margin:2px 0!important;font-size:10px!important}
+#homeActions>.delete-account-link{display:none!important}
+@media(max-width:420px){.home-shell{padding:4px 6px!important}.home-card{padding:8px 9px!important}.home-live-card{margin:6px 0 7px!important}.home-dashboard-grid{margin:7px 0!important}.home-dashboard-tile{min-height:80px!important;padding:8px!important}.home-dashboard-tile strong{font-size:14px!important}.home-dashboard-tile small{font-size:9px!important}.home-quick-grid .home-action{font-size:9px!important;min-height:45px!important;padding:5px 2px!important}}
+@media(max-height:720px){.home-logo-img{width:48px!important;height:48px!important}.home-card{padding-top:6px!important;padding-bottom:6px!important}.home-dashboard-tile{min-height:72px!important}.home-quick-grid .home-action{min-height:40px!important}}
+</style>

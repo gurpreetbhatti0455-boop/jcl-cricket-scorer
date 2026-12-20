@@ -152,20 +152,108 @@ header{background:#456b8a!important;border-bottom-color:#385a76!important}
 .home-logo-img{width:112px;height:112px;object-fit:contain;background:#fff}
 .logo-img{width:48px;height:48px;object-fit:contain;background:#fff}
 #homeActions .delete-account-link{position:static!important;float:none!important;clear:both!important;display:block!important;width:max-content!important;max-width:100%;margin:28px auto 0!important;padding:7px 14px!important;min-height:0!important;font-size:12px!important;line-height:1.3!important;border:1px solid #d9a0a4!important;border-radius:9px!important;background:#fff7f7!important;color:#a20e1b!important;text-align:center!important;text-decoration:none!important}
+
+
+body.match-live .scoring-extras-toolbar{margin:0 12px 9px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+body.match-live .scoring-extras-toolbar .btn{min-height:40px;padding:7px 4px;font-size:11px;border-radius:10px}
+body.match-live .runs .custom-run-btn{background:#fff!important;border:1px dashed #8da99a!important;color:#3b6550!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+body.match-live .custom-run-btn small{font-size:9px;letter-spacing:.5px}
+body.match-live .runs .wicket-run-btn{background:#e13c42!important;border:1px solid #c82c35!important;color:#fff!important;border-radius:14px!important;font-size:16px}
+body.match-live .scoring-bottom-actions{padding:0 12px 12px}
+body.match-live .scoring-bottom-actions .btn{min-height:43px}
+
+/* JCL December 2026 visual refresh — keep the established emerald/white/blue palette */
+.home-card{max-width:620px;padding:20px 18px;text-align:left}
+.home-card>img{margin:0 auto 10px}.home-card h1,.home-card .home-sub{text-align:center}
+.home-live-card{border:1px solid #d9e5dc;border-radius:17px;background:#f6faf7;padding:14px;margin:16px 0}
+.home-live-heading{font-size:12px;font-weight:900;letter-spacing:.7px;color:#26723a;margin-bottom:8px}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#df3348;margin-right:7px;box-shadow:0 0 0 4px #df334822}
+.home-empty-live{font-size:13px;color:#738078;padding:9px 2px}
+.home-live-match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e1e9e2}
+.home-live-match b{font-size:15px;color:#1d3425}.home-live-match small{display:block;color:#69766d;margin-top:4px;font-size:12px}
+.home-dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.home-dashboard-tile{min-height:135px;border:1px solid #dce6df;border-radius:16px;background:#fff;text-align:left;padding:16px;box-shadow:0 3px 12px #183b2010;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;color:#23352a}
+.home-dashboard-tile strong{font-size:17px}.home-dashboard-tile small{font-size:12px;color:#748078}.home-tile-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f5eb;color:#26743b;font-size:22px;margin-bottom:5px}
+.multiple-tile .home-tile-icon{background:#fff2d9;color:#a36b12}.history-tile{grid-column:1/-1;min-height:88px;flex-direction:row;align-items:center;justify-content:flex-start}.history-tile .home-tile-icon{margin:0 8px 0 0}.home-secondary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.home-secondary-grid .home-action{margin:0;min-height:48px;font-size:12px;text-align:center;padding:9px}
+.header-scoreboard-btn,.header-share-btn{font-size:14px!important;font-weight:850!important;min-width:44px!important;min-height:40px!important;padding:8px 10px!important}
+.header-scoreboard-btn{font-size:23px!important}.header-share-btn{white-space:nowrap}
+body.match-live .scorecard{padding:0;overflow:hidden;border-radius:17px;border:1px solid #d9e5db}
+body.match-live .score-head{background:#00a982;color:#fff;padding:16px 17px;min-height:128px;align-items:center}
+body.match-live .score-team-label{font-size:15px;font-weight:900;letter-spacing:.4px;margin-bottom:4px;color:#eafff8}
+body.match-live .score{font-size:43px;color:#fff;letter-spacing:-1px}
+body.match-live .subscore{font-size:13px;color:#e4fff6}
+body.match-live .score-side{max-width:48%;text-align:right}
+body.match-live .score-side .pill{background:#087d62;color:#fff;font-size:13px;padding:7px 11px}
+body.match-live .score-chase{font-size:12px;line-height:1.5;color:#effff8;font-weight:700}
+body.match-live #anytimePdfBtn{display:none!important}
+body.match-live .live-player-stats{display:block;padding:12px;margin:0;background:#fff}
+body.match-live .live-stat-card{background:#fff;border:0;border-radius:0;padding:0}
+body.match-live .live-stat-subtitle{font-size:13px;font-weight:900;color:#357443;padding:9px 2px 5px;border-bottom:1px solid #e3e9e4}
+body.match-live .live-player-line{font-size:14px;padding:10px 2px;border-bottom:1px solid #e5e9e6}
+body.match-live .live-player-line strong{font-size:14px}
+body.match-live .live-player-line .tiny{font-size:11px}
+body.match-live .live-change-bowler{width:100%;margin:8px 0 4px;min-height:39px;background:#edf6ef;color:#286b38;border:1px solid #cfe1d2}
+body.match-live .live-swap-btn{margin-top:7px}
+body.match-live .delivery-card{margin:0 12px 12px;background:#f5f9f5;border-color:#dce7de}
+body.match-live .delivery-head h2{font-size:16px;color:#276e38}
+body.match-live .runs{margin:0 12px 10px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#f7faf8;border:1px solid #e1e9e2;border-radius:16px}
+body.match-live .runbtn{max-width:none;width:100%;min-height:62px;border-radius:14px!important;border:1px solid #d8e2db!important;background:#fff!important;color:#1d2b22!important;font-size:22px;font-weight:900;box-shadow:0 2px 4px #0000000a}
+body.match-live .runbtn[data-run="1"]{background:#eef6ff!important;border-color:#c6d9f4!important;color:#1971c2!important}
+body.match-live .runbtn[data-run="2"]{background:#eef6ff!important;border-color:#c6d9f4!important;color:#1971c2!important}
+body.match-live .runbtn[data-run="3"]{background:#f2efff!important;border-color:#d7cdf8!important;color:#6541bd!important}
+body.match-live .runbtn[data-run="4"]{background:#00a982!important;border-color:#008e6e!important;color:#fff!important}
+body.match-live .runbtn[data-run="5"]{background:#fff!important;color:#26713b!important}
+body.match-live .runbtn[data-run="6"]{background:#7a32e8!important;border-color:#6827c9!important;color:#fff!important}
+body.match-live .runbtn#moreBtn{background:#fff!important;color:#3d6650!important;border-style:dashed!important}
+body.match-live #wicketBtn{min-height:62px;font-size:17px;font-weight:950;border-radius:14px;background:#e13c42}
+body.match-live #undoBtn{min-height:48px}
+body.match-live main>.scorecard>.rowbtn{padding:0 12px 12px}
+body.match-live #extrasHeading,body.match-live #wideHelp{display:none!important}
+body.match-live main>.scorecard>.grid3{padding:0 12px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+body.match-live main>.scorecard>.grid3 .btn{font-size:12px;min-height:42px;padding:8px 4px}
+.score-menu-popup{width:min(760px,100%);max-height:92vh;padding:18px}
+.score-menu-top h2{font-size:21px}
+.score-menu-section>summary{font-size:16px;padding:15px;background:#00a982}
+.score-menu-content{padding:14px}
+.score-menu-score{font-size:32px;color:#18251d}
+.score-menu-table{font-size:14px;min-width:460px}
+.score-menu-table th,.score-menu-table td{padding:11px 7px;border-bottom:1px solid #dfe5e0}
+.score-menu-table th{font-size:13px;background:#edf5ef;color:#4f6554}
+.score-menu-table td:first-child{font-weight:650;color:#167ba9}
+.score-menu-subhead{font-size:16px;color:#26743b;margin:16px 0 8px}
+.score-menu-chase{background:#eaf7ee;border-left:4px solid #00a982;border-radius:10px;padding:12px;margin:10px 0;font-size:15px;font-weight:900;color:#236b37}
+.score-menu-chase span,.score-menu-chase small{display:block;margin-top:5px;font-size:13px}.score-menu-chase small{color:#617568;font-weight:650}
+.score-menu-over{border:1px solid #e1e7e2;border-radius:12px;margin:9px 0;padding:0;overflow:hidden}
+.score-menu-over>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:12px;background:#f3f8f4;font-size:14px}
+.score-menu-over>summary::-webkit-details-marker{display:none}
+.score-menu-ball-row{padding:8px 10px 2px;display:flex;gap:6px;flex-wrap:wrap}
+.score-menu-commentary{padding:4px 12px 10px}
+.score-menu-commentary>div{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0ed;font-size:13px}
+.score-menu-commentary>div:last-child{border-bottom:0}.score-menu-commentary>div>b{color:#6c7a70}.score-menu-commentary>div>strong{color:#26743b}
+.score-menu-dismissal{font-size:12px;line-height:1.35;color:#58675d;margin-top:3px;white-space:normal;min-height:16px}
+.score-menu-partnership{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:11px 5px;border-bottom:1px solid #e4eae5;font-size:13px;color:#177eaa}
+.score-menu-partnership>strong{font-size:15px;color:#24362a;text-align:center;white-space:nowrap}
+.score-menu-partnership>span:last-child{text-align:right}
+.score-menu-partnership b{color:#25382b;white-space:nowrap}
+
+@media(max-width:420px){.home-card{padding:17px 13px}.home-dashboard-tile{padding:12px;min-height:125px}.home-dashboard-tile strong{font-size:15px}.home-secondary-grid{grid-template-columns:1fr}.header-share-btn{font-size:12px!important;padding:7px!important}.score-menu-table{min-width:420px}}
+
 </style>
 </head>
 <body class="home-mode">
 <section id="jclHome" class="home-shell">
  <div class="home-card">
-  <img class="home-logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL logo"><h1>JCL CRICKET SCORER</h1><p class="home-sub">Live scoring • Match management</p>
+  <img class="home-logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL logo"><h1>Cricket Scorer by JCL</h1><p class="home-sub">Live scoring • Match management</p>
   <div id="googleSignInArea"><p>Sign in with your Google account to save and access your matches.</p><button id="googleSignInBtn" class="btn green home-action">Continue with Google</button></div>
   <div id="homeActions" class="hidden">
    <div class="signed-row"><span id="signedInLabel">Signed in</span><button id="signOutBtn" class="btn soft">Sign out</button></div>
-   <button id="homeNewMatch" class="btn green home-action">＋ New Match</button>
-   <button id="homeMultipleMatches" class="btn home-action">▦ Multiple Matches</button>
-   <button id="homeHistory" class="btn home-action">◷ Match History</button>
-   <button id="homePrism" class="btn home-action">▶ How to Go Live (PRISM Guide)</button>
-   <button id="homeInstructions" class="btn home-action">ⓘ Instructions</button>
+   <div id="homeLiveMatches" class="home-live-card"><div class="home-live-heading"><span class="live-dot"></span> LIVE MATCHES</div><div id="homeLiveMatchesList"><div class="home-empty-live">Loading live matches…</div></div></div>
+   <div class="home-dashboard-grid">
+    <button id="homeNewMatch" class="home-dashboard-tile new-match-tile"><span class="home-tile-icon">🏏</span><strong>New Match</strong><small>Start scoring a new match</small></button>
+    <button id="homeMultipleMatches" class="home-dashboard-tile multiple-tile"><span class="home-tile-icon">▦</span><strong>Multiple Matches</strong><small>Manage match sessions</small></button>
+    <button id="homeHistory" class="home-dashboard-tile history-tile"><span class="home-tile-icon">◷</span><strong>Match History</strong><small>Open previous scorecards</small></button>
+   </div>
+   <div class="home-secondary-grid"><button id="homePrism" class="btn home-action">▶ How to Go Live (PRISM Guide)</button><button id="homeInstructions" class="btn home-action">ⓘ Instructions</button></div>
    <p id="homeStatus" class="status" role="status"></p>
    <div class="guide-step" style="margin-top:18px"><b>Instructions</b><br>1. Tap <b>New Match</b> to start a fresh match.<br>2. Every match gets its own unique Match ID automatically. Enter the match country, state and city/ground for the broadcast header.<br>3. Your score is saved against that same ID and appears in <b>Match History</b>.<br>4. Use <b>Match History</b> to open a previous single match, resume it, or copy its overlay link.<br>5. Use <b>Multiple Matches</b> when you want to score several matches with a shared team list. End the session to finalize its points table.<br>6. For a live stream, copy the match Overlay Link and add it in PRISM Live Studio.<br><br>Old matches are no longer shown in a separate Live Matches list. Their saved records remain in Match History.</div>
    <a class="delete-account-link" href="delete-account.html">Delete My Account</a>
@@ -186,7 +274,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 @media(min-width:700px){.home-shell{align-items:center}}
 </style>
 
-<header><div class="brand"><img class="logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div style="flex:1"><h1>Cricket Scorer by JCL</h1><div class="tag" id="tagline">Professional scoring • English / ਪੰਜਾਬੀ</div><div id="multiModeBadge" class="multi-mode-badge">▦ MULTIPLE MATCH MODE · 1 OVER</div></div><button class="btn soft" id="mainMenuBtn" aria-label="Match menu">•••</button><button class="btn soft" id="returnHomeBtn" aria-label="Home">Home</button></div></header>
+<header><div class="brand"><img class="logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div style="flex:1"><h1>Cricket Scorer by JCL</h1><div class="tag" id="tagline">Professional scoring • English / ਪੰਜਾਬੀ</div><div id="multiModeBadge" class="multi-mode-badge">▦ MULTIPLE MATCH MODE · 1 OVER</div></div><button class="btn soft header-scoreboard-btn" id="mainMenuBtn" aria-label="Scoreboard" title="Open full scoreboard">🏏</button><button class="btn soft header-share-btn" id="returnHomeBtn" aria-label="Share scorecard PDF" title="Open shareable PDF scorecard">↗ Share</button></div></header>
 <main>
 <section class="card setup">
 <div class="score-head"><h2 id="setupTitle">Match setup</h2><button class="btn soft" id="langBtn">ਪੰਜਾਬੀ / English</button></div>
@@ -194,6 +282,8 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div><label id="labA">First team name</label><input id="teamA" value="" placeholder="Example: GCL" maxlength="28"></div>
 <div><label id="labB">Second team name</label><input id="teamB" value="" placeholder="Example: JCL" maxlength="28"></div>
 <div><label id="labOvers">Overs per innings</label><select id="maxOvers"><option value="1">1 over</option><option value="5">5 overs</option><option value="10">10 overs</option><option value="15">15 overs</option><option value="20">20 overs</option><option value="25">25 overs</option><option value="30">30 overs</option><option value="40">40 overs</option><option value="50">50 overs</option><option value="custom">Choose manually</option></select><input id="customOvers" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter overs (1–100)" class="hidden" style="margin-top:8px"></div>
+<div><label for="maxOversPerBowler">Maximum overs per bowler</label><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"><small class="muted">A bowler cannot exceed this limit.</small></div>
+<div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select><small class="muted">Choose how many overs the powerplay will last.</small></div>
  <div><label for="playerCount">Players per team</label><select id="playerCount"><option value="11" selected>11 players (standard)</option><option value="manual">Select manually</option></select><select id="manualPlayerCount" class="hidden" style="margin-top:8px"><option value="1">1 players</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div>
 <div><label id="labMatch">Match / tournament</label><input id="matchName" value="JCL T20 Match" maxlength="45"></div>
 <div><label for="matchCountry">Match country</label><select id="matchCountry"><option value="India" selected>India</option><option value="Other">Other country</option></select></div>
@@ -220,7 +310,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 </section>
 
 <section class="card scorecard">
-<div class="score-head"><div><div class="muted" id="inningsLabel">INNINGS 1</div><div class="score" id="score">0/0</div><div class="subscore" id="oversText">0.0 overs • 0 legal balls</div></div><div class="score-side"><span class="pill" id="rr">RR 0.00</span><div style="margin-top:8px" class="muted" id="target">Target —</div></div></div>
+<div class="score-head"><div class="score-main"><div class="score-team-label" id="liveTeamName">TEAM A</div><div class="score" id="score">0/0</div><div class="subscore" id="oversText">0.0 overs • 0 legal balls</div></div><div class="score-side"><span class="pill" id="rr">CRR 0.00</span><div style="margin-top:8px" class="score-chase" id="target">Target —</div></div></div>
  <div class="rowbtn" style="margin-top:10px"><button class="btn soft" id="anytimePdfBtn">Share / Export PDF</button></div>
 
 <div id="livePlayerStats" class="live-player-stats">
@@ -230,26 +320,24 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
   <div id="liveBatterStats"></div>
   <div class="live-stat-subtitle bowler-subtitle">Bowler</div>
   <div id="liveBowlerStats"></div>
+  <button class="btn soft live-change-bowler" id="liveChangeBowlerBtn" type="button">↻ Change Bowler</button>
  </div>
  <button class="btn soft live-swap-btn" id="liveSwapBtn">Swap batsmen / ends</button>
 </div>
 <div id="matchResultPanel" class="card hidden" aria-live="polite"></div>
-<div class="delivery-card"><div class="delivery-head"><h2 id="currentOverTitle">Current over</h2><button class="btn soft" id="historyBtn">••• Full history</button></div><div id="deliveryLog" class="delivery-log"><div class="muted">No deliveries in this over yet.</div></div></div>
+<div class="delivery-card"><div class="delivery-head"><h2 id="currentOverTitle">This Over</h2><button class="btn soft" id="historyBtn">••• Full history</button></div><div id="deliveryLog" class="delivery-log"><div class="muted">No deliveries in this over yet.</div></div></div>
 
-<div class="runs"><button type="button" class="btn runbtn" data-run="0">0</button><button type="button" class="btn runbtn" data-run="1">1</button><button type="button" class="btn runbtn" data-run="2">2</button><button type="button" class="btn runbtn" data-run="3">3</button><button type="button" class="btn runbtn" data-run="4">4</button><button type="button" class="btn runbtn" data-run="5">5</button><button type="button" class="btn runbtn" data-run="6">6</button><button class="btn runbtn" id="moreBtn">•••</button></div>
-
-<div class="rowbtn" style="margin-top:9px"><button class="btn red" id="wicketBtn">WICKET</button><button class="btn soft" id="undoBtn">UNDO ↶</button></div>
+<div class="grid3 scoring-extras-toolbar">
+<button class="btn gold" id="wideBtn">WIDE</button><button class="btn soft" id="noBallBtn">NO BALL</button><button class="btn soft" id="byeBtn">BYE</button><button class="btn soft" id="legByeBtn">LEG BYE</button><button class="btn soft" id="penaltyBtn">PENALTY</button><button class="btn soft" id="retireBtn">RETIRE</button>
+</div>
+<div class="runs"><button type="button" class="btn runbtn" data-run="0">0</button><button type="button" class="btn runbtn" data-run="1">1</button><button type="button" class="btn runbtn" data-run="2">2</button><button type="button" class="btn runbtn" data-run="3">3</button><button type="button" class="btn runbtn" data-run="4">4</button><button type="button" class="btn runbtn" data-run="6">6</button><button type="button" class="btn runbtn custom-run-btn" id="customRunBtn">•••<small>CUSTOM</small></button><button type="button" class="btn runbtn wicket-run-btn" id="wicketBtn">OUT</button></div>
+<div class="rowbtn scoring-bottom-actions" style="margin-top:9px"><button class="btn soft" id="undoBtn">↶ UNDO</button><button class="btn soft" id="moreBtn">MORE OPTIONS</button></div>
 <div id="moreMenu" class="card hidden" style="margin-top:10px;padding:12px">
 <h2 id="moreTitle">More scoring options</h2>
 <div class="grid2"><button class="btn red" id="moreEndMatch">End Match</button><button class="btn soft" id="moreTarget">Set target</button><button class="btn soft" id="moreOverthrow">Overthrow / completed runs</button><button class="btn soft" id="moreClose">Close</button></div>
 <div class="muted" id="targetNote" style="margin-top:8px">Target: not set</div>
 </div>
-<div style="height:13px"></div><h2 id="extrasHeading">Extras & special events</h2>
-<div class="notice" id="wideHelp" style="margin-bottom:9px">Wide workflow: tap WIDE, then tap 0/1/2/3/4/5/6 for completed runs. A wide is not a legal ball; completed odd runs change the strike.</div>
-<div class="grid3">
-<button class="btn gold" id="wideBtn">WIDE</button><button class="btn soft" id="noBallBtn">No-ball</button><button class="btn soft" id="byeBtn">Bye</button>
-<button class="btn soft" id="legByeBtn">Leg-bye</button><button class="btn soft" id="penaltyBtn">Penalty runs</button><button class="btn soft" id="retireBtn">Retire batter</button>
-</div>
+<div id="extrasHeading" class="hidden">Extras & special events</div><div id="wideHelp" class="hidden"></div>
 <div style="height:13px"></div><h2 id="controlHeading">Ball controls</h2>
 <div class="grid2">
 <div><label id="labNextBowler">Next/current bowler</label><input id="currentBowler" value="Bowler 1" maxlength="24"></div>
@@ -418,10 +506,21 @@ pa:{setupTitle:"ਮੈਚ ਸੈਟਅੱਪ",labA:"ਟੀਮ A (ਪਹਿਲਾ
 };
 function tr(k){return (words[lang]&&words[lang][k])||words.en[k]||k}
 function selectedOvers(){const v=$("maxOvers").value;if(v==="custom"){const n=Number($("customOvers").value);return Number.isInteger(n)&&n>=1&&n<=100?n:0}return Number(v)||20}
+function defaultBowlerLimit(overs){return Math.max(1,Math.ceil((Number(overs)||20)/5));}
+function defaultPowerplayOvers(overs){return Math.max(1,Math.min(Number(overs)||20,Math.ceil((Number(overs)||20)*0.3)));}
+function syncPowerplayOptions(overs,selected=""){
+ const wrap=$("powerplaySetupWrap"),select=$("powerplayOvers"),n=Number(overs)||0;
+ if(!n){wrap.classList.add("hidden");select.innerHTML='<option value="">Select powerplay overs</option>';select.value="";return;}
+ const previous=selected||select.value||"";
+ select.innerHTML='<option value="">Select powerplay overs</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?"over":"overs"}</option>`).join("");
+ wrap.classList.remove("hidden");
+ const choice=Number(previous);
+ select.value=choice>=1&&choice<=n?String(choice):"";
+}
 function freshState(){let a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",max=selectedOvers()||20;
 let bat1=$("strikerName").value.trim()||"Love",bat2=$("nonName").value.trim()||"Gurpreet",bow=$("bowlerName").value.trim()||"Aditya";
 const pc=$("playerCount")?.value==="manual"?Number($("manualPlayerCount").value)||11:Number($("playerCount")?.value)||11;
-return {version:4,extraOptions:(()=>{try{return JSON.parse(localStorage.getItem("jclExtraOptions")||"null")||{noBall:true,wide:true,legBye:true,bye:true}}catch(e){return {noBall:true,wide:true,legBye:true,bye:true}}})(),playerCount:Math.max(1,Math.min(11,pc)),matchName:$("matchName").value.trim()||"JCL Match",matchCountry:$("matchCountry").value||"India",matchState:$("matchState").value.trim()||"",matchCity:$("matchCity").value.trim()||"",toss:"",teams:[a,b],maxOvers:max,inningsNo:1,innings:[],current:{batting:0,runs:0,wickets:0,legalBalls:0,ballsFaced:0,extras:{wides:0,noBalls:0,byes:0,legByes:0,penalty:0},batters:[{name:bat1,runs:0,balls:0,fours:0,sixes:0,out:false},{name:bat2,runs:0,balls:0,fours:0,sixes:0,out:false}],striker:0,nonStriker:1,bowler:bow,bowlers:{},partnership:0,partnershipBalls:0,partnershipStartStats:{},partnerships:[],fallOfWickets:[],overEvents:[],deliveryLog:[]},status:"live"}}
+return {version:4,extraOptions:(()=>{try{return JSON.parse(localStorage.getItem("jclExtraOptions")||"null")||{noBall:true,wide:true,legBye:true,bye:true}}catch(e){return {noBall:true,wide:true,legBye:true,bye:true}}})(),playerCount:Math.max(1,Math.min(11,pc)),matchName:$("matchName").value.trim()||"JCL Match",matchCountry:$("matchCountry").value||"India",matchState:$("matchState").value.trim()||"",matchCity:$("matchCity").value.trim()||"",toss:"",teams:[a,b],maxOvers:max,bowlerOverLimit:Math.max(1,Number($("maxOversPerBowler")?.value)||defaultBowlerLimit(max)),powerplayOvers:Math.max(1,Math.min(max,Number($("powerplayOvers")?.value)||defaultPowerplayOvers(max))),inningsNo:1,innings:[],current:{batting:0,runs:0,wickets:0,legalBalls:0,ballsFaced:0,extras:{wides:0,noBalls:0,byes:0,legByes:0,penalty:0},batters:[{name:bat1,runs:0,balls:0,fours:0,sixes:0,out:false},{name:bat2,runs:0,balls:0,fours:0,sixes:0,out:false}],striker:0,nonStriker:1,bowler:bow,bowlers:{},partnership:0,partnershipBalls:0,partnershipStartStats:{},partnerships:[],fallOfWickets:[],overEvents:[],deliveryLog:[]},status:"live"}}
 let state=freshState();
 let pendingBowlerSelection=false;
 function clone(x){return JSON.parse(JSON.stringify(x))}
@@ -453,19 +552,21 @@ function addBatRuns(n){
  if(widePending){
    pushUndo();let c=cur(),before=c.legalBalls;c.runs+=1+n;c.extras.wides+=1;bowl().runs+=1+n;bowl().wides+=1;
    if(n%2)swapStrikers();widePending=false;
-   logDelivery(n===0?"Wd":`Wd+${n}`,1+n,before);
+   logDelivery(n===0?"Wd":`Wd+${n}`,1+n,before,c.batters[c.striker]?.name,c.bowler);
    record(n===0?"Wide only: +1 run; strike unchanged.":`Wide + ${n} completed run(s), total ${n+1}.`);
    render();return;
  }
- pushUndo();let c=cur(),before=c.legalBalls,b=c.batters[c.striker];c.runs+=n;b.runs+=n;b.balls++;c.ballsFaced++;c.partnership+=n;if(n===4)b.fours++;if(n===6)b.sixes++;bowl().runs+=n;legalDelivery();if(n%2)swapStrikers();logDelivery(String(n),n,before);record(`${n} run${n===1?"":"s"}`);render()
+ pushUndo();let c=cur(),before=c.legalBalls,b=c.batters[c.striker];c.runs+=n;b.runs+=n;b.balls++;c.ballsFaced++;c.partnership+=n;if(n===4)b.fours++;if(n===6)b.sixes++;bowl().runs+=n;legalDelivery();const facedBy=b.name,bowledBy=c.bowler;if(n%2)swapStrikers();logDelivery(String(n),n,before,facedBy,bowledBy);record(`${n} run${n===1?"":"s"}`);render()
 }
 function legalDelivery(){let c=cur();c.legalBalls++;c.ballsFaced++;c.partnershipBalls=(Number(c.partnershipBalls)||0)+1;bowl().legal++;c.overEvents.push("legal");if(c.legalBalls>=state.maxOvers*6){c.status="overs-complete";state.status="innings-complete"}}
 function nonLegalBall(){let c=cur();c.overEvents.push("extra")}
 function swapStrikers(){let c=cur(),t=c.striker;c.striker=c.nonStriker;c.nonStriker=t}
 function record(msg){$("status").textContent=msg}
-function logDelivery(label,totalRuns,legalBefore){
+function logDelivery(label,totalRuns,legalBefore,batterName="",bowlerName=""){
  const c=cur();c.deliveryLog=c.deliveryLog||[];
- c.deliveryLog.push({over:Math.floor(legalBefore/6)+1,ball:(legalBefore%6)+1,label:String(label),runs:Number(totalRuns)||0});
+ const key=String(label),n=Number(totalRuns)||0,who=batterName||c.batters?.[c.striker]?.name||"Batter",bowler=bowlerName||c.bowler||"Bowler";
+ let commentary=key==="W"?`${who} is out${c.batters?.find(b=>b.name===who)?.dismissalDetail?` · ${c.batters.find(b=>b.name===who).dismissalDetail}`:""}`:key.startsWith("Wd")?`Wide ball · ${n} team run${n===1?"":"s"}`:key.startsWith("Nb")?`No-ball · ${n} team run${n===1?"":"s"}`:key.startsWith("LB")?`${who} completes ${n} leg-bye run${n===1?"":"s"}`:key.startsWith("B")?`${who} completes ${n} bye run${n===1?"":"s"}`:n===4?`${who} hits FOUR!`:n===6?`${who} hits SIX!`:n===0?`${who} defends · Dot ball`:`${who} scores ${n} run${n===1?"":"s"}`;
+ c.deliveryLog.push({over:Math.floor(legalBefore/6)+1,ball:(legalBefore%6)+1,label:key,runs:n,batter:who,bowler,commentary});
 }
 function addWide(total){
  if(state.status==="innings-complete"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}
@@ -476,9 +577,9 @@ function addWide(total){
  record(completed===0?"Wide only: +1 run. No completed run; strike stays the same.":`Wide + ${completed} completed run(s): ${total} total runs.`);
  render()
 }
-function addNoBall(batRuns=0){if(state.status==="innings-complete"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls,b=c.batters[c.striker];c.runs+=1+batRuns;c.extras.noBalls++;bowl().runs+=1+batRuns;bowl().noBalls++;if(batRuns){b.runs+=batRuns;b.balls++;c.ballsFaced++;c.partnership+=batRuns;if(batRuns===4)b.fours++;if(batRuns===6)b.sixes++;if(batRuns%2)swapStrikers()}nonLegalBall();logDelivery(batRuns===0?"Nb":`Nb+${batRuns}`,1+batRuns,before);record(`No-ball +${1+batRuns} total runs recorded.`);render()}
-function addBye(kind){if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls;c.runs++;c.extras[kind]++;c.ballsFaced++;legalDelivery();swapStrikers();logDelivery(kind==="byes"?"B1":"LB1",1,before);record(`${kind==="byes"?"Bye":"Leg-bye"} +1 recorded.`);render()}
-function wicket(){let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});bowl().wickets++;c.ballsFaced++;legalDelivery();logDelivery("W",0,before);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
+function addNoBall(batRuns=0){if(state.status==="innings-complete"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls,b=c.batters[c.striker];c.runs+=1+batRuns;c.extras.noBalls++;bowl().runs+=1+batRuns;bowl().noBalls++;if(batRuns){b.runs+=batRuns;b.balls++;c.ballsFaced++;c.partnership+=batRuns;if(batRuns===4)b.fours++;if(batRuns===6)b.sixes++;if(batRuns%2)swapStrikers()}nonLegalBall();logDelivery(batRuns===0?"Nb":`Nb+${batRuns}`,1+batRuns,before,b.name,c.bowler);record(`No-ball +${1+batRuns} total runs recorded.`);render()}
+function addBye(kind){if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls;c.runs++;c.extras[kind]++;c.ballsFaced++;legalDelivery();swapStrikers();logDelivery(kind==="byes"?"B1":"LB1",1,before,c.batters[c.striker]?.name,c.bowler);record(`${kind==="byes"?"Bye":"Leg-bye"} +1 recorded.`);render()}
+function wicket(){let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
 function retireBatter(){
  const c=cur(),b=c.batters[c.striker];
  if(!b||b.out){record("No active striker to retire.");return}
@@ -518,8 +619,9 @@ function nextInnings(){if(state.inningsNo===1){finishCurrentInnings();openSecond
 function updateSetup(){
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",ov=selectedOvers();
  if(!ov){alert("Please enter a valid number of overs.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
+ if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
  if(!document.body.classList.contains("match-live")){record("Setup details saved. Tap Start new match when ready.");return;}
- state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=ov;cur().bowler=$("currentBowler").value.trim()||cur().bowler;record("Match details updated.");render()
+ state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=ov;state.bowlerOverLimit=Math.max(1,Math.min(ov,Number($("maxOversPerBowler").value)||defaultBowlerLimit(ov)));state.powerplayOvers=Math.max(1,Math.min(ov,Number($("powerplayOvers").value)||defaultPowerplayOvers(ov)));cur().bowler=$("currentBowler").value.trim()||cur().bowler;record("Match details updated.");render()
 }
 function overs(c){return `${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`}
 function rr(c){return c.legalBalls?c.runs/(c.legalBalls/6):0}
@@ -784,12 +886,12 @@ const ballsRemaining=Math.max(0,(Number(state.maxOvers)||20)*6-(Number(c.legalBa
 const runsNeeded=target?Math.max(0,Number(target)-(Number(c.runs)||0)):0;
 const requiredRate=ballsRemaining>0?(runsNeeded/(ballsRemaining/6)).toFixed(2):"—";
 const chaseText=target?`${tr("target")} ${target} • Need ${runsNeeded} off ${ballsRemaining} balls${ballsRemaining>0?` • Req RR ${requiredRate}`:""}`:`${tr("target")} —`;
-$("score").textContent=`${c.runs}/${c.wickets}`;$("oversText").textContent=`${overs(c)} ${tr("overs")} • ${c.legalBalls} ${tr("legal")}`;$("rr").textContent=`${tr("rr")} ${rr(c).toFixed(2)}`;$("target").textContent=chaseText;
+$("score").textContent=`${c.runs}/${c.wickets}`;$("liveTeamName").textContent=batTeam.toUpperCase();$("oversText").textContent=`${overs(c)} ${tr("overs")} • ${c.legalBalls} ${tr("legal")}`;$("rr").textContent=`CRR ${rr(c).toFixed(2)}`;$("target").textContent=chaseText;
 $("oTeam").textContent=batTeam.toUpperCase();$("oOther").textContent=bowlTeam.toUpperCase();$("oScore").textContent=`${c.runs}/${c.wickets}`;$("oOvers").textContent=`${overs(c)} ${tr("overs")}`;$("oMatch").textContent=state.matchName;$("oRR").textContent=`${tr("rr")} ${rr(c).toFixed(2)}`;$("oTarget").textContent=target?`${tr("target")} ${target}`:"";if($("targetNote"))$("targetNote").textContent=target?`${tr("target")}: ${target}`:`${tr("target")}: not set`;
 $("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?" *":""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
 const striker=c.batters[c.striker]||{},nonStriker=c.batters[c.nonStriker]||{},currentBowl=c.bowlers[c.bowler]||{name:c.bowler,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
 if($("livePlayerStats"))$("livePlayerStats").style.opacity=pendingBowlerSelection?"0.55":"1";
-if($("liveBatterStats"))$("liveBatterStats").innerHTML=[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<div class="live-player-line"><span>${x.active?'<b class="striker-star" aria-label="On strike">★</b> ':""}<strong>${esc(x.b.name||"—")}</strong></span><span style="text-align:right"><strong>${x.b.runs||0} (${x.b.balls||0})</strong><br><span class="tiny">${x.b.fours||0}×4 · ${x.b.sixes||0}×6</span></span></div>`).join("");
+if($("liveBatterStats"))$("liveBatterStats").innerHTML=[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<div class="live-player-line"><span>${x.active?'<b class="striker-star" aria-label="On strike">★</b> ':""}<strong>${esc(x.b.name||"—")}</strong></span><span style="text-align:right"><strong>${x.b.runs||0} (${x.b.balls||0})</strong><br><span class="tiny">${x.b.fours||0}×4 · ${x.b.sixes||0}×6 · SR ${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</span></span></div>`).join("");
 const bo=Math.floor((currentBowl.legal||0)/6)+'.'+((currentBowl.legal||0)%6), oversBowled=(currentBowl.legal||0)/6, economy=oversBowled>0?((currentBowl.runs||0)/oversBowled).toFixed(2):"0.00";
 if($("liveBowlerStats"))$("liveBowlerStats").innerHTML=`<div class="live-player-line"><span><strong>${esc(currentBowl.name||c.bowler||"—")}</strong><br><span class="tiny">${bo} overs</span></span><span style="text-align:right"><strong>${currentBowl.runs||0} R · ${currentBowl.wickets||0} W</strong><br><span class="tiny">Econ ${economy}</span></span></div><div class="tiny">Wd ${currentBowl.wides||0} · Nb ${currentBowl.noBalls||0}</div>`;
 
@@ -868,11 +970,24 @@ $("langBtn").onclick=()=>{lang=lang==="en"?"pa":"en";applyLanguage()};
 $("maxOvers").addEventListener("change",()=>{
  const custom=$("maxOvers").value==="custom";
  $("customOvers").classList.toggle("hidden",!custom);
- if(custom){$("customOvers").value="";$("customOvers").focus();}
+ if(custom){$("customOvers").value="";$("customOvers").focus();syncPowerplayOptions(0);return;}
+ const n=selectedOvers();
+ $("maxOversPerBowler").value=defaultBowlerLimit(n);
+ $("maxOversPerBowler").max=Math.max(1,n);
+ syncPowerplayOptions(n,"");
+});
+$("customOvers").addEventListener("change",()=>{
+ const n=selectedOvers();
+ if(n){
+  $("maxOversPerBowler").value=defaultBowlerLimit(n);
+  $("maxOversPerBowler").max=n;
+  syncPowerplayOptions(n,"");
+ }else syncPowerplayOptions(0);
 });
 $("startBtn").onclick=()=>{
  const oversLimit=selectedOvers();
  if(!oversLimit){alert("Please select an overs option or enter a valid number in Choose manually.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
+ if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2";
  $("tossWinner").innerHTML=`<option value="0">${esc(a)}</option><option value="1">${esc(b)}</option>`;
  $("tossBackdrop").classList.remove("hidden");
@@ -883,7 +998,7 @@ async function confirmTossAndStart(){
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2";
  const winner=Number($("tossWinner").value),decision=$("tossDecision").value;
  state=freshState();undoStack=[];widePending=false;pendingBowlerSelection=false;
- state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=selectedOvers()||20;state.playerCount=Math.max(1,Math.min(11,$("playerCount").value==="manual"?(Number($("manualPlayerCount").value)||11):Number($("playerCount").value)||11));
+ state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=selectedOvers()||20;state.bowlerOverLimit=Math.max(1,Math.min(state.maxOvers,Number($("maxOversPerBowler").value)||defaultBowlerLimit(state.maxOvers)));state.powerplayOvers=Math.max(1,Math.min(state.maxOvers,Number($("powerplayOvers").value)||defaultPowerplayOvers(state.maxOvers)));state.playerCount=Math.max(1,Math.min(11,$("playerCount").value==="manual"?(Number($("manualPlayerCount").value)||11):Number($("playerCount").value)||11));
  state.toss=`${state.teams[winner]} won the toss and chose to ${decision}`;
  state.current.batting=decision==="bat"?winner:1-winner;
  $("tossBackdrop").classList.add("hidden");
@@ -943,6 +1058,7 @@ if(runButtonContainer){
 }
 $("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
+$("customRunBtn").onclick=()=>{const value=prompt("Enter runs scored off the bat (0–6):","5");if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<0||n>6){alert("Enter a whole number from 0 to 6.");return;}addBatRuns(n);};
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
 $("moreClose").onclick=()=>$("moreMenu").classList.add("hidden");
 $("moreEndMatch").onclick=()=>{$("moreMenu").classList.add("hidden");$("endFirstInningsBtn").textContent=state.inningsNo===1?"End First Innings / Start Second Innings":"End Current Match";$("endMatchBackdrop").classList.remove("hidden")};
@@ -1080,9 +1196,9 @@ function confirmWicket(){
  outBatter.out=true;outBatter.dismissal=type;
  const dismissalBowler=c.bowler||"";
  outBatter.dismissalDetail=type==="Caught"?`c ${fielder} b ${dismissalBowler}`:type==="LBW"?`lbw b ${dismissalBowler}`:type==="Bowled"?`b ${dismissalBowler}`:type==="Stumped"?`st ${fielder} b ${dismissalBowler}`:type==="Run out"?`run out (${fielder})`:type==="Hit wicket"?`hit wicket b ${dismissalBowler}`:type==="Retired hurt"?"Retired hurt":`${type} b ${dismissalBowler}`;
- c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:type,fielder,bowler:dismissalBowler,detail:outBatter.dismissalDetail});bowl().wickets++;c.partnership=0;
+ c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:type,fielder,bowler:dismissalBowler,detail:outBatter.dismissalDetail});bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;c.partnership=0;
  // This scoring flow treats a wicket delivery as a legal ball.
- const before=c.legalBalls; c.ballsFaced++; legalDelivery(); c.partnershipBalls=0; logDelivery(completedRuns?`W+${completedRuns}`:"W",completedRuns,before);
+ const before=c.legalBalls; legalDelivery(); c.partnershipBalls=0; logDelivery(completedRuns?`W+${completedRuns}`:"W",completedRuns,before,outBatter.name,dismissalBowler);
  if(nextName && c.wickets<Math.max(1,(Number(state.playerCount)||11)-1)){
   const next={name:nextName,runs:0,balls:0,fours:0,sixes:0,out:false};
   const wasStriker=outIndex===c.striker;
@@ -1107,7 +1223,8 @@ function openBowlerDialog(){
  }
  pendingBowlerSelection=true;
  const names=[...new Set([...Object.keys(c.bowlers||{}),c.bowler].filter(Boolean))];
- $("previousBowlers").innerHTML=names.length?`<div class="muted">Previously used bowlers (the last bowler cannot bowl consecutive overs)</div><div class="roster-list">${names.map(n=>`<button class="btn soft previous-bowler ${n===c.bowler?"disabled":""}" data-bowler="${esc(n)}" ${n===c.bowler?'disabled aria-disabled="true" title="Choose a different bowler"':""}>${esc(n)}${n===c.bowler?" · last bowler":""}</button>`).join("")}</div>`:'<div class="muted">No saved bowler names yet. Enter a new bowler below.</div>';
+ const limit=Math.max(1,Number(state.bowlerOverLimit)||defaultBowlerLimit(state.maxOvers));
+ $("previousBowlers").innerHTML=names.length?`<div class="muted">Bowler limit: ${limit} overs. The last bowler cannot bowl consecutive overs.</div><div class="roster-list">${names.map(n=>{const used=Math.floor((Number(c.bowlers?.[n]?.legal)||0)/6),exhausted=used>=limit;const disabled=n===c.bowler||exhausted;return `<button class="btn soft previous-bowler ${disabled?"disabled":""}" data-bowler="${esc(n)}" ${disabled?'disabled aria-disabled="true"':""}>${esc(n)}${n===c.bowler?" · last bowler":exhausted?` · limit reached (${used}/${limit})`:` · ${used}/${limit} overs`}</button>`}).join("")}</div>`:'<div class="muted">No saved bowler names yet. Enter a new bowler below.</div>';
  $("nextBowlerName").value="";
  $("bowlerBackdrop").classList.remove("hidden");
  $("previousBowlers").querySelectorAll("[data-bowler]").forEach(b=>b.onclick=()=>{
@@ -1120,7 +1237,9 @@ function closeBowlerDialog(){ $("bowlerBackdrop").classList.add("hidden"); if(pe
 function confirmBowler(){
  const name=$("nextBowlerName").value.trim();
  if(!name){alert("Choose a previous bowler or enter a new bowler name.");return}
- pushUndo();const c=cur();c.bowler=name;$("currentBowler").value=name;pendingBowlerSelection=false;
+ const c=cur(),limit=Math.max(1,Number(state.bowlerOverLimit)||defaultBowlerLimit(state.maxOvers)),used=Math.floor((Number(c.bowlers?.[name]?.legal)||0)/6);
+ if(used>=limit){alert(`${name} has reached the limit of ${limit} overs and cannot bowl another over.`);return;}
+ pushUndo();c.bowler=name;$("currentBowler").value=name;pendingBowlerSelection=false;
  // Standard end-of-over strike rotation happens once when the sixth legal ball is bowled.
  if(!c.lastOverRotationAt||c.lastOverRotationAt!==c.legalBalls){swapStrikers();c.lastOverRotationAt=c.legalBalls}
  c.overEvents=[];record(`Over complete. ${name} will bowl the next over.`);closeBowlerDialog();render();
@@ -1178,18 +1297,21 @@ function scorecardHtml(inn,idx,isCurrent){
  const batters=inn.batters||[],bowlers=Object.values(inn.bowlers||{});
  const extras=inn.extras||{wides:0,noBalls:0,byes:0,legByes:0,penalty:0};
  const target=idx===1&&state.innings[0]?state.innings[0].runs+1:null;
- const batRows=batters.map(b=>`<tr><td>${esc(b.name)}${b.out?"":""}<div class="tiny">${esc(b.dismissal|| (b.out?"OUT":"not out"))}</div></td><td>${b.runs||0}</td><td>${b.balls||0}</td><td>${b.fours||0}</td><td>${b.sixes||0}</td><td>${b.balls?((b.runs/b.balls)*100).toFixed(1):"0.0"}</td></tr>`).join("");
+ const ballsRemaining=Math.max(0,(Number(state.maxOvers)||20)*6-(Number(inn.legalBalls)||0));
+ const need=target?Math.max(0,target-total):0;
+ const reqRate=target&&ballsRemaining>0?(need/(ballsRemaining/6)).toFixed(2):"—";
+ const batRows=batters.map(b=>{const detail=b.out?(b.dismissalDetail||b.dismissal||"Out"):"";return `<tr><td><b>${esc(b.name)}${b.out?"":"*"}</b>${detail?`<div class="score-menu-dismissal">${esc(detail)}</div>`:`<div class="score-menu-dismissal">&nbsp;</div>`}</td><td>${b.runs||0}</td><td>${b.balls||0}</td><td>${b.fours||0}</td><td>${b.sixes||0}</td><td>${b.balls?((b.runs/b.balls)*100).toFixed(2):"0.00"}</td></tr>`}).join("");
  const bowlRows=bowlers.map(b=>`<tr><td>${esc(b.name)}</td><td>${Math.floor((b.legal||0)/6)}.${(b.legal||0)%6}</td><td>${b.runs||0}</td><td>${b.wickets||0}</td><td>${b.wides||0}</td><td>${b.noBalls||0}</td><td>${((b.runs||0)/Math.max((b.legal||0)/6,1/6)).toFixed(1)}</td></tr>`).join("")||'<tr><td colspan="7">No bowling figures yet</td></tr>';
  const partnerships=inn.partnerships||[];
  const fow=inn.fallOfWickets||[];
  const dl=inn.deliveryLog||[];
  return `<details class="score-menu-section" ${isCurrent?"open":""}><summary><span>${esc(team)}</span><span>${total}/${wickets} (${Math.floor(ov/6)}.${ov%6})</span></summary><div class="score-menu-content">
- <div class="score-menu-score">${total}/${wickets} <span class="muted">(${Math.floor(ov/6)}.${ov%6} overs)</span></div>${target?`<div class="muted">Target ${target} • Need ${Math.max(0,target-total)}</div>`:""}
+ <div class="score-menu-score">${total}/${wickets} <span class="muted">(${Math.floor(ov/6)}.${ov%6} overs)</span></div>${target?`<div class="score-menu-chase">TARGET ${target} <span>NEED ${need} RUNS FROM ${ballsRemaining} BALLS</span><small>CRR ${inn.legalBalls?(total/(inn.legalBalls/6)).toFixed(2):"0.00"} · REQUIRED RR ${reqRate}</small></div>`:""}
  <div class="score-menu-subhead">Batting</div><div style="overflow-x:auto"><table class="score-menu-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${batRows||'<tr><td colspan="6">No batters</td></tr>'}</tbody></table></div>
  <div class="muted" style="margin-top:7px">Extras: W ${extras.wides||0} • NB ${extras.noBalls||0} • B ${extras.byes||0} • LB ${extras.legByes||0} • Pen ${extras.penalty||0}</div>
  <div class="score-menu-subhead">Bowling</div><div style="overflow-x:auto"><table class="score-menu-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Wd</th><th>Nb</th><th>ER</th></tr></thead><tbody>${bowlRows}</tbody></table></div>
- <div class="score-menu-subhead">Partnerships</div>${partnerships.length?partnerships.map((p,i)=>`<div class="muted" style="padding:5px 0;border-bottom:1px solid #eee">${i+1}. ${esc(p.batters||"Batting pair")} — ${p.runs} runs (${Number(p.balls)||0} balls)</div>`).join(""):`<div class="muted">Current partnership: ${inn.partnership||0} runs</div>`}
- <div class="score-menu-subhead">Fall of wickets</div>${fow.length?fow.map(w=>`<div class="muted" style="padding:5px 0;border-bottom:1px solid #eee">${w.wicket}-${w.score} (${esc(w.batter)}, ${esc(w.overs)} ov) — ${esc(w.dismissal||"Wicket")}${w.fielder?`, fielder ${esc(w.fielder)}`:""}</div>`).join(""):'<div class="muted">No wickets yet</div>'}
+ <div class="score-menu-subhead">Partnerships</div>${partnerships.length?partnerships.map((p,i)=>{const f=p.batterScores||[];return `<div class="score-menu-partnership"><span>${f[0]?`${esc(f[0].name)}${f[0].out?"":"*"} <b>${Number(f[0].runs)||0}(${Number(f[0].balls)||0})</b>`:esc((p.batters||"Batting pair").split(" & ")[0])}</span><strong>${Number(p.runs)||0} (${Number(p.balls)||0})</strong><span>${f[1]?`<b>${Number(f[1].runs)||0}(${Number(f[1].balls)||0})</b> ${esc(f[1].name)}${f[1].out?"":"*"}`:esc((p.batters||"").split(" & ")[1]||"")}</span></div>`}).join(""):`<div class="score-menu-partnership"><span>${esc(inn.batters?.[inn.striker]?.name||"Batter")}*</span><strong>${Number(inn.partnership)||0} (${Number(inn.partnershipBalls)||0})</strong><span>${esc(inn.batters?.[inn.nonStriker]?.name||"Batter")}*</span></div>`}
+ <div class="score-menu-subhead">Fall of wickets</div>${fow.length?fow.map(w=>`<div class="muted" style="padding:5px 0;border-bottom:1px solid #eee">${w.wicket}-${w.score} (${esc(w.batter)}, ${esc(w.overs)} ov) — ${esc(w.detail||w.dismissal||"Wicket")}${!w.detail&&w.fielder?`, fielder ${esc(w.fielder)}`:""}</div>`).join(""):'<div class="muted">No wickets yet</div>'}
  </div></details>`;
 }
 function uniqueDisplayedInnings(source){
@@ -1213,7 +1335,7 @@ function renderOversMenu(){
   const team=state.teams[inn.batting]||`Team ${i+1}`,dl=inn.deliveryLog||[],groups={};
   dl.forEach(d=>(groups[d.over]||(groups[d.over]=[])).push(d));
   const score=inn.runs||0,wickets=inn.wickets||0;
-  return `<details class="score-menu-section" ${i===innings.length-1?"open":""}><summary><span>${esc(team)}</span><span>${score}/${wickets}</span></summary><div class="score-menu-content">${Object.keys(groups).sort((a,b)=>Number(b)-Number(a)).map(over=>`<div class="score-menu-over"><b>Over ${over}</b><div class="muted">${(groups[over]||[]).reduce((s,d)=>s+(d.runs||0),0)} runs</div><div>${groups[over].map(d=>`<span class="score-menu-pill ${d.label==="W"?"wicket":(/Wd|Nb|B|LB/.test(d.label)?"extra":"")}">${esc(d.label)}</span>`).join("")}</div></div>`).join("")||'<div class="muted">No balls recorded yet.</div>'}</div></details>`;
+  return `<details class="score-menu-section" ${i===innings.length-1?"open":""}><summary><span>${esc(team)}</span><span>${score}/${wickets}</span></summary><div class="score-menu-content">${Object.keys(groups).sort((a,b)=>Number(b)-Number(a)).map(over=>`<details class="score-menu-over" ${Number(over)===Math.max(...Object.keys(groups).map(Number))?"open":""}><summary><b>Over ${over}</b><span class="muted">${(groups[over]||[]).reduce((s,d)=>s+(d.runs||0),0)} runs</span></summary><div class="score-menu-ball-row">${groups[over].map(d=>`<span class="score-menu-pill ${d.label==="W"?"wicket":(/Wd|Nb|B|LB/.test(d.label)?"extra":"")}">${esc(d.label)}</span>`).join("")}</div><div class="score-menu-commentary">${groups[over].map(d=>`<div><b>${Number(d.over)}.${Number(d.ball)}</b><span>${esc(d.commentary|| (d.label==="W"?"Wicket":`${d.runs||0} run(s)`))}</span><strong>${esc(d.label)}</strong></div>`).join("")}</div></details>`).join("")||'<div class="muted">No balls recorded yet.</div>'}</div></details>`;
  }).join("");
 }
 function openMatchMenu(tab="scoreboard"){
@@ -1229,6 +1351,7 @@ function setMenuTab(tab){
  $("tabOvers").className="btn "+(!score?"blue":"soft");
 }
 $("mainMenuBtn").onclick=()=>openMatchMenu("scoreboard");
+$("liveChangeBowlerBtn").onclick=()=>openBowlerDialog();
 $("closeMatchMenu").onclick=()=>$("matchMenuBackdrop").classList.add("hidden");
 $("tabScoreboard").onclick=()=>setMenuTab("scoreboard");
 $("tabOvers").onclick=()=>setMenuTab("overs");
@@ -1243,14 +1366,20 @@ window.__JCL_getFirebasePayload=()=>{
  const bowlerStats=(c.bowlers||{})[c.bowler]||{};
  const currentOverNo=Math.floor(legal/6)+1;
  const currentOverBalls=(c.deliveryLog||[]).filter(d=>Number(d.over)===currentOverNo).map(d=>({ball:d.ball,label:d.label,runs:d.runs}));
+ const currentBatters=(c.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out,dismissal:b.dismissalDetail||b.dismissal||""}));
+ const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
+ const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
+ const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
+ if(activePair.length===2&&(Number(c.partnership)||0)>0){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
+ const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
  const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;if(activeRuns>0||activeBalls>0){const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(Boolean);const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
- return {MatchCode:jclMatchId,AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:striker.name||"",StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:non.name||"",NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20};
+ return {MatchCode:jclMatchId,AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:striker.name||"",StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:non.name||"",NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
 };
 window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
  if(!saved||!saved.current)throw new Error("This match does not contain a restorable saved state.");
  state=saved; manualTarget=Number(saved.manualTarget)>0?Number(saved.manualTarget):null; jclMatchId=docId; undoStack=Array.isArray(savedUndoStack)?savedUndoStack.slice(-12):[]; widePending=false; pendingBowlerSelection=false;
  $("teamA").value=state.teams?.[0]||"Team 1"; $("teamB").value=state.teams?.[1]||"Team 2"; $("matchName").value=state.matchName||"JCL Match"; $("matchCountry").value=state.matchCountry||"India"; $("matchState").value=state.matchState||""; $("matchCity").value=state.matchCity||"";
- $("maxOvers").value=String(state.maxOvers||20); $("playerCount").value=String(state.playerCount||11)=== "11"?"11":"manual"; $("manualPlayerCount").value=String(state.playerCount||11); $("manualPlayerCount").classList.toggle("hidden",$("playerCount").value!=="manual"); $("currentBowler").value=state.current.bowler||"Bowler 1";
+ $("maxOvers").value=String(state.maxOvers||20);$("maxOversPerBowler").value=String(state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers||20));syncPowerplayOptions(state.maxOvers||20,String(state.powerplayOvers||""));$("maxOversPerBowler").max=String(state.maxOvers||20); $("playerCount").value=String(state.playerCount||11)=== "11"?"11":"manual"; $("manualPlayerCount").value=String(state.playerCount||11); $("manualPlayerCount").classList.toggle("hidden",$("playerCount").value!=="manual"); $("currentBowler").value=state.current.bowler||"Bowler 1";
  const overlayUrl=new URL("jalandhar-cricket-live/",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);jclOverlayUrl=overlayUrl.href;
  document.body.classList.remove("home-mode");document.body.classList.add("match-live"); render(); record("Match restored. Continue scoring.");
 };
@@ -1292,7 +1421,7 @@ $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){a
 window.__JCL_publishFirebase=async()=>{
  await waitAuth;const p=window.__JCL_getFirebasePayload?.();if(!p||!p.MatchCode||!currentUser)return;
  const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
- const publicPayload={MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,Toss:p.Toss,MaxOvers:p.MaxOvers};
+ const publicPayload={MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
  const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});if(comparable===lastJson||busy){if(busy)queued=true;return;}lastJson=comparable;busy=true;
  try{await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});}
  catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="Firebase sync error: "+e.message;}
@@ -1328,7 +1457,27 @@ window.__JCL_openSavedScorecard=async(id)=>{
  }catch(e){popup.document.open();popup.document.write(`<p style="font-family:Arial;padding:20px">${String(e.message||e).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}</p>`);popup.document.close();}
 };
 function openSavedMatchScorecard(id){if(window.__JCL_openSavedScorecard)window.__JCL_openSavedScorecard(id);else alert("Scorecard service is still loading. Please try again.");}
-function showHome(){document.body.classList.add("home-mode");document.body.classList.remove("match-live");$("jclHome").classList.remove("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.add("hidden");}
+
+async function renderHomeDashboard(){
+ const host=$("homeLiveMatchesList"); if(!host)return;
+ host.innerHTML='<div class="home-empty-live">Checking active matches…</div>';
+ try{
+  if(!window.__JCL_listMatches){host.innerHTML='<div class="home-empty-live">Sign in to view your live matches.</div>';return;}
+  const matches=await window.__JCL_listMatches("history");
+  const live=(matches||[]).filter(m=>String(m.Status||"live").toLowerCase()!=="completed").slice(0,3);
+  if(!live.length){host.innerHTML='<div class="home-empty-live">No live match right now. Start a New Match below.</div>';return;}
+  host.innerHTML=live.map(m=>{
+   const a=m.TeamA||"Team A",b=m.TeamB||"Team B";
+   const scoreA=historyScoreFor(m,a),scoreB=historyScoreFor(m,b);
+   const current=m.FullState?.current||{};
+   const liveScore=current.runs!==undefined?`${current.runs}/${current.wickets||0} · ${Math.floor((current.legalBalls||0)/6)}.${(current.legalBalls||0)%6} ov`:"Match in progress";
+   return `<div class="home-live-match"><div><b>${esc(a)} vs ${esc(b)}</b><small>${esc(liveScore)}${m.Toss?` · ${esc(m.Toss)}`:""}</small></div><button class="btn green" data-home-resume="${esc(m.id||"")}">Resume</button></div>`;
+  }).join("");
+  host.querySelectorAll("[data-home-resume]").forEach(btn=>btn.onclick=()=>window.__JCL_openRemoteMatch(btn.dataset.homeResume).catch(e=>alert(e.message)));
+ }catch(e){host.innerHTML='<div class="home-empty-live">Could not load live matches. Open Match History to refresh.</div>';}
+}
+
+function showHome(){document.body.classList.add("home-mode");document.body.classList.remove("match-live");$("jclHome").classList.remove("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.add("hidden");renderHomeDashboard();}
 function showScorer(){updateMultipleModeBadge();document.body.classList.remove("home-mode");$("jclHome").classList.add("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.remove("hidden");}
 window.__JCL_showHome=showHome;
 function showPanel(title,html){$("jclHome").classList.add("hidden");$("homePanel").classList.remove("hidden");$("homePanelTitle").textContent=title;$("homePanelContent").innerHTML=html;window.showPanel=showPanel;}
@@ -1394,10 +1543,10 @@ async function listScreen(mode){
   $("homePanelContent").querySelectorAll("[data-delete-match]").forEach(b=>b.onclick=()=>deleteSavedMatch(b.dataset.deleteMatch));
  }catch(e){showPanel("Error",`<p>${esc(e.message)}</p>`);}
 }
-$("homeNewMatch").onclick=()=>{localStorage.removeItem("jclMultipleMatchMode");localStorage.removeItem("jclTournamentMode");updateMultipleModeBadge();showScorer();document.body.classList.remove("match-live");window.scrollTo(0,0);};$("returnHomeBtn").onclick=()=>showHome();
+$("homeNewMatch").onclick=()=>{localStorage.removeItem("jclMultipleMatchMode");localStorage.removeItem("jclTournamentMode");updateMultipleModeBadge();showScorer();document.body.classList.remove("match-live");window.scrollTo(0,0);};$("returnHomeBtn").onclick=()=>downloadScorecardPDF();
 $("homeHistory").onclick=()=>listScreen("history");$("homeMultipleMatches").onclick=()=>showModeLanding("multiple");$("homeBack").onclick=()=>showHome();
 $("homePrism").onclick=()=>showPanel("How to Go Live (PRISM Guide)",`<div class="guide-step"><b>1. Copy the overlay link</b><br>Open JCL Cricket Scorer, open the match you want to stream, and tap <b>Copy Overlay Link</b>. Copy the complete link that starts with <b>https://</b>.</div><div class="guide-step"><b>2. Open PRISM Live Studio</b><br>Open PRISM Live Studio and go to your live-stream setup.</div><div class="guide-step"><b>3. Find Website</b><br>Swipe the source/options row to the left until <b>Website</b> appears, then tap <b>Website</b>.</div><div class="guide-step"><b>4. Paste the link</b><br>Paste the copied <b>HTTPS overlay URL</b> into the Website URL field. Do not paste an HTML file or just the word “HTML”. Enter the title <b>JCL Live Score</b>, then tap <b>Open / Add</b>.</div><div class="guide-step"><b>5. Show the overlay</b><br>When the website source/title appears in the preview, tap it to show the scoreboard on the stream canvas.</div><div class="guide-step"><b>6. Set the size and position</b><br>Switch the stream layout to landscape if needed. Resize and position the overlay so the scorecard is readable without covering the batter or ball. Check the preview before going live.</div><div class="guide-step"><b>7. Start the live stream</b><br>Confirm the score is updating, then start your broadcast in PRISM. Keep JCL Cricket Scorer running while scoring.</div>`);
 $("homeInstructions").onclick=()=>showPanel("Instructions",`<div class="guide-step"><b>1. Single Match</b><br>Tap <b>Create Match</b>, enter both team names, choose the overs and match settings, complete the toss and enter the opening players. Score ball by ball. When the match finishes, you can view the full scorecard or download/print it as a PDF. The regular Match History keeps single matches separate from Multiple Match sessions.</div><div class="guide-step"><b>2. Create a Multiple-Match Session</b><br>Open <b>Multiple Matches</b>, choose <b>Create Multiple Match Session</b>, enter a session name, add all participating teams and select the two teams for Match 1. For example, a three-team session can be named <b>Three Team Tournament</b>. The session name and start date identify this tournament in history.</div><div class="guide-step"><b>3. Play the next match</b><br>Score Match 1 normally. When it finishes, tap <b>Next Match</b> and select the next pair from the same team list. Repeat for Match 2, Match 3 and any further matches. All completed matches are grouped under that same session; their scores and Man of the Match entries are saved separately.</div><div class="guide-step"><b>4. End and resume a session</b><br>Tap <b>End Multiple-Match Session</b> when the tournament is finished. The session moves to <b>Multiple Match History</b>. If you want to continue it later, open its history card and tap <b>Resume Match</b>. The saved match opens again, and you can continue the same session with <b>Next Match</b> instead of creating a new tournament. Create a new session only when you want a separate tournament and a separate points table.</div><div class="guide-step"><b>5. Session history options</b><br>Each session card has <b>Resume Match</b>, <b>Open Scoreboard</b>, <b>Copy Overlay</b> and <b>Point Table</b>. Resume Match reopens scoring. Open Scoreboard lists Match 1, Match 2, Match 3, etc.; choose a match to open its full printable scorecard, including batting, bowling, extras and fall of wickets—not the live overlay. Copy Overlay copies the live scoreboard link for PRISM. Point Table opens the session's standings only when you tap it.</div><div class="guide-step"><b>6. Points table</b><br>A win gives the winning team <b>2 points</b>; a tie gives <b>1 point to each team</b>; a loss gives <b>0 points</b>. The table shows matches played, wins, losses, ties and total points, along with each completed match and its Man of the Match entry.</div><div class="guide-step"><b>7. PRISM Live Studio</b><br>Copy the match's HTTPS Overlay Link from JCL. In PRISM Live Studio, swipe the source row left until <b>Website</b> appears, paste the complete URL (not an HTML file), enter the title <b>JCL Live Score</b>, and tap Open/Add. Tap the website source/title in the preview to place the overlay on the canvas, resize it to fit the landscape stream, check readability, and then start the broadcast.</div>`);
-const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");}else{document.body.classList.add("home-mode");}
+const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");renderHomeDashboard();}else{document.body.classList.add("home-mode");}
 </script>
 </body></html>

@@ -20,6 +20,28 @@
 .bowling{background:linear-gradient(135deg,#0c1b2b,#172a40);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:5px}.bowler-name{font-size:clamp(13px,1.65vw,19px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bowler-figures{font-size:clamp(9px,1.05vw,12px);font-weight:900;line-height:1.35;white-space:normal}.bowler-figures span{color:var(--gold)}.ball-row{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:nowrap}.ball{display:grid;place-items:center;min-width:clamp(17px,2vw,24px);height:clamp(17px,2vw,24px);padding:0 3px;border-radius:50%;background:#e9eef5;color:#142236;font-size:clamp(8px,.95vw,11px);font-weight:1000}.ball.wicket{background:var(--red);color:#fff}.ball.boundary{background:var(--gold);color:#111}.ball.extra{background:#2d7ec1;color:#fff}.ball-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.over-label{font-size:clamp(8px,.9vw,10px);font-weight:900;color:var(--gold);text-transform:uppercase;white-space:nowrap;transform:translateY(5px)}.state{position:fixed;left:2%;bottom:0;font-size:9px;color:#fff;background:#0008;padding:2px 5px;border-radius:3px;max-width:60%;opacity:.75}
 .over-card{position:fixed;left:1%;right:1%;bottom:2.2%;z-index:24;padding:10px 14px;background:linear-gradient(115deg,rgba(5,15,28,.98),rgba(13,30,49,.98));border:2px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 8px 30px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}.over-card.show{opacity:1;visibility:visible}.over-card .oc-title{font-size:clamp(10px,1.2vw,14px);font-weight:900;letter-spacing:2px;color:#ffd166}.over-card .oc-score{font-family:'Oswald',Inter,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.05;color:#fff}.over-card .oc-meta{font-size:clamp(10px,1.1vw,13px);font-weight:800;color:#dbe7f5}.oc-table{width:100%;border-collapse:collapse;margin-top:5px;font-size:clamp(9px,1.1vw,13px);text-align:left}.oc-table th,.oc-table td{padding:4px 7px;border-bottom:1px solid #ffffff25}.oc-table th{color:#ffd166;font-size:.9em}.oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center}.oc-table .oc-section td{background:#ffffff12;color:#ffd166;font-weight:900;letter-spacing:.7px}.oc-foot{margin-top:5px;font-size:clamp(9px,1vw,12px);color:#dbe7f5;font-weight:800}@media(max-width:700px){.over-card{left:1%;right:1%;bottom:2%;padding:6px 5px}.oc-table th,.oc-table td{padding:3px 2px;font-size:8px}}@media(max-width:460px){.over-card{left:.5%;right:.5%;bottom:2%;padding:4px 3px}.oc-table th,.oc-table td{padding:2px 1px;font-size:6.5px}}
 
+/* Full scorecard shown at innings checkpoints and powerplay completion. */
+.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#f7f8fa;color:#17232d;border:3px solid #00ad84;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
+.over-card.show{opacity:1;visibility:visible;pointer-events:auto}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#00ad84;color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
+.oc-brand{font-size:clamp(12px,1.5vw,21px);font-weight:900;letter-spacing:.4px}
+.oc-meta{font-size:clamp(10px,1.1vw,15px);font-weight:700;text-align:right}
+.oc-score{font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.05}
+.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#147d67;margin:0 2px}
+.oc-section{background:#fff;border:1px solid #dce3e8;border-radius:6px;overflow:hidden}
+.oc-section h3{margin:0;padding:5px 9px;background:#e8f2ef;color:#1d3b3b;font-size:clamp(11px,1.15vw,16px);font-weight:900}
+.oc-table{width:100%;border-collapse:collapse;font-size:clamp(9px,1vw,14px);text-align:left;margin:0}
+.oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #e0e5e8}
+.oc-table th{background:#f0f3f5;color:#273944;font-weight:900}
+.oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center;white-space:nowrap}
+.oc-table .oc-dismiss{display:block;color:#63717b;font-size:.86em;font-weight:500;margin-top:2px;white-space:normal}
+.oc-table .oc-notout{color:#1682b4;font-weight:900}
+.oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.7vw,10px)}
+.oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #e0e5e8;font-size:clamp(8px,.9vw,12px)}
+.oc-partnership strong{color:#147d67;white-space:nowrap}
+.oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
+@media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
+
 /* Large boundary banner overlays the full lower-third scoreboard briefly. */
 .boundary-banner{position:fixed;left:1%;right:1%;bottom:2.2%;height:clamp(112px,24vh,190px);z-index:25;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);background:linear-gradient(105deg,rgba(4,13,25,.94),rgba(12,29,48,.88));border:3px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 0 35px #ffd16655,0 5px 24px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
 .boundary-banner.show{opacity:1;visibility:visible;transform:scale(1)}
@@ -278,7 +300,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 </div>
 <div class="match-finish" id="matchFinish" aria-live="polite"><div class="finish-title">🏆 MATCH RESULT 🏆</div><div class="finish-result" id="finishResult">Match completed</div><div id="finishScorecards"></div><div class="finish-caption">FINAL SCORECARD · CRICKET SCORER BY JCL</div></div>
 <div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span></div>
-<div class="over-card" id="overCard" aria-hidden="true"><div class="oc-title">END OF OVER SCORECARD</div><div class="oc-score" id="ocScore">0/0</div><div class="oc-meta" id="ocMeta">1.0 OVERS</div><table class="oc-table"><thead><tr><th>BATTER</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr></thead><tbody id="ocBatters"></tbody></table><div class="oc-foot" id="ocBowler">BOWLER · 0.0 OV · 0/0</div></div>
+<div class="over-card" id="overCard" aria-hidden="true"></div>
 <div class="state" id="state">Connecting to live score…</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -303,19 +325,35 @@ function showBoundaryBanner(kind, milestoneRuns=0, batterName=""){
  const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="milestone"?3500:2100);
 }
 function showOverCard(d){
- const el=$("overCard");$("ocScore").textContent=`${d.Runs??0}/${d.Wickets??0}`;
- const overs=safe(d.Overs,`${Math.floor((Number(d.LegalBalls)||0)/6)}.0`);
- const overBalls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
- let overRuns=0;overBalls.forEach(b=>{overRuns+=Number(b.runs??b.totalRuns??0)||0;});
- $("ocMeta").innerHTML=`${overs} OVERS · THIS OVER ${overRuns} RUNS`;
- const rows=[{name:d.Striker, r:d.StrikerRuns, b:d.StrikerBalls, f:d.StrikerFours, s:d.StrikerSixes, active:true},{name:d.NonStriker,r:d.NonStrikerRuns,b:d.NonStrikerBalls,f:d.NonStrikerFours,s:d.NonStrikerSixes,active:false}];
- // Dismissed batters are shown when the scorer supplies a FallOfWickets/BattingCard array.
- const dismissed=Array.isArray(d.BattingCard)?d.BattingCard.filter(x=>x&&x.out):Array.isArray(d.FallOfWickets)?d.FallOfWickets.filter(x=>x&&x.name):[];
- const all=[...dismissed.map(x=>({name:x.name||x.batter||x.player,r:x.runs??x.Runs,b:x.balls??x.Balls,f:x.fours??x.Fours,s:x.sixes??x.Sixes,out:true})),...rows];
- $("ocBatters").innerHTML=all.map(x=>`<tr><td>${safe(x.name,"Batter")}${x.out?" (out)":x.active?" *":""}</td><td>${x.r??0}</td><td>${x.b??0}</td><td>${x.f??0}</td><td>${x.s??0}</td></tr>`).join("");
- const legal=Number(d.BowlerLegal)||0;const bo=`${Math.floor(legal/6)}.${legal%6}`;const econ=legal?((Number(d.BowlerRuns)||0)/(legal/6)).toFixed(2):"0.00";
- $("ocBowler").textContent=`BOWLER: ${safe(d.Bowler,"Bowler")} · ${bo} OV · ${d.BowlerWickets??0}/${d.BowlerRuns??0} · ECON ${econ}`;
- el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),3000);
+ const el=$("overCard"),sc=d.LiveScorecard||{};
+ const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const overs=safe(d.Overs,`${Math.floor((Number(d.LegalBalls)||0)/6)}.${(Number(d.LegalBalls)||0)%6}`);
+ const batters=Array.isArray(sc.batters)?sc.batters:[];
+ const bowlers=Array.isArray(sc.bowlers)?sc.bowlers:[];
+ const partnerships=Array.isArray(sc.partnerships)?sc.partnerships:[];
+ const fow=Array.isArray(sc.fallOfWickets)?sc.fallOfWickets:[];
+ const target=Number(d.Target)||0,need=target?Math.max(0,target-(Number(d.Runs)||0)):0;
+ const ballsLeft=target?Math.max(0,(Number(d.MaxOvers)||20)*6-(Number(d.LegalBalls)||0)):0;
+ const battingRows=batters.map(b=>{
+  const notOut=!b.out;
+  const sr=Number(b.balls)?(Number(b.runs||0)/Number(b.balls)*100).toFixed(2):"0.00";
+  return `<tr><td><b>${escHtml(b.name)}${notOut?"*":""}</b>${b.out&&b.dismissal?`<span class="oc-dismiss">${escHtml(b.dismissal)}</span>`:""}</td><td>${Number(b.runs)||0}</td><td>${Number(b.balls)||0}</td><td>${Number(b.fours)||0}</td><td>${Number(b.sixes)||0}</td><td>${sr}</td></tr>`;
+ }).join("");
+ const bowlingRows=bowlers.map(b=>{
+  const l=Number(b.legal)||0,ov=`${Math.floor(l/6)}.${l%6}`,eco=l?(Number(b.runs||0)/(l/6)).toFixed(2):"0.00";
+  return `<tr><td>${escHtml(b.name)}</td><td>${ov}</td><td>${Number(b.runs)||0}</td><td>${Number(b.wickets)||0}</td><td>${eco}</td></tr>`;
+ }).join("");
+ const partnershipRows=partnerships.map(p=>`<div class="oc-partnership"><span>${escHtml(p.batters||"Batting pair")}</span><strong>${Number(p.runs)||0} (${Number(p.balls)||0})</strong></div>`).join("");
+ const fowRows=fow.map(w=>`<tr><td>${Number(w.wicket)||0}</td><td>${escHtml(w.batter||"Batter")}</td><td>${Number(w.score)||0}</td><td>${escHtml(w.overs||"")}</td><td>${escHtml(w.detail||w.dismissal||"Wicket")}</td></tr>`).join("");
+ const powerplay=Number(d.PowerplayOvers)||0;
+ const checkpoint=(Number(d.LegalBalls)||0)/6;
+ el.innerHTML=`<div class="oc-top"><div><div class="oc-brand">CRICKET SCORER BY JCL · ${escHtml(sc.team||d.BattingTeam||"LIVE SCORECARD")}</div><div class="oc-score">${Number(d.Runs)||0}/${Number(d.Wickets)||0} <span style="font-size:.45em">(${overs} Ov)</span></div></div><div class="oc-meta">END OF OVER ${checkpoint}<br>${escHtml(d.Title||"LIVE MATCH")}</div></div>
+ ${target?`<div class="oc-target">TARGET ${target} · NEED ${need} RUNS FROM ${ballsLeft} BALLS · REQUIRED RR ${ballsLeft?(need/(ballsLeft/6)).toFixed(2):"—"}</div>`:""}
+ <div class="oc-section"><h3>Batting</h3><table class="oc-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${battingRows||'<tr><td colspan="6">No batting figures yet</td></tr>'}</tbody></table></div>
+ <div class="oc-section"><h3>Bowling</h3><table class="oc-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Eco</th></tr></thead><tbody>${bowlingRows||'<tr><td colspan="5">No bowling figures yet</td></tr>'}</tbody></table></div>
+ <div class="oc-grid"><div class="oc-section"><h3>Partnerships</h3>${partnershipRows||'<div class="oc-foot">No partnerships yet</div>'}</div><div class="oc-section"><h3>Fall of Wickets</h3><table class="oc-table"><thead><tr><th>Wkt</th><th>Batter</th><th>Score</th><th>Over</th><th>How out</th></tr></thead><tbody>${fowRows||'<tr><td colspan="5">No wickets yet</td></tr>'}</tbody></table></div></div>
+ <div class="oc-foot">POWERPLAY: ${powerplay?`${powerplay} OVERS`:"Not set"} · * NOT OUT · CRICKET SCORER BY JCL</div>`;
+ el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),10000);
 }
 function detectEvents(d){
  if(!previousSnapshot){previousSnapshot=d;return;}
@@ -325,20 +363,25 @@ function detectEvents(d){
  const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0}];
  let milestoneHit=null;
  for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(!np)continue;const m=milestones.find(n=>op.runs<n&&np.runs>=n);if(m){milestoneHit={runs:m,name:np.name};break;}}
- if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);previousSnapshot=d;return;}
+ if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);}
  const oldLegal=Number(old.LegalBalls)||0;const newLegal=Number(d.LegalBalls)||0;
  const oldRuns=Number(old.Runs)||0;const newRuns=Number(d.Runs)||0;const oldWickets=Number(old.Wickets)||0;const newWickets=Number(d.Wickets)||0;
  const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
- // Any newly recorded ball dismisses the previous over summary immediately.
- if(ballChanged||newLegal>oldLegal||newRuns!==oldRuns||newWickets!==oldWickets){$("overCard").classList.remove("show");clearTimeout(overCardTimer);}
+ // Keep the full scorecard visible for its complete 10-second display window.
  if(newWickets>oldWickets){showBoundaryBanner("wicket");}
  else if(ballChanged||newRuns>oldRuns){
    const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
    if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");}
    else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");}
  }
- // Trigger once when legal-ball count reaches a completed over (6, 12, 18...).
- if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0&&d.Status!=="completed"&&d.Status!=="innings-complete")showOverCard(d);
+ // Show the full scorecard after each fifth-of-innings checkpoint and at powerplay end.
+ if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){
+  const completedOvers=newLegal/6,maxOvers=Number(d.MaxOvers)||20;
+  const checkpoints=Array.from({length:5},(_,i)=>Math.ceil(maxOvers*(i+1)/5));
+  const regularCheckpoint=checkpoints.includes(completedOvers);
+  const powerplayEnd=Number(d.PowerplayOvers)>0&&completedOvers===Number(d.PowerplayOvers);
+  if((regularCheckpoint||powerplayEnd)&&d.Status!=="completed")showOverCard(d);
+ }
  previousSnapshot=d;
 }
 function updateResultBanner(d){

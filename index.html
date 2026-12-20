@@ -1053,27 +1053,18 @@ function buildPrintableScorecard(){
  #jclHome .home-quick-grid>.home-action{min-height:70px!important}
 }
 </style>
+
+<style>
+body.theme-green-white #signOutBtn,
+body.theme-green-white .home-resume-btn{background:#087d62!important;color:#fff!important;border:1px solid #066a53!important}
+body.theme-grey-black #signOutBtn,
+body.theme-grey-black .home-resume-btn{background:#303030!important;color:#fff!important;border:1px solid #666!important}
+body.theme-grey-black #signOutBtn:hover,
+body.theme-grey-black .home-resume-btn:hover{background:#454545!important}
+</style>
 </head><body><header class="top"><div class="brand">CRICKET SCORER BY JCL<div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${escHtml(state.teams[0])} vs ${escHtml(state.teams[1])} · ${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
   <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script>
-<script>
-(function(){
-  const key = "jcl_colour_theme";
-  const select = document.getElementById("jclThemeSelect");
-  function applyTheme(value){
-    const theme = value === "grey-black" ? "grey-black" : "green-white";
-    document.body.classList.toggle("theme-grey-black", theme === "grey-black");
-    document.body.classList.toggle("theme-green-white", theme === "green-white");
-    if(select) select.value = theme;
-    try { localStorage.setItem(key, theme); } catch(e) {}
-  }
-  let saved = "green-white";
-  try { saved = localStorage.getItem(key) || "green-white"; } catch(e) {}
-  applyTheme(saved);
-  if(select) select.addEventListener("change", function(){ applyTheme(this.value); });
-})();
-</script>
-
 </body></html>`;
 }
 function downloadScorecardPDF(){
@@ -1892,4 +1883,23 @@ $("homePrism").onclick=()=>showPanel("How to Go Live (PRISM Guide)",`<div class=
 $("homeInstructions").onclick=()=>showPanel("Instructions",`<div class="guide-step"><b>1. Single Match</b><br>Tap <b>Create Match</b>, enter both team names, choose the overs and match settings, complete the toss and enter the opening players. Score ball by ball. When the match finishes, you can view the full scorecard or download/print it as a PDF. The regular Match History keeps single matches separate from Multiple Match sessions.</div><div class="guide-step"><b>2. Create a Multiple-Match Session</b><br>Open <b>Multiple Matches</b>, choose <b>Create Multiple Match Session</b>, enter a session name, add all participating teams and select the two teams for Match 1. For example, a three-team session can be named <b>Three Team Tournament</b>. The session name and start date identify this tournament in history.</div><div class="guide-step"><b>3. Play the next match</b><br>Score Match 1 normally. When it finishes, tap <b>Next Match</b> and select the next pair from the same team list. Repeat for Match 2, Match 3 and any further matches. All completed matches are grouped under that same session; their scores and Man of the Match entries are saved separately.</div><div class="guide-step"><b>4. End and resume a session</b><br>Tap <b>End Multiple-Match Session</b> when the tournament is finished. The session moves to <b>Multiple Match History</b>. If you want to continue it later, open its history card and tap <b>Resume Match</b>. The saved match opens again, and you can continue the same session with <b>Next Match</b> instead of creating a new tournament. Create a new session only when you want a separate tournament and a separate points table.</div><div class="guide-step"><b>5. Session history options</b><br>Each session card has <b>Resume Match</b>, <b>Open Scoreboard</b>, <b>Copy Overlay</b> and <b>Point Table</b>. Resume Match reopens scoring. Open Scoreboard lists Match 1, Match 2, Match 3, etc.; choose a match to open its full printable scorecard, including batting, bowling, extras and fall of wickets—not the live overlay. Copy Overlay copies the live scoreboard link for PRISM. Point Table opens the session's standings only when you tap it.</div><div class="guide-step"><b>6. Points table</b><br>A win gives the winning team <b>2 points</b>; a tie gives <b>1 point to each team</b>; a loss gives <b>0 points</b>. The table shows matches played, wins, losses, ties and total points, along with each completed match and its Man of the Match entry.</div><div class="guide-step"><b>7. PRISM Live Studio</b><br>Copy the match's HTTPS Overlay Link from JCL. In PRISM Live Studio, swipe the source row left until <b>Website</b> appears, paste the complete URL (not an HTML file), enter the title <b>JCL Live Score</b>, and tap Open/Add. Tap the website source/title in the preview to place the overlay on the canvas, resize it to fit the landscape stream, check readability, and then start the broadcast.</div>`);
 const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");renderHomeDashboard();}else{document.body.classList.add("home-mode");}
 </script>
+
+<script>
+(function(){
+  const key = "jcl_colour_theme";
+  const select = document.getElementById("jclThemeSelect");
+  function applyTheme(value){
+    const theme = value === "grey-black" ? "grey-black" : "green-white";
+    document.body.classList.toggle("theme-grey-black", theme === "grey-black");
+    document.body.classList.toggle("theme-green-white", theme === "green-white");
+    if (select) select.value = theme;
+    try { localStorage.setItem(key, theme); } catch (e) {}
+  }
+  let saved = "green-white";
+  try { saved = localStorage.getItem(key) || "green-white"; } catch (e) {}
+  applyTheme(saved);
+  if (select) select.addEventListener("change", function(){ applyTheme(this.value); });
+})();
+</script>
+
 </body></html>

@@ -178,6 +178,7 @@ body.match-live .scoring-bottom-actions .btn{min-height:43px}
 .header-scoreboard-btn,.header-share-btn{font-size:14px!important;font-weight:850!important;min-width:44px!important;min-height:40px!important;padding:8px 10px!important}
 .header-scoreboard-btn{font-size:23px!important}.header-share-btn{white-space:nowrap}
 body.match-live .scorecard{padding:0;overflow:hidden;border-radius:17px;border:1px solid #d9e5db}
+body.match-live .innings-label{padding:6px 14px;background:#fff8dc;color:#765600;font-size:11px;font-weight:800;letter-spacing:.3px}
 body.match-live .score-head{background:#00a982;color:#fff;padding:16px 17px;min-height:128px;align-items:center}
 body.match-live .score-team-label{font-size:15px;font-weight:900;letter-spacing:.4px;margin-bottom:4px;color:#eafff8}
 body.match-live .score{font-size:43px;color:#fff;letter-spacing:-1px}
@@ -237,6 +238,40 @@ body.match-live main>.scorecard>.grid3 .btn{font-size:12px;min-height:42px;paddi
 .score-menu-partnership b{color:#25382b;white-space:nowrap}
 
 @media(max-width:420px){.home-card{padding:17px 13px}.home-dashboard-tile{padding:12px;min-height:125px}.home-dashboard-tile strong{font-size:15px}.home-secondary-grid{grid-template-columns:1fr}.header-share-btn{font-size:12px!important;padding:7px!important}.score-menu-table{min-width:420px}}
+
+
+/* JCL Theme — compact mobile scoring layout, based on the supplied JCL scoring screen */
+body.match-live{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.match-live header{background:#456b8a!important;border-bottom-color:#385a76!important}
+body.match-live .scorecard{font-size:14px}
+body.match-live .score-head{min-height:94px;padding:10px 14px}
+body.match-live .score{font-size:36px}
+body.match-live .score-team-label{font-size:13px}
+body.match-live .subscore{font-size:11px}
+body.match-live .score-side .pill{font-size:11px;padding:5px 8px}
+body.match-live .score-chase{font-size:10px}
+body.match-live .live-player-stats{padding:8px 12px}
+body.match-live .live-stat-subtitle{font-size:12px;padding:5px 2px 3px}
+body.match-live .live-player-line{font-size:13px;padding:6px 2px}
+body.match-live .live-player-line strong{font-size:13px}
+body.match-live .live-player-line .tiny{font-size:10px}
+body.match-live .live-change-bowler,body.match-live .live-swap-btn{min-height:38px;margin-top:5px;padding:8px 10px;font-size:12px}
+body.match-live .delivery-card{margin:0 10px 9px;padding:10px}
+body.match-live .delivery-head h2{font-size:15px;margin-bottom:5px}
+body.match-live .delivery-head .btn{font-size:11px;min-height:34px}
+body.match-live .scoring-extras-toolbar{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;margin:0 10px 8px!important;padding:0!important}
+body.match-live .scoring-extras-toolbar .btn{min-width:0;min-height:36px!important;padding:5px 1px!important;font-size:9px!important;line-height:1.1;border-radius:8px!important;white-space:nowrap}
+body.match-live .runs{margin:0 10px 8px;padding:9px;gap:7px}
+body.match-live .runbtn{min-height:55px;font-size:21px}
+body.match-live .scoring-bottom-actions{padding:0 10px 10px}
+body.match-live .scoring-bottom-actions .btn{min-height:42px;font-size:12px}
+body.match-live .scorecard>.rowbtn{padding-left:10px;padding-right:10px}
+@media(max-width:380px){
+ body.match-live .scoring-extras-toolbar{gap:3px!important;margin-left:7px!important;margin-right:7px!important}
+ body.match-live .scoring-extras-toolbar .btn{font-size:8px!important;letter-spacing:-.2px}
+ body.match-live .runs{gap:6px;padding:8px}
+ body.match-live .runbtn{min-height:51px;font-size:19px}
+}
 
 </style>
 </head>
@@ -310,6 +345,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 </section>
 
 <section class="card scorecard">
+<div id="inningsLabel" class="innings-label" aria-live="polite">1st Innings</div>
 <div class="score-head"><div class="score-main"><div class="score-team-label" id="liveTeamName">TEAM A</div><div class="score" id="score">0/0</div><div class="subscore" id="oversText">0.0 overs • 0 legal balls</div></div><div class="score-side"><span class="pill" id="rr">CRR 0.00</span><div style="margin-top:8px" class="score-chase" id="target">Target —</div></div></div>
  <div class="rowbtn" style="margin-top:10px"><button class="btn soft" id="anytimePdfBtn">Share / Export PDF</button></div>
 
@@ -413,7 +449,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
  <div class="run-popup" style="max-width:440px">
   <h2>Live Overlay Link Ready</h2>
   <p>Copy this link for PRISM Live. To resume scoring on another device, sign in with the same Google account that created this match.</p>
-  <label for="overlayThemeSelect">Overlay theme</label><select id="overlayThemeSelect"><option value="classic">Classic Blue / Gold</option><option value="emerald">Emerald Green</option><option value="crimson">Crimson Red</option><option value="purple">Purple Night</option></select>
+  <label for="overlayThemeSelect">Overlay theme</label><select id="overlayThemeSelect"><option value="classic">JCL Theme</option><option value="emerald">Emerald Green</option><option value="crimson">Crimson Red</option><option value="purple">Purple Night</option></select>
    <label for="overlayLinkValue">Overlay Link</label><input id="overlayLinkValue" readonly value="" style="font-size:12px">
   <button id="copyOverlayLinkBtn" class="btn green run-popup-cancel">Copy Overlay Link</button>
   <button id="continueToPlayersBtn" class="btn run-popup-cancel">Continue: Select Batsmen & Bowler</button>
@@ -889,7 +925,7 @@ const chaseText=target?`${tr("target")} ${target} • Need ${runsNeeded} off ${b
 $("score").textContent=`${c.runs}/${c.wickets}`;$("liveTeamName").textContent=batTeam.toUpperCase();$("oversText").textContent=`${overs(c)} ${tr("overs")} • ${c.legalBalls} ${tr("legal")}`;$("rr").textContent=`CRR ${rr(c).toFixed(2)}`;$("target").textContent=chaseText;
 $("oTeam").textContent=batTeam.toUpperCase();$("oOther").textContent=bowlTeam.toUpperCase();$("oScore").textContent=`${c.runs}/${c.wickets}`;$("oOvers").textContent=`${overs(c)} ${tr("overs")}`;$("oMatch").textContent=state.matchName;$("oRR").textContent=`${tr("rr")} ${rr(c).toFixed(2)}`;$("oTarget").textContent=target?`${tr("target")} ${target}`:"";if($("targetNote"))$("targetNote").textContent=target?`${tr("target")}: ${target}`:`${tr("target")}: not set`;
 $("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?" *":""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
-const striker=c.batters[c.striker]||{},nonStriker=c.batters[c.nonStriker]||{},currentBowl=c.bowlers[c.bowler]||{name:c.bowler,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
+const striker=(Array.isArray(c.batters)&&c.batters[c.striker])||{name:"Select striker",runs:0,balls:0,fours:0,sixes:0},nonStriker=(Array.isArray(c.batters)&&c.batters[c.nonStriker])||{name:"Select non-striker",runs:0,balls:0,fours:0,sixes:0},currentBowl=c.bowlers[c.bowler]||{name:c.bowler||"Select bowler",legal:0,runs:0,wickets:0,wides:0,noBalls:0};
 if($("livePlayerStats"))$("livePlayerStats").style.opacity=pendingBowlerSelection?"0.55":"1";
 if($("liveBatterStats"))$("liveBatterStats").innerHTML=[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<div class="live-player-line"><span>${x.active?'<b class="striker-star" aria-label="On strike">★</b> ':""}<strong>${esc(x.b.name||"—")}</strong></span><span style="text-align:right"><strong>${x.b.runs||0} (${x.b.balls||0})</strong><br><span class="tiny">${x.b.fours||0}×4 · ${x.b.sixes||0}×6 · SR ${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</span></span></div>`).join("");
 const bo=Math.floor((currentBowl.legal||0)/6)+'.'+((currentBowl.legal||0)%6), oversBowled=(currentBowl.legal||0)/6, economy=oversBowled>0?((currentBowl.runs||0)/oversBowled).toFixed(2):"0.00";
@@ -1464,7 +1500,7 @@ async function renderHomeDashboard(){
  try{
   if(!window.__JCL_listMatches){host.innerHTML='<div class="home-empty-live">Sign in to view your live matches.</div>';return;}
   const matches=await window.__JCL_listMatches("history");
-  const live=(matches||[]).filter(m=>String(m.Status||"live").toLowerCase()!=="completed").slice(0,3);
+  const live=(matches||[]).filter(m=>String(m.Status||"live").toLowerCase()!=="completed").slice(0,1);
   if(!live.length){host.innerHTML='<div class="home-empty-live">No live match right now. Start a New Match below.</div>';return;}
   host.innerHTML=live.map(m=>{
    const a=m.TeamA||"Team A",b=m.TeamB||"Team B";

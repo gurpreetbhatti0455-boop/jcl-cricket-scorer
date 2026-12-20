@@ -1065,6 +1065,121 @@ body.theme-grey-black .home-resume-btn:hover{background:#454545!important}
 </head><body><header class="top"><div class="brand">CRICKET SCORER BY JCL<div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${escHtml(state.teams[0])} vs ${escHtml(state.teams[1])} · ${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
   <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script>
+<style>
+
+/* Final theme consistency overrides: dark theme must win over legacy green selectors */
+body.theme-grey-black.home-mode #homeLiveMatches.home-live-card{
+  background:#3d3d3d!important;
+  color:#f5f5f5!important;
+  border:1px solid #555!important;
+  box-shadow:0 3px 10px #0008!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-heading,
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match b,
+body.theme-grey-black.home-mode #homeLiveMatches .home-empty-live{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match{
+  background:#292929!important;
+  border-color:#555!important;
+  color:#f5f5f5!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match small{
+  color:#c8c8c8!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-resume-btn{
+  background:#303030!important;
+  color:#fff!important;
+  border:1px solid #666!important;
+}
+body.theme-grey-black.home-mode #signOutBtn{
+  background:#303030!important;
+  color:#fff!important;
+  border:1px solid #666!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-card{
+  background:#101010!important;
+  color:#f5f5f5!important;
+  border-color:#3a3a3a!important;
+}
+body.theme-grey-black.home-mode #homePanel #homePanelTitle,
+body.theme-grey-black.home-mode #homePanel #homeBack{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homePanel .guide-step{
+  background:#202020!important;
+  color:#f0f0f0!important;
+  border:1px solid #3d3d3d!important;
+}
+body.theme-grey-black.home-mode #homePanel .guide-step b,
+body.theme-grey-black.home-mode #homePanel .guide-step strong{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-item{
+  background:#171717!important;
+  border-color:#444!important;
+  color:#f5f5f5!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-item small,
+body.theme-grey-black.home-mode #homePanel .muted{
+  color:#bdbdbd!important;
+}
+body.theme-grey-black.home-mode #homePanel input,
+body.theme-grey-black.home-mode #homePanel select,
+body.theme-grey-black.home-mode #homePanel textarea{
+  background:#222!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.home-mode #homePanel .btn{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.home-mode #homePanel .btn.green{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#666!important;
+}
+
+/* Ensure the dark theme also covers all scoring screen green surfaces and controls */
+body.theme-grey-black.match-live .score-head,
+body.theme-grey-black.match-live .delivery-card,
+body.theme-grey-black.match-live .runs,
+body.theme-grey-black.match-live .live-player-stats,
+body.theme-grey-black.match-live .live-stat-card,
+body.theme-grey-black.match-live .live-player-line{
+  background:#111!important;
+  color:#f5f5f5!important;
+  border-color:#333!important;
+}
+body.theme-grey-black.match-live .score-head{
+  background:#080808!important;
+}
+body.theme-grey-black.match-live .live-change-bowler,
+body.theme-grey-black.match-live .live-swap-btn,
+body.theme-grey-black.match-live .header-home-btn,
+body.theme-grey-black.match-live .header-scoreboard-btn,
+body.theme-grey-black.match-live .header-share-btn,
+body.theme-grey-black.match-live #undoBtn,
+body.theme-grey-black.match-live #moreBtn{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.match-live .scoring-extras-toolbar .btn:not(#wideBtn){
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="4"],
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{
+  color:#fff!important;
+}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="4"]{background:#087d62!important}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{background:#6530c8!important}
+
+</style>
 </body></html>`;
 }
 function downloadScorecardPDF(){
@@ -1879,7 +1994,7 @@ async function listScreen(mode){
 }
 $("homeNewMatch").onclick=()=>{localStorage.removeItem("jclMultipleMatchMode");localStorage.removeItem("jclTournamentMode");updateMultipleModeBadge();showScorer();document.body.classList.remove("match-live");window.scrollTo(0,0);};$("returnHomeBtn").onclick=()=>downloadScorecardPDF();
 $("homeHistory").onclick=()=>listScreen("history");$("homeMultipleMatches").onclick=()=>showModeLanding("multiple");$("homeBack").onclick=()=>showHome();
-$("homePrism").onclick=()=>showPanel("How to Go Live (PRISM Guide)",`<div class="guide-step"><b>1. Copy the overlay link</b><br>Open JCL Cricket Scorer, open the match you want to stream, and tap <b>Copy Overlay Link</b>. Copy the complete link that starts with <b>https://</b>.</div><div class="guide-step"><b>2. Open PRISM Live Studio</b><br>Open PRISM Live Studio and go to your live-stream setup.</div><div class="guide-step"><b>3. Find Website</b><br>Swipe the source/options row to the left until <b>Website</b> appears, then tap <b>Website</b>.</div><div class="guide-step"><b>4. Paste the link</b><br>Paste the copied <b>HTTPS overlay URL</b> into the Website URL field. Do not paste an HTML file or just the word “HTML”. Enter the title <b>JCL Live Score</b>, then tap <b>Open / Add</b>.</div><div class="guide-step"><b>5. Show the overlay</b><br>When the website source/title appears in the preview, tap it to show the scoreboard on the stream canvas.</div><div class="guide-step"><b>6. Set the size and position</b><br>Switch the stream layout to landscape if needed. Resize and position the overlay so the scorecard is readable without covering the batter or ball. Check the preview before going live.</div><div class="guide-step"><b>7. Start the live stream</b><br>Confirm the score is updating, then start your broadcast in PRISM. Keep JCL Cricket Scorer running while scoring.</div>`);
+$("homePrism").onclick=()=>showPanel("How to Go Live",`<div class="guide-step"><b>1. Copy the overlay link</b><br>Open JCL Cricket Scorer, open the match you want to stream, and tap <b>Copy Overlay Link</b>. Copy the complete link that starts with <b>https://</b>.</div><div class="guide-step"><b>2. Open PRISM Live Studio</b><br>Open PRISM Live Studio and go to your live-stream setup.</div><div class="guide-step"><b>3. Find Website</b><br>Swipe the source/options row to the left until <b>Website</b> appears, then tap <b>Website</b>.</div><div class="guide-step"><b>4. Paste the link</b><br>Paste the copied <b>HTTPS overlay URL</b> into the Website URL field. Do not paste an HTML file or just the word “HTML”. Enter the title <b>JCL Live Score</b>, then tap <b>Open / Add</b>.</div><div class="guide-step"><b>5. Show the overlay</b><br>When the website source/title appears in the preview, tap it to show the scoreboard on the stream canvas.</div><div class="guide-step"><b>6. Set the size and position</b><br>Switch the stream layout to landscape if needed. Resize and position the overlay so the scorecard is readable without covering the batter or ball. Check the preview before going live.</div><div class="guide-step"><b>7. Start the live stream</b><br>Confirm the score is updating, then start your broadcast in PRISM. Keep JCL Cricket Scorer running while scoring.</div>`);
 $("homeInstructions").onclick=()=>showPanel("Instructions",`<div class="guide-step"><b>1. Single Match</b><br>Tap <b>Create Match</b>, enter both team names, choose the overs and match settings, complete the toss and enter the opening players. Score ball by ball. When the match finishes, you can view the full scorecard or download/print it as a PDF. The regular Match History keeps single matches separate from Multiple Match sessions.</div><div class="guide-step"><b>2. Create a Multiple-Match Session</b><br>Open <b>Multiple Matches</b>, choose <b>Create Multiple Match Session</b>, enter a session name, add all participating teams and select the two teams for Match 1. For example, a three-team session can be named <b>Three Team Tournament</b>. The session name and start date identify this tournament in history.</div><div class="guide-step"><b>3. Play the next match</b><br>Score Match 1 normally. When it finishes, tap <b>Next Match</b> and select the next pair from the same team list. Repeat for Match 2, Match 3 and any further matches. All completed matches are grouped under that same session; their scores and Man of the Match entries are saved separately.</div><div class="guide-step"><b>4. End and resume a session</b><br>Tap <b>End Multiple-Match Session</b> when the tournament is finished. The session moves to <b>Multiple Match History</b>. If you want to continue it later, open its history card and tap <b>Resume Match</b>. The saved match opens again, and you can continue the same session with <b>Next Match</b> instead of creating a new tournament. Create a new session only when you want a separate tournament and a separate points table.</div><div class="guide-step"><b>5. Session history options</b><br>Each session card has <b>Resume Match</b>, <b>Open Scoreboard</b>, <b>Copy Overlay</b> and <b>Point Table</b>. Resume Match reopens scoring. Open Scoreboard lists Match 1, Match 2, Match 3, etc.; choose a match to open its full printable scorecard, including batting, bowling, extras and fall of wickets—not the live overlay. Copy Overlay copies the live scoreboard link for PRISM. Point Table opens the session's standings only when you tap it.</div><div class="guide-step"><b>6. Points table</b><br>A win gives the winning team <b>2 points</b>; a tie gives <b>1 point to each team</b>; a loss gives <b>0 points</b>. The table shows matches played, wins, losses, ties and total points, along with each completed match and its Man of the Match entry.</div><div class="guide-step"><b>7. PRISM Live Studio</b><br>Copy the match's HTTPS Overlay Link from JCL. In PRISM Live Studio, swipe the source row left until <b>Website</b> appears, paste the complete URL (not an HTML file), enter the title <b>JCL Live Score</b>, and tap Open/Add. Tap the website source/title in the preview to place the overlay on the canvas, resize it to fit the landscape stream, check readability, and then start the broadcast.</div>`);
 const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");renderHomeDashboard();}else{document.body.classList.add("home-mode");}
 </script>
@@ -1902,4 +2017,119 @@ const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBad
 })();
 </script>
 
+<style>
+
+/* Final theme consistency overrides: dark theme must win over legacy green selectors */
+body.theme-grey-black.home-mode #homeLiveMatches.home-live-card{
+  background:#3d3d3d!important;
+  color:#f5f5f5!important;
+  border:1px solid #555!important;
+  box-shadow:0 3px 10px #0008!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-heading,
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match b,
+body.theme-grey-black.home-mode #homeLiveMatches .home-empty-live{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match{
+  background:#292929!important;
+  border-color:#555!important;
+  color:#f5f5f5!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-live-match small{
+  color:#c8c8c8!important;
+}
+body.theme-grey-black.home-mode #homeLiveMatches .home-resume-btn{
+  background:#303030!important;
+  color:#fff!important;
+  border:1px solid #666!important;
+}
+body.theme-grey-black.home-mode #signOutBtn{
+  background:#303030!important;
+  color:#fff!important;
+  border:1px solid #666!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-card{
+  background:#101010!important;
+  color:#f5f5f5!important;
+  border-color:#3a3a3a!important;
+}
+body.theme-grey-black.home-mode #homePanel #homePanelTitle,
+body.theme-grey-black.home-mode #homePanel #homeBack{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homePanel .guide-step{
+  background:#202020!important;
+  color:#f0f0f0!important;
+  border:1px solid #3d3d3d!important;
+}
+body.theme-grey-black.home-mode #homePanel .guide-step b,
+body.theme-grey-black.home-mode #homePanel .guide-step strong{
+  color:#fff!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-item{
+  background:#171717!important;
+  border-color:#444!important;
+  color:#f5f5f5!important;
+}
+body.theme-grey-black.home-mode #homePanel .home-item small,
+body.theme-grey-black.home-mode #homePanel .muted{
+  color:#bdbdbd!important;
+}
+body.theme-grey-black.home-mode #homePanel input,
+body.theme-grey-black.home-mode #homePanel select,
+body.theme-grey-black.home-mode #homePanel textarea{
+  background:#222!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.home-mode #homePanel .btn{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.home-mode #homePanel .btn.green{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#666!important;
+}
+
+/* Ensure the dark theme also covers all scoring screen green surfaces and controls */
+body.theme-grey-black.match-live .score-head,
+body.theme-grey-black.match-live .delivery-card,
+body.theme-grey-black.match-live .runs,
+body.theme-grey-black.match-live .live-player-stats,
+body.theme-grey-black.match-live .live-stat-card,
+body.theme-grey-black.match-live .live-player-line{
+  background:#111!important;
+  color:#f5f5f5!important;
+  border-color:#333!important;
+}
+body.theme-grey-black.match-live .score-head{
+  background:#080808!important;
+}
+body.theme-grey-black.match-live .live-change-bowler,
+body.theme-grey-black.match-live .live-swap-btn,
+body.theme-grey-black.match-live .header-home-btn,
+body.theme-grey-black.match-live .header-scoreboard-btn,
+body.theme-grey-black.match-live .header-share-btn,
+body.theme-grey-black.match-live #undoBtn,
+body.theme-grey-black.match-live #moreBtn{
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.match-live .scoring-extras-toolbar .btn:not(#wideBtn){
+  background:#303030!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="4"],
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{
+  color:#fff!important;
+}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="4"]{background:#087d62!important}
+body.theme-grey-black.match-live .scorecard .runbtn[data-run="6"]{background:#6530c8!important}
+
+</style>
 </body></html>

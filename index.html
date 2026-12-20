@@ -375,7 +375,21 @@ body.match-live header .tag{display:none!important}
 }
 
 </style>
-</head>
+<style>\n
+/* JCL home-screen final spacing: branding at the top and equal-height action tiles */
+body.home-mode .home-card{justify-content:flex-start!important;padding-top:8px!important;gap:7px!important}
+body.home-mode .home-card>img.home-logo-img{margin-top:0!important;margin-bottom:2px!important}
+body.home-mode .home-card h1{margin-top:0!important}
+body.home-mode .home-dashboard-grid{margin-top:10px!important}
+body.home-mode .home-dashboard-tile{min-height:124px!important;padding:13px!important}
+body.home-mode .home-quick-grid{align-items:stretch!important}
+body.home-mode .home-quick-grid>.home-action{min-height:124px!important;height:124px!important;padding:12px 5px!important;gap:7px!important;font-size:12px!important;line-height:1.25!important}
+@media(max-height:760px){
+ body.home-mode .home-card{padding-top:5px!important}
+ body.home-mode .home-dashboard-tile{min-height:112px!important}
+ body.home-mode .home-quick-grid>.home-action{min-height:112px!important;height:112px!important}
+}
+\n</style>\n</head>
 <body class="home-mode">
 <section id="jclHome" class="home-shell">
  <div class="home-card">
@@ -1615,7 +1629,7 @@ window.__JCL_listMatches=async(mode)=>{
  let snap;
  if(mode==="live") snap=await getDocs(query(collection(db,"PublicMatches"),where("Status","==","live"),limit(100)));
  else snap=await getDocs(query(collection(db,"Matches"),where("OwnerUid","==",currentUser.uid),limit(100)));
- return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.CreatedAtMs||0)-(a.CreatedAtMs||0));
+ return snap.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!d.DeletedAtMs&&String(d.Status||"").toLowerCase()!=="deleted").sort((a,b)=>(b.CreatedAtMs||0)-(a.CreatedAtMs||0));
 };
 window.__JCL_openRemoteMatch=async(id)=>{
  await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");
@@ -1695,15 +1709,19 @@ function historyDateTime(d){
  return new Date(ms).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true});
 }
 async function deleteSavedMatch(id){
- if(!id||!confirm("Are you sure you want to delete this match? This action cannot be undone."))return;
+ if(!id||!confirm("Are you sure you want to remove this match from Match History?"))return;
  try{
   await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");
   const ref=doc(db,"Matches",id),snap=await getDoc(ref);
   if(!snap.exists())throw new Error("This match was not found.");
   if(snap.data().OwnerUid!==currentUser.uid)throw new Error("Only the Google account that created this match can delete it.");
-  await deleteDoc(ref);await deleteDoc(doc(db,"PublicMatches",id));
+  // Soft-delete: update the owner's existing match document. This uses the same
+  // authenticated write permission as normal score syncing and avoids a denied delete.
+  await setDoc(ref,{DeletedAtMs:Date.now(),DeletedByUid:currentUser.uid,Status:"deleted",UpdatedAt:serverTimestamp()},{merge:true});
+  // Best-effort hide the public live copy too; the private history is already removed.
+  try{await setDoc(doc(db,"PublicMatches",id),{Status:"deleted",UpdatedAt:serverTimestamp()},{merge:true});}catch(publicErr){console.warn("Public match hide was not permitted; private history is removed.",publicErr);}
   await listScreen("normal");
- }catch(e){alert("Could not delete match: "+(e.message||e));}
+ }catch(e){alert("Could not remove match: "+(e.message||e));}
 }
 async function listScreen(mode){
  try{

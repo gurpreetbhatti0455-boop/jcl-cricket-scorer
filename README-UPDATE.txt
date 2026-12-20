@@ -1,15 +1,11 @@
-Cricket Scorer by JCL — UI amendment
+Cricket Scorer by JCL — additional amendments
 
-Updated:
-- Removed the powerplay helper sentence; label is now “Powerplay over duration”.
-- Placed Extra Options on the left and Start New Match on the right in the same setup row.
-- Removed the “Development prototype” footer text.
-- Changed live scoring controls to Change Bowler (left) and Swap batsmen (right), equal width.
-- Tightened the gap above the batting/bowling tables; made headings darker and bolder.
-- Batter names use a blue scorecard-style appearance; dismissal detail appears beneath an out batter.
-- Changed bowling economy heading to ECO.
-- Removed the live partnership strip from the scoring screen.
-- Moved current-over delivery chips onto the same row as the Over N box; tapping Over N opens full history.
-- Added innings shorthand beside the batting team name.
+- PDF title is stacked on the left as CRICKET SCORER / BY JCL; toss is centered; match name, overs, country and region are on the right without repeating team names.
+- PDF second-innings status banner shows runs required and balls remaining while the chase is in progress.
+- Reduced batting-row height in the PDF while retaining dismissal details under dismissed batters.
+- Corrected fall-of-wicket over notation to record the ball AFTER the wicket delivery (e.g. 2.1, not 2.0).
+- Restored the full ball-by-ball history list by limiting the hidden delivery-log rule to the main scoring log only.
+- Active batter marker is an eight-spoked asterisk (✳) after the batter name.
+- Change Bowler and Swap batsmen are equal-width buttons on one row.
 
-The original overlay.html is included unchanged. Test the updated page on the target phone after deploying; exact one-screen fit can vary with browser chrome, device size, and text scaling.
+Please deploy the updated index.html and test on the target phone. The original overlay.html is included unchanged.

@@ -357,7 +357,7 @@ body.match-live header .tag{display:none!important}
 .live-stats-table th:first-child,.live-stats-table td:first-child{text-align:left!important;width:29%}
 .live-stats-table td{font-size:12px!important;text-align:right!important;padding:7px 3px!important;border-bottom:1px solid #d7e9dc!important;white-space:nowrap}
 .live-stats-table td:first-child{font-weight:800!important;color:#1d3425!important;white-space:normal;overflow-wrap:anywhere}
-.live-stats-table tr.active-batter td:first-child:before{content:'× ';color:#e2a11a}
+.live-stats-table tr.active-batter td:first-child:before{content:none!important}
 .live-stats-table .player-sub{display:block;font-size:9px;color:#738579;font-weight:500;white-space:normal}
 .live-bowler-table th:first-child,.live-bowler-table td:first-child{width:35%}
 @media(max-width:420px){
@@ -553,7 +553,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div><label id="labB">Second team name</label><input id="teamB" value="" placeholder="Example: JCL" maxlength="28"></div>
 <div><label id="labOvers">Overs per innings</label><select id="maxOvers"><option value="1">1 over</option><option value="5">5 overs</option><option value="10">10 overs</option><option value="15">15 overs</option><option value="20">20 overs</option><option value="25">25 overs</option><option value="30">30 overs</option><option value="40">40 overs</option><option value="50">50 overs</option><option value="custom">Choose manually</option></select><input id="customOvers" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter overs (1–100)" class="hidden" style="margin-top:8px"></div>
 <div class="bowler-limit-cell"><label for="maxOversPerBowler">Max overs / bowler</label><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"></div>
-<div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay over duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
+<div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
  <div><label for="playerCount">Players per team</label><select id="playerCount"><option value="11" selected>11 players (standard)</option><option value="manual">Select manually</option></select><select id="manualPlayerCount" class="hidden" style="margin-top:8px"><option value="1">1 players</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div>
 <div><label id="labMatch">Match / tournament</label><input id="matchName" value="JCL T20 Match" maxlength="45"></div>
 <div><label for="matchCountry">Match country</label><select id="matchCountry"><option value="India" selected>India</option><option value="Other">Other country</option></select></div>
@@ -857,7 +857,7 @@ function addNoBall(batRuns=0){if(state.status==="innings-complete"||cur().legalB
 function addBye(kind){
  if(!enforceBowlerLimit())return;if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls;c.runs++;c.extras[kind]++;c.ballsFaced++;legalDelivery();swapStrikers();logDelivery(kind==="byes"?"B1":"LB1",1,before,c.batters[c.striker]?.name,c.bowler);record(`${kind==="byes"?"Bye":"Leg-bye"} +1 recorded.`);render()}
 function wicket(){
- if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
+ if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
 function retireBatter(){
  const c=cur(),b=c.batters[c.striker];
  if(!b||b.out){record("No active striker to retire.");return}
@@ -954,7 +954,7 @@ function buildPrintableScorecard(themeOverride){
   if(!savedKeys.includes(currentKey))all.push({...clone(c),summary:{team:state.teams[c.batting],runs:c.runs,wickets:c.wickets,legalBalls:c.legalBalls}});
   const escHtml=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const playerName=s=>String(s??"").trim();
-  const result=getMatchResult()||"Match in progress";
+  const result=state.inningsNo===2&&state.status!=="completed"&&state.innings?.length?(()=>{const target=(Number(state.manualTarget)>0?Number(state.manualTarget):Number(state.innings[0].runs)+1);const need=Math.max(0,target-(Number(c.runs)||0));const balls=Math.max(0,(Number(state.maxOvers)||20)*6-(Number(c.legalBalls)||0));return `${escHtml(state.teams[c.batting])} need ${need} runs from ${balls} balls`})():(getMatchResult()||"Match in progress");
   const teamScore=name=>{const inn=all.find(x=>(x.summary?.team||state.teams[x.batting])===name);return inn?`${inn.runs}/${inn.wickets} (${Math.floor((Number(inn.legalBalls)||0)/6)}.${(Number(inn.legalBalls)||0)%6})`:"—"};
   const sections=all.map((inn,idx)=>{
     const batters=inn.batters||[];
@@ -1005,15 +1005,15 @@ function buildPrintableScorecard(themeOverride){
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JCL Scorecard</title><style>
   @page{size:A4 portrait;margin:8mm}
   *{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:${pdfPalette.text};background:${pdfPalette.body}}
-  body{padding:8px;font-size:10px}.top{background:${pdfPalette.head};color:#fff;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .brand{font-size:18px;font-weight:900;letter-spacing:.3px}.toss-line{font-size:9px;font-weight:600;letter-spacing:0;margin-top:5px;line-height:1.35}.match{font-size:9px;text-align:right;line-height:1.5}
+  body{padding:8px;font-size:10px}.top{background:${pdfPalette.head};color:#fff;padding:10px 13px;display:grid;grid-template-columns:1fr 1.05fr .85fr;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-size:18px;font-weight:900;letter-spacing:.3px;line-height:1.18;display:flex;flex-direction:column}.toss-line{font-size:10px;font-weight:700;letter-spacing:0;margin:0;line-height:1.35;text-align:center}.match{font-size:9px;text-align:right;line-height:1.5}
   .result{padding:6px 9px;background:#f3f5f7;color:#e31d45;font-size:12px;font-weight:800;margin:6px 0}
   .team-results{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.team-results div{background:#f6f7f8;padding:6px 8px;font-size:10px;font-weight:800;border-bottom:1px solid #dfe3e6}
   .innings-grid{display:block}.innings-card{border:1px solid #d9dfe3;margin:0 0 10px;min-width:0}
   .innings-head{background:${pdfPalette.head};color:#fff;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}.innings-head strong{font-size:15px}.innings-head small{font-size:9px;font-weight:500}
   .score-section{padding:0 8px 3px;break-inside:avoid;page-break-inside:avoid}h3{font-size:11px;margin:7px 0 4px;color:${pdfPalette.text};border-bottom:1px solid ${pdfPalette.line};padding-bottom:3px}
   table{width:100%;border-collapse:collapse;font-size:9px}th,td{padding:4px 5px;border-bottom:1px solid ${pdfPalette.line};text-align:center;vertical-align:top}th{background:${pdfPalette.th};color:${pdfPalette.text};font-weight:800}td:first-child,th:first-child{text-align:left}
-  .name-cell{font-weight:700;color:${pdfPalette.accent}}.partnership-table td{width:33.33%;font-size:9px}.partnership-table .left{text-align:left}.partnership-table .center{text-align:center}.partnership-table .right{text-align:right}.part-player{color:${pdfPalette.accent};font-weight:700;white-space:normal}.name-cell{font-weight:700;color:${pdfPalette.accent}}.part-player b{color:${pdfPalette.text};white-space:nowrap}.part-total{font-size:11px;text-align:center;font-weight:800;color:${pdfPalette.text}}.part-total small{font-size:8px;font-weight:500;margin-left:2px}.dismissal{display:block;min-height:12px;font-size:8px;font-weight:400;color:${pdfPalette.muted};white-space:normal;line-height:12px;margin-top:2px}.batting-row td{height:34px;vertical-align:middle}
+  .name-cell{font-weight:700;color:${pdfPalette.accent}}.partnership-table td{width:33.33%;font-size:9px}.partnership-table .left{text-align:left}.partnership-table .center{text-align:center}.partnership-table .right{text-align:right}.part-player{color:${pdfPalette.accent};font-weight:700;white-space:normal}.name-cell{font-weight:700;color:${pdfPalette.accent}}.part-player b{color:${pdfPalette.text};white-space:nowrap}.part-total{font-size:11px;text-align:center;font-weight:800;color:${pdfPalette.text}}.part-total small{font-size:8px;font-weight:500;margin-left:2px}.dismissal{display:block;min-height:12px;font-size:8px;font-weight:400;color:${pdfPalette.muted};white-space:normal;line-height:12px;margin-top:2px}.batting-row td{height:27px;vertical-align:middle;padding-top:3px;padding-bottom:3px}.batting-row .dismissal{min-height:10px;line-height:10px;margin-top:1px}
   .extras{margin:5px 8px;padding:6px;background:${pdfPalette.extra};font-size:9px;line-height:1.35}
   .foot{text-align:center;color:#7a858b;font-size:8px;margin-top:7px}
   @media print{@page{size:A4 portrait;margin:8mm}html,body{width:auto;height:auto;min-height:0;overflow:visible}body{padding:0}.top,.innings-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.innings-card{break-inside:auto;page-break-inside:auto}.score-section{break-inside:avoid;page-break-inside:avoid}}
@@ -1071,7 +1071,7 @@ body.theme-grey-black .home-resume-btn{background:#303030!important;color:#fff!i
 body.theme-grey-black #signOutBtn:hover,
 body.theme-grey-black .home-resume-btn:hover{background:#454545!important}
 </style>
-</head><body><header class="top"><div class="brand">CRICKET SCORER BY JCL<div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${escHtml(state.teams[0])} vs ${escHtml(state.teams[1])} · ${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
+</head><body><header class="top"><div class="brand"><span>CRICKET SCORER</span><span>BY JCL</span></div><div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
   <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script>
 <style>
@@ -1414,8 +1414,8 @@ body.match-live .setup .field-help{display:none!important}
  body:not(.match-live) .setup .grid2>.setup-start-wrap .setup-start{width:100%!important;height:40px!important;min-height:40px!important;font-size:12px!important;padding:5px!important;letter-spacing:0!important}
  body:not(.match-live) .setup-extra-cell #extraSetupBtn{height:40px!important;min-height:40px!important}
 }
-.live-player-actions{grid-template-columns:1fr 1fr!important;gap:8px!important}
-.live-player-actions .btn{width:100%!important;height:40px!important;min-height:40px!important;font-size:13px!important;font-weight:800!important}
+.live-player-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:stretch!important}
+.live-player-actions .btn{display:flex!important;flex:1 1 0!important;width:100%!important;max-width:none!important;height:40px!important;min-height:40px!important;font-size:13px!important;font-weight:800!important}
 .live-batter-table th,.live-bowler-table th{font-weight:900!important;color:#244b37!important;font-size:12px!important}
 .live-batter-table td:first-child{color:#1682b8!important;font-weight:800!important}
 .live-batter-table tr.active-batter td:first-child:before{color:#087d62!important}
@@ -1430,7 +1430,7 @@ body.match-live .setup .field-help{display:none!important}
 .delivery-head .ball-chips{display:flex!important;flex:1 1 auto!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;min-width:0!important;margin:0!important}
 .delivery-head .ball-chip{min-width:34px!important;height:34px!important;padding:4px 9px!important;font-size:15px!important;font-weight:800!important}
 .delivery-head .muted{font-size:12px!important}
-.delivery-log{display:none!important}
+#deliveryLog{display:none!important}
 body.match-live .live-combined-card{margin-top:2px!important}
 body.match-live #livePlayerStats{margin-top:1px!important}
 body.match-live .score-head{margin-bottom:2px!important}
@@ -1601,7 +1601,7 @@ $("oTeam").textContent=batTeam.toUpperCase();$("oOther").textContent=bowlTeam.to
 $("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?" *":""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
 const striker=(Array.isArray(c.batters)&&c.batters[c.striker])||{name:"Select striker",runs:0,balls:0,fours:0,sixes:0},nonStriker=(Array.isArray(c.batters)&&c.batters[c.nonStriker])||{name:"Select non-striker",runs:0,balls:0,fours:0,sixes:0},currentBowl=c.bowlers[c.bowler]||{name:c.bowler||"Select bowler",legal:0,runs:0,wickets:0,wides:0,noBalls:0};
 if($("livePlayerStats"))$("livePlayerStats").style.opacity=pendingBowlerSelection?"0.55":"1";
-if($("liveBatterStats"))$("liveBatterStats").innerHTML=`<table class="live-stats-table live-batter-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<tr class="${x.active?"active-batter":""}"><td>${esc(x.b.name||"—")}${x.b.out?`<div class="live-dismissal">${esc(x.b.dismissalDetail||x.b.dismissal||"Out")}</div>`:""}</td><td>${Number(x.b.runs)||0}</td><td>${Number(x.b.balls)||0}</td><td>${Number(x.b.fours)||0}</td><td>${Number(x.b.sixes)||0}</td><td>${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</td></tr>`).join("")}</tbody></table>`;
+if($("liveBatterStats"))$("liveBatterStats").innerHTML=`<table class="live-stats-table live-batter-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<tr class="${x.active?"active-batter":""}"><td>${esc(x.b.name||"—")}${x.active?" ✳":""}${x.b.out?`<div class="live-dismissal">${esc(x.b.dismissalDetail||x.b.dismissal||"Out")}</div>`:""}</td><td>${Number(x.b.runs)||0}</td><td>${Number(x.b.balls)||0}</td><td>${Number(x.b.fours)||0}</td><td>${Number(x.b.sixes)||0}</td><td>${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</td></tr>`).join("")}</tbody></table>`;
 const bo=Math.floor((currentBowl.legal||0)/6)+'.'+((currentBowl.legal||0)%6), oversBowled=(currentBowl.legal||0)/6, economy=oversBowled>0?((currentBowl.runs||0)/oversBowled).toFixed(2):"0.00";
 if($("liveBowlerStats"))$("liveBowlerStats").innerHTML=`<table class="live-stats-table live-bowler-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>ECO</th><th>M</th></tr></thead><tbody><tr><td>${esc(currentBowl.name||c.bowler||"—")}</td><td>${bo}</td><td>${Number(currentBowl.runs)||0}</td><td>${Number(currentBowl.wickets)||0}</td><td>${economy}</td><td>${bowlerMaidenCount(currentBowl.name||c.bowler||"")}</td></tr></tbody></table><div class="tiny">Wd ${currentBowl.wides||0} · Nb ${currentBowl.noBalls||0}</div>`;
 
@@ -1615,7 +1615,7 @@ if($("deliveryLog")){
  const chips=shown.length?`<div class="ball-chips">${shown.map((d,i)=>`<button class="ball-chip ${d.label==="W"?"wicket":(/Wd|Nb|B|LB/.test(d.label)?"extra":"")}" data-current-delivery="${i}" title="${d.runs} run(s)">${esc(d.label)}</button>`).join("")}</div>`:'<div class="muted">No deliveries yet.</div>';
  if($("currentOverTitle"))$("currentOverTitle").textContent=`Over ${currentOver}`;
  const deliveryHead=document.querySelector(".delivery-head");
- if(deliveryHead){deliveryHead.innerHTML=`<h2 id="currentOverTitle" role="button" tabindex="0" aria-label="Show over details">Over ${currentOver}</h2>${chips}`;deliveryHead.onclick=e=>{if(e.target.closest("#currentOverTitle"))showFullHistory();};deliveryHead.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("#currentOverTitle")){e.preventDefault();showFullHistory();}};}
+ if(deliveryHead)deliveryHead.innerHTML=`<h2 id="currentOverTitle" role="button" tabindex="0" aria-label="Show over details">Over ${currentOver}</h2>${chips}`;
  $("deliveryLog").innerHTML="";
 }
 
@@ -1909,9 +1909,9 @@ function confirmWicket(){
  outBatter.out=true;outBatter.dismissal=type;
  const dismissalBowler=c.bowler||"";
  outBatter.dismissalDetail=type==="Caught"?`c ${fielder} b ${dismissalBowler}`:type==="LBW"?`lbw b ${dismissalBowler}`:type==="Bowled"?`b ${dismissalBowler}`:type==="Stumped"?`st ${fielder} b ${dismissalBowler}`:type==="Run out"?`run out (${fielder})`:type==="Hit wicket"?`hit wicket b ${dismissalBowler}`:type==="Retired hurt"?"Retired hurt":`${type} b ${dismissalBowler}`;
- c.wickets++;c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:type,fielder,bowler:dismissalBowler,detail:outBatter.dismissalDetail});bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;c.partnership=0;
+ c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;c.partnership=0;
  // This scoring flow treats a wicket delivery as a legal ball.
- const before=c.legalBalls; legalDelivery(); c.partnershipBalls=0; logDelivery(completedRuns?`W+${completedRuns}`:"W",completedRuns,before,outBatter.name,dismissalBowler);
+ const before=c.legalBalls; legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:type,fielder,bowler:dismissalBowler,detail:outBatter.dismissalDetail}); c.partnershipBalls=0; logDelivery(completedRuns?`W+${completedRuns}`:"W",completedRuns,before,outBatter.name,dismissalBowler);
  if(nextName && c.wickets<Math.max(1,(Number(state.playerCount)||11)-1)){
   const next={name:nextName,runs:0,balls:0,fours:0,sixes:0,out:false};
   const wasStriker=outIndex===c.striker;
@@ -2525,8 +2525,8 @@ body.match-live .score-team-label{font-size:12px!important;font-weight:900!impor
  body:not(.match-live) .setup .grid2>.setup-start-wrap .setup-start{width:100%!important;height:40px!important;min-height:40px!important;font-size:12px!important;padding:5px!important;letter-spacing:0!important}
  body:not(.match-live) .setup-extra-cell #extraSetupBtn{height:40px!important;min-height:40px!important}
 }
-.live-player-actions{grid-template-columns:1fr 1fr!important;gap:8px!important}
-.live-player-actions .btn{width:100%!important;height:40px!important;min-height:40px!important;font-size:13px!important;font-weight:800!important}
+.live-player-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:stretch!important}
+.live-player-actions .btn{display:flex!important;flex:1 1 0!important;width:100%!important;max-width:none!important;height:40px!important;min-height:40px!important;font-size:13px!important;font-weight:800!important}
 .live-batter-table th,.live-bowler-table th{font-weight:900!important;color:#244b37!important;font-size:12px!important}
 .live-batter-table td:first-child{color:#1682b8!important;font-weight:800!important}
 .live-batter-table tr.active-batter td:first-child:before{color:#087d62!important}
@@ -2541,7 +2541,7 @@ body.match-live .score-team-label{font-size:12px!important;font-weight:900!impor
 .delivery-head .ball-chips{display:flex!important;flex:1 1 auto!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;min-width:0!important;margin:0!important}
 .delivery-head .ball-chip{min-width:34px!important;height:34px!important;padding:4px 9px!important;font-size:15px!important;font-weight:800!important}
 .delivery-head .muted{font-size:12px!important}
-.delivery-log{display:none!important}
+#deliveryLog{display:none!important}
 body.match-live .live-combined-card{margin-top:2px!important}
 body.match-live #livePlayerStats{margin-top:1px!important}
 body.match-live .score-head{margin-bottom:2px!important}

@@ -1,12 +1,15 @@
-Cricket Scorer by JCL – Scoring UI and bowling-limit update
+Cricket Scorer by JCL — UI amendment
 
-Included:
-- Green primary actions for opening-player and next-over dialogs, with grey-theme overrides.
-- Close (×) controls for in-app popup dialogs.
-- Over heading opens the full ball-by-ball history; separate Full history button removed.
-- Bowler stats show overs, runs, wickets, economy and maiden field.
-- Compact swap-batsmen / change-bowler controls.
-- Live partnership summary shows each batter's runs and balls plus the combined partnership.
-- Per-bowler maximum legal-ball limit checked before scoring deliveries, including wickets and bye deliveries.
+Updated:
+- Removed the powerplay helper sentence; label is now “Powerplay over duration”.
+- Placed Extra Options on the left and Start New Match on the right in the same setup row.
+- Removed the “Development prototype” footer text.
+- Changed live scoring controls to Change Bowler (left) and Swap batsmen (right), equal width.
+- Tightened the gap above the batting/bowling tables; made headings darker and bolder.
+- Batter names use a blue scorecard-style appearance; dismissal detail appears beneath an out batter.
+- Changed bowling economy heading to ECO.
+- Removed the live partnership strip from the scoring screen.
+- Moved current-over delivery chips onto the same row as the Over N box; tapping Over N opens full history.
+- Added innings shorthand beside the batting team name.
 
-Please extract the ZIP and replace the website files in the GitHub Pages repository. Test match scoring, PDF and PRISM overlay on a device before using for an official match.
+The original overlay.html is included unchanged. Test the updated page on the target phone after deploying; exact one-screen fit can vary with browser chrome, device size, and text scaling.

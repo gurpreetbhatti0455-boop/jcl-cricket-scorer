@@ -1,18 +1,13 @@
-Cricket Scorer by JCL – Home Screen and Resume Update
+Cricket Scorer by JCL — Scoring Screen Refinement
 
-Files:
-- index.html: compact home dashboard, latest active match only, green Live Matches card, compact three-action row, and safer resume-state restoration.
-- overlay.html: retained from the previous consolidated update.
+Included files:
+- index.html: Home screen height/spacing refinement; consistent green scoring theme; three equal Home / Bat Ball / Share header controls; batter stat columns (R, B, 4s, 6s, SR); bowler stat columns (O, R, W, Econ).
+- overlay.html: retained from the previous project update.
 
-Home screen changes:
-1. Live Matches displays only the newest non-completed match, ordered by CreatedAtMs.
-2. Older matches remain available through Match History.
-3. The Live Matches card is green and more compact; team names wrap rather than being clipped.
-4. Resume now validates the match ID, shows an opening state, reports the actual failure reason, and normalizes older saved-state fields before rendering.
-5. New Match and Multiple Matches remain the two main tiles.
-6. Match History, How to Go Live, and Instructions are three compact buttons below them. Their detailed content opens only after tapping.
-7. Removed the always-visible instruction paragraph and compacted the mobile home screen to reduce scrolling.
+Deployment:
+1. Back up the current GitHub Pages project.
+2. Replace index.html and overlay.html with the files in this ZIP (keep other existing assets such as logo, manifest and Firebase configuration files).
+3. Commit/push the changes to the repository branch used by GitHub Pages.
+4. Reopen the site in Safari. If the old build is cached, close the tab and reopen the site or clear website data.
 
-Validation:
-- Inline JavaScript syntax checked successfully.
-- Firebase account ownership, cloud data availability, and resume behavior still require a real-device test with the account that owns the match.
+Validation performed: JavaScript syntax checks and ZIP integrity check. Actual iPhone, Firebase and PRISM runtime testing remains to be done.

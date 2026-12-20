@@ -274,6 +274,107 @@ body.match-live .scorecard>.rowbtn{padding-left:10px;padding-right:10px}
 }
 
 </style>
+<style>
+
+/* Compact JCL home screen: latest live match, green live tile, and three quick actions. */
+.home-shell{min-height:100svh;padding:6px 8px!important;align-items:center!important;background:#f2f5f3!important}
+.home-card{width:min(620px,100%);padding:10px 12px!important;border-radius:18px!important}
+.home-card>img.home-logo-img{width:58px!important;height:58px!important;margin:0 auto 4px!important;border-radius:13px!important}
+.home-card h1{font-size:18px!important;line-height:1.15;margin:2px 0!important}
+.home-card .home-sub{font-size:11px!important;margin:2px 0 7px!important}
+.signed-row{margin:4px 0 7px!important;font-size:11px!important}
+.signed-row .btn{min-height:32px!important;padding:6px 10px!important;font-size:11px!important}
+.home-live-card{margin:7px 0 9px!important;padding:9px 10px!important;border:0!important;border-radius:13px!important;background:#00a982!important;color:#fff!important;box-shadow:0 3px 10px #007d6128}
+.home-live-heading{color:#fff!important;font-size:11px!important;margin:0 0 5px!important;text-align:center}
+.home-live-heading .live-dot{background:#fff!important;box-shadow:0 0 0 3px #ffffff38!important;width:7px;height:7px}
+.home-empty-live{color:#eafff7!important;padding:5px 2px!important;text-align:center}
+.home-live-match{gap:7px!important;padding:7px 0 2px!important;border-top:1px solid #ffffff55!important}
+.home-live-match-info{min-width:0;flex:1;text-align:center}
+.home-live-match b{display:block;color:#fff!important;font-size:14px!important;line-height:1.2;overflow-wrap:anywhere}
+.home-live-match small{color:#e8fff8!important;font-size:10px!important;line-height:1.25;margin-top:3px!important}
+.home-resume-btn{flex:0 0 auto;min-height:34px!important;padding:6px 12px!important;font-size:12px!important;background:#fff!important;color:#007e60!important;border:0!important;border-radius:9px!important}
+.home-dashboard-grid{margin:8px 0!important;gap:8px!important}
+.home-dashboard-tile{min-height:88px!important;padding:10px!important;border-radius:13px!important;gap:3px!important}
+.home-dashboard-tile .home-tile-icon{width:29px;height:29px;font-size:17px;margin:0 0 2px!important}
+.home-dashboard-tile strong{font-size:15px!important;line-height:1.1}
+.home-dashboard-tile small{font-size:10px!important;line-height:1.2}
+.home-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:7px 0 2px!important}
+.home-quick-grid .home-action{margin:0!important;min-width:0!important;min-height:49px!important;padding:6px 3px!important;text-align:center!important;font-size:10px!important;line-height:1.2!important;border-radius:10px!important;white-space:normal!important}
+#homeStatus{margin:2px 0!important;font-size:10px!important}
+#homeActions>.delete-account-link{display:none!important}
+@media(max-width:420px){.home-shell{padding:4px 6px!important}.home-card{padding:8px 9px!important}.home-live-card{margin:6px 0 7px!important}.home-dashboard-grid{margin:7px 0!important}.home-dashboard-tile{min-height:80px!important;padding:8px!important}.home-dashboard-tile strong{font-size:14px!important}.home-dashboard-tile small{font-size:9px!important}.home-quick-grid .home-action{font-size:9px!important;min-height:45px!important;padding:5px 2px!important}}
+@media(max-height:720px){.home-logo-img{width:48px!important;height:48px!important}.home-card{padding-top:6px!important;padding-bottom:6px!important}.home-dashboard-tile{min-height:72px!important}.home-quick-grid .home-action{min-height:40px!important}}
+</style>
+<style>
+/* Ensure old always-visible instruction content never appears on the home screen. */
+body.home-mode #instructions, body.home-mode #instructionsPanel, body.home-mode #homeInstructionsContent, body.home-mode .home-instructions, body.home-mode .instructions-section{display:none!important}
+/* Force the live match tile and compact three-action row on narrow phones. */
+body.home-mode #homeLiveMatches.home-live-card{background:#00a982!important;color:#fff!important;border:0!important}
+body.home-mode #homeLiveMatches .home-live-heading, body.home-mode #homeLiveMatches .home-live-match b{color:#fff!important}
+body.home-mode .home-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.home-mode .home-quick-grid>.home-action{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important}
+
+
+/* JCL full-height home and scoring refinements */
+.home-shell{min-height:calc(100svh - 24px)!important;padding:16px 10px!important;align-items:stretch!important;justify-content:center!important}
+.home-card{min-height:calc(100svh - 56px)!important;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px 16px!important}
+.home-card>img.home-logo-img{width:70px!important;height:70px!important;margin:0 auto 7px!important}
+.home-card h1{font-size:21px!important;margin:4px 0!important}
+.home-card .home-sub{font-size:13px!important;margin:2px 0 12px!important}
+.signed-row{font-size:13px!important;margin:8px 0 10px!important}
+.signed-row .btn{min-height:40px!important;font-size:13px!important}
+.home-live-card{padding:14px 15px!important;margin:9px 0 12px!important;border-radius:16px!important}
+.home-live-heading{font-size:13px!important;margin-bottom:8px!important}
+.home-live-match{padding:10px 0 4px!important;gap:10px!important}
+.home-live-match b{font-size:16px!important}
+.home-live-match small{font-size:11px!important}
+.home-resume-btn{min-height:40px!important;font-size:13px!important}
+.home-dashboard-grid{margin:10px 0!important;gap:10px!important}
+.home-dashboard-tile{min-height:104px!important;padding:13px!important}
+.home-dashboard-tile strong{font-size:16px!important}
+.home-dashboard-tile small{font-size:11px!important}
+.home-quick-grid .home-action{min-height:55px!important;font-size:11px!important}
+body.match-live{background:#e8f5ed!important}
+body.match-live header{background:#00a982!important;border-bottom-color:#008d6d!important;color:#fff!important}
+body.match-live header .brand h1,body.match-live header .tag{color:#fff!important}
+body.match-live main{width:100%!important;max-width:none!important;min-height:calc(100svh - 62px)!important;padding:7px!important;background:#e8f5ed!important;gap:7px!important}
+body.match-live .scorecard{background:#eaf7ef!important;border-color:#b9dfc9!important;min-height:calc(100svh - 78px)!important}
+body.match-live .live-player-stats{background:#eaf7ef!important;padding:8px 12px!important}
+body.match-live .live-stat-card{background:#eaf7ef!important}
+body.match-live .live-stat-subtitle{color:#176b3b!important;font-size:14px!important;font-weight:900!important}
+body.match-live .live-player-line{background:#f7fcf8!important;border-bottom:1px solid #cde5d4!important}
+body.match-live .delivery-card,body.match-live .runs{background:#eaf7ef!important;border-color:#b9dfc9!important}
+body.match-live .scoring-extras-toolbar .btn{background:#00a982!important;color:#fff!important;border-color:#008d6d!important}
+body.match-live .scoring-extras-toolbar #wideBtn{background:#fff!important;color:#176b3b!important;border-color:#b9dfc9!important}
+body.match-live .header-home-btn,body.match-live .header-scoreboard-btn,body.match-live .header-share-btn{flex:1 1 0!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex-direction:row!important;min-height:44px!important;padding:7px 4px!important;font-size:13px!important;white-space:nowrap!important;background:#087d62!important;color:#fff!important;border:1px solid #d2fff0!important;border-radius:10px!important}
+body.match-live .brand{gap:6px!important}
+body.match-live .brand>div{min-width:0}
+body.match-live header .logo-img{width:38px!important;height:38px!important}
+body.match-live header .brand h1{font-size:14px!important;white-space:nowrap}
+body.match-live header .tag{display:none!important}
+.live-stats-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px!important}
+.live-stats-table th{font-size:10px!important;color:#54705c!important;text-align:right!important;padding:5px 3px!important;border-bottom:1px solid #c9dfcf!important;white-space:nowrap}
+.live-stats-table th:first-child,.live-stats-table td:first-child{text-align:left!important;width:29%}
+.live-stats-table td{font-size:12px!important;text-align:right!important;padding:7px 3px!important;border-bottom:1px solid #d7e9dc!important;white-space:nowrap}
+.live-stats-table td:first-child{font-weight:800!important;color:#1d3425!important;white-space:normal;overflow-wrap:anywhere}
+.live-stats-table tr.active-batter td:first-child:before{content:'★ ';color:#e2a11a}
+.live-stats-table .player-sub{display:block;font-size:9px;color:#738579;font-weight:500;white-space:normal}
+.live-bowler-table th:first-child,.live-bowler-table td:first-child{width:35%}
+@media(max-width:420px){
+ .home-shell{padding:12px 8px!important}.home-card{min-height:calc(100svh - 42px)!important;padding:15px 12px!important}
+ .home-card>img.home-logo-img{width:64px!important;height:64px!important}
+ .home-dashboard-tile{min-height:96px!important}
+ body.match-live header{padding:7px 8px!important}
+ body.match-live header .brand{gap:5px!important}
+ body.match-live .header-home-btn,body.match-live .header-scoreboard-btn,body.match-live .header-share-btn{font-size:11px!important;gap:3px!important;min-height:40px!important}
+ body.match-live header .logo-img{width:32px!important;height:32px!important}
+ body.match-live header .brand h1{font-size:12px!important}
+ body.match-live .score-head{min-height:100px!important;padding:11px 13px!important}
+ body.match-live .live-stats-table th{font-size:9px!important;padding:4px 2px!important}
+ body.match-live .live-stats-table td{font-size:11px!important;padding:6px 2px!important}
+}
+
+</style>
 </head>
 <body class="home-mode">
 <section id="jclHome" class="home-shell">
@@ -306,7 +407,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 @media(min-width:700px){.home-shell{align-items:center}}
 </style>
 
-<header><div class="brand"><img class="logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div style="flex:1"><h1>Cricket Scorer by JCL</h1><div class="tag" id="tagline">Professional scoring • English / ਪੰਜਾਬੀ</div><div id="multiModeBadge" class="multi-mode-badge">▦ MULTIPLE MATCH MODE · 1 OVER</div></div><button class="btn soft header-scoreboard-btn" id="mainMenuBtn" aria-label="Scoreboard" title="Open full scoreboard">🏏</button><button class="btn soft header-share-btn" id="returnHomeBtn" aria-label="Share scorecard PDF" title="Open shareable PDF scorecard">↗ Share</button></div></header>
+<header><div class="brand"><img class="logo-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div style="flex:1"><h1>Cricket Scorer by JCL</h1><div class="tag" id="tagline">Professional scoring • English / ਪੰਜਾਬੀ</div><div id="multiModeBadge" class="multi-mode-badge">▦ MULTIPLE MATCH MODE · 1 OVER</div></div><button class="btn soft header-home-btn" id="scoringHomeBtn" aria-label="Home" title="Go to Home">⌂<span>Home</span></button><button class="btn soft header-scoreboard-btn" id="mainMenuBtn" aria-label="Bat Ball" title="Open scoreboard">🏏<span>Bat Ball</span></button><button class="btn soft header-share-btn" id="returnHomeBtn" aria-label="Share scorecard PDF" title="Share scorecard PDF">↗<span>Share</span></button></div></header>
 <main>
 <section class="card setup">
 <div class="score-head"><h2 id="setupTitle">Match setup</h2><button class="btn soft" id="langBtn">ਪੰਜਾਬੀ / English</button></div>
@@ -924,9 +1025,9 @@ $("oTeam").textContent=batTeam.toUpperCase();$("oOther").textContent=bowlTeam.to
 $("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?" *":""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
 const striker=(Array.isArray(c.batters)&&c.batters[c.striker])||{name:"Select striker",runs:0,balls:0,fours:0,sixes:0},nonStriker=(Array.isArray(c.batters)&&c.batters[c.nonStriker])||{name:"Select non-striker",runs:0,balls:0,fours:0,sixes:0},currentBowl=c.bowlers[c.bowler]||{name:c.bowler||"Select bowler",legal:0,runs:0,wickets:0,wides:0,noBalls:0};
 if($("livePlayerStats"))$("livePlayerStats").style.opacity=pendingBowlerSelection?"0.55":"1";
-if($("liveBatterStats"))$("liveBatterStats").innerHTML=[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<div class="live-player-line"><span>${x.active?'<b class="striker-star" aria-label="On strike">★</b> ':""}<strong>${esc(x.b.name||"—")}</strong></span><span style="text-align:right"><strong>${x.b.runs||0} (${x.b.balls||0})</strong><br><span class="tiny">${x.b.fours||0}×4 · ${x.b.sixes||0}×6 · SR ${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</span></span></div>`).join("");
+if($("liveBatterStats"))$("liveBatterStats").innerHTML=`<table class="live-stats-table live-batter-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<tr class="${x.active?"active-batter":""}"><td>${esc(x.b.name||"—")}</td><td>${Number(x.b.runs)||0}</td><td>${Number(x.b.balls)||0}</td><td>${Number(x.b.fours)||0}</td><td>${Number(x.b.sixes)||0}</td><td>${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</td></tr>`).join("")}</tbody></table>`;
 const bo=Math.floor((currentBowl.legal||0)/6)+'.'+((currentBowl.legal||0)%6), oversBowled=(currentBowl.legal||0)/6, economy=oversBowled>0?((currentBowl.runs||0)/oversBowled).toFixed(2):"0.00";
-if($("liveBowlerStats"))$("liveBowlerStats").innerHTML=`<div class="live-player-line"><span><strong>${esc(currentBowl.name||c.bowler||"—")}</strong><br><span class="tiny">${bo} overs</span></span><span style="text-align:right"><strong>${currentBowl.runs||0} R · ${currentBowl.wickets||0} W</strong><br><span class="tiny">Econ ${economy}</span></span></div><div class="tiny">Wd ${currentBowl.wides||0} · Nb ${currentBowl.noBalls||0}</div>`;
+if($("liveBowlerStats"))$("liveBowlerStats").innerHTML=`<table class="live-stats-table live-bowler-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th></tr></thead><tbody><tr><td>${esc(currentBowl.name||c.bowler||"—")}</td><td>${bo}</td><td>${Number(currentBowl.runs)||0}</td><td>${Number(currentBowl.wickets)||0}</td><td>${economy}</td></tr></tbody></table><div class="tiny">Wd ${currentBowl.wides||0} · Nb ${currentBowl.noBalls||0}</div>`;
 
 $("bowlerRows").innerHTML=Object.values(c.bowlers).map(b=>`<tr><td>${esc(b.name)}${b.name===c.bowler?" *":""}</td><td>${Math.floor(b.legal/6)}.${b.legal%6}</td><td>${b.runs}</td><td>${b.wickets}</td><td>${b.wides}</td><td>${b.noBalls}</td></tr>`).join("")||`<tr><td colspan="6">No balls bowled yet</td></tr>`;
 let e=c.extras;const xo=state.extraOptions||{};$("noBallBtn").classList.toggle("hidden",xo.noBall===false);$("wideBtn").classList.toggle("hidden",xo.wide===false);$("legByeBtn").classList.toggle("hidden",xo.legBye===false);$("byeBtn").classList.toggle("hidden",xo.bye===false);$("extrasStats").textContent=`Wd ${e.wides} • NB ${e.noBalls} • B ${e.byes} • LB ${e.legByes} • Pen ${e.penalty}`;$("partnership").textContent=`Partnership: ${c.partnership} runs`;
@@ -1384,6 +1485,7 @@ function setMenuTab(tab){
  $("tabOvers").className="btn "+(!score?"blue":"soft");
 }
 $("mainMenuBtn").onclick=()=>openMatchMenu("scoreboard");
+$("scoringHomeBtn").onclick=()=>{window.__JCL_showHome?.();window.scrollTo(0,0);};
 $("liveChangeBowlerBtn").onclick=()=>openBowlerDialog();
 $("closeMatchMenu").onclick=()=>$("matchMenuBackdrop").classList.add("hidden");
 $("tabScoreboard").onclick=()=>setMenuTab("scoreboard");
@@ -1513,8 +1615,8 @@ async function renderHomeDashboard(){
  }catch(e){host.innerHTML='<div class="home-empty-live">Could not load live matches. Open Match History to refresh.</div>';}
 }
 
-function showHome(){document.body.classList.add("home-mode");document.body.classList.remove("match-live");$("jclHome").classList.remove("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.add("hidden");renderHomeDashboard();}
-function showScorer(){updateMultipleModeBadge();document.body.classList.remove("home-mode");$("jclHome").classList.add("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.remove("hidden");}
+function showHome(){document.body.classList.add("home-mode");document.body.classList.remove("match-live");$("jclHome").classList.remove("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.add("hidden");$("scoringHomeBtn").classList.add("hidden");$("returnHomeBtn").classList.add("hidden");renderHomeDashboard();}
+function showScorer(){updateMultipleModeBadge();document.body.classList.remove("home-mode");$("jclHome").classList.add("hidden");$("homePanel").classList.add("hidden");$("mainMenuBtn").classList.remove("hidden");$("scoringHomeBtn").classList.remove("hidden");$("returnHomeBtn").classList.remove("hidden");}
 window.__JCL_showHome=showHome;
 function showPanel(title,html){$("jclHome").classList.add("hidden");$("homePanel").classList.remove("hidden");$("homePanelTitle").textContent=title;$("homePanelContent").innerHTML=html;window.showPanel=showPanel;}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1586,34 +1688,3 @@ $("homeInstructions").onclick=()=>showPanel("Instructions",`<div class="guide-st
 const oldStart=window.__JCL_publishFirebase;await waitAuth;updateMultipleModeBadge();if(currentUser){$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");renderHomeDashboard();}else{document.body.classList.add("home-mode");}
 </script>
 </body></html>
-
-<style>
-/* Compact JCL home screen: latest live match, green live tile, and three quick actions. */
-.home-shell{min-height:100svh;padding:6px 8px!important;align-items:center!important;background:#f2f5f3!important}
-.home-card{width:min(620px,100%);padding:10px 12px!important;border-radius:18px!important}
-.home-card>img.home-logo-img{width:58px!important;height:58px!important;margin:0 auto 4px!important;border-radius:13px!important}
-.home-card h1{font-size:18px!important;line-height:1.15;margin:2px 0!important}
-.home-card .home-sub{font-size:11px!important;margin:2px 0 7px!important}
-.signed-row{margin:4px 0 7px!important;font-size:11px!important}
-.signed-row .btn{min-height:32px!important;padding:6px 10px!important;font-size:11px!important}
-.home-live-card{margin:7px 0 9px!important;padding:9px 10px!important;border:0!important;border-radius:13px!important;background:#00a982!important;color:#fff!important;box-shadow:0 3px 10px #007d6128}
-.home-live-heading{color:#fff!important;font-size:11px!important;margin:0 0 5px!important;text-align:center}
-.home-live-heading .live-dot{background:#fff!important;box-shadow:0 0 0 3px #ffffff38!important;width:7px;height:7px}
-.home-empty-live{color:#eafff7!important;padding:5px 2px!important;text-align:center}
-.home-live-match{gap:7px!important;padding:7px 0 2px!important;border-top:1px solid #ffffff55!important}
-.home-live-match-info{min-width:0;flex:1;text-align:center}
-.home-live-match b{display:block;color:#fff!important;font-size:14px!important;line-height:1.2;overflow-wrap:anywhere}
-.home-live-match small{color:#e8fff8!important;font-size:10px!important;line-height:1.25;margin-top:3px!important}
-.home-resume-btn{flex:0 0 auto;min-height:34px!important;padding:6px 12px!important;font-size:12px!important;background:#fff!important;color:#007e60!important;border:0!important;border-radius:9px!important}
-.home-dashboard-grid{margin:8px 0!important;gap:8px!important}
-.home-dashboard-tile{min-height:88px!important;padding:10px!important;border-radius:13px!important;gap:3px!important}
-.home-dashboard-tile .home-tile-icon{width:29px;height:29px;font-size:17px;margin:0 0 2px!important}
-.home-dashboard-tile strong{font-size:15px!important;line-height:1.1}
-.home-dashboard-tile small{font-size:10px!important;line-height:1.2}
-.home-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:7px 0 2px!important}
-.home-quick-grid .home-action{margin:0!important;min-width:0!important;min-height:49px!important;padding:6px 3px!important;text-align:center!important;font-size:10px!important;line-height:1.2!important;border-radius:10px!important;white-space:normal!important}
-#homeStatus{margin:2px 0!important;font-size:10px!important}
-#homeActions>.delete-account-link{display:none!important}
-@media(max-width:420px){.home-shell{padding:4px 6px!important}.home-card{padding:8px 9px!important}.home-live-card{margin:6px 0 7px!important}.home-dashboard-grid{margin:7px 0!important}.home-dashboard-tile{min-height:80px!important;padding:8px!important}.home-dashboard-tile strong{font-size:14px!important}.home-dashboard-tile small{font-size:9px!important}.home-quick-grid .home-action{font-size:9px!important;min-height:45px!important;padding:5px 2px!important}}
-@media(max-height:720px){.home-logo-img{width:48px!important;height:48px!important}.home-card{padding-top:6px!important;padding-bottom:6px!important}.home-dashboard-tile{min-height:72px!important}.home-quick-grid .home-action{min-height:40px!important}}
-</style>

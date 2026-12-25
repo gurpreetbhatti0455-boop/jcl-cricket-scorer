@@ -1793,7 +1793,7 @@ async function confirmTossAndStart(){
  }
  window.__JCL_createdAtMs=Date.now();
  if(jclUseOverlayForMatch){
-  const overlayUrl=new URL("overlay.html",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);overlayUrl.searchParams.set("theme",jclSelectedOverlayTheme);jclOverlayUrl=overlayUrl.href;
+  const overlayFile=jclSelectedOverlayTheme==="white-silver"?"overlay-silver.html":"overlay.html";const overlayUrl=new URL(overlayFile,window.location.href);overlayUrl.searchParams.set("match",jclMatchId);if(jclSelectedOverlayTheme==="white-silver")overlayUrl.searchParams.set("theme","white-silver");jclOverlayUrl=overlayUrl.href;
   $("overlayLinkValue").value=jclOverlayUrl;
   $("overlayLinkBackdrop").classList.remove("hidden");
  }else{

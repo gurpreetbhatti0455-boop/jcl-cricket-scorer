@@ -42,14 +42,6 @@
 .oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
 @media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
 
-
-/* White & Silver theme: matching full scorecard palette. */
-body.theme-white-silver .over-card{background:#f5f7f9;color:#243342;border-color:#9aa9b7}
-body.theme-white-silver .oc-top{background:#dce3e9;color:#243342}
-body.theme-white-silver .oc-target{color:#52677a}
-body.theme-white-silver .oc-section h3{background:#e7edf2;color:#34495a}
-body.theme-white-silver .oc-table th{background:#dfe5eb;color:#263746}
-body.theme-white-silver .oc-partnership strong{color:#52677a}
 /* Large boundary banner overlays the full lower-third scoreboard briefly. */
 .boundary-banner{position:fixed;left:1%;right:1%;bottom:2.2%;height:clamp(112px,24vh,190px);z-index:25;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);background:linear-gradient(105deg,rgba(4,13,25,.94),rgba(12,29,48,.88));border:3px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 0 35px #ffd16655,0 5px 24px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
 .boundary-banner.show{opacity:1;visibility:visible;transform:scale(1)}
@@ -266,7 +258,7 @@ body.theme-white-silver .oc-partnership strong{color:#52677a}
 .brandicon-img{display:block;width:38px;height:38px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
 @media(max-width:700px){.brandicon-img{width:30px;height:30px}}
 
-/* User-selectable broadcast themes: classic, emerald, crimson, purple, white-silver */
+/* User-selectable broadcast themes: append ?theme=classic|emerald|crimson|purple */
 body.theme-classic{--gold:#ffd166;--ink:#071321;--panel:#101f31;--red:#e84950}
 body.theme-emerald{--gold:#b8ffcf;--ink:#061b16;--panel:#0d3026;--red:#ff6b6b}
 body.theme-crimson{--gold:#ffe0e0;--ink:#210b12;--panel:#35121d;--red:#ff4058}
@@ -278,14 +270,6 @@ body.theme-emerald .team.left,body.theme-emerald .team.batting-team{background:l
 body.theme-crimson .team.left,body.theme-crimson .team.batting-team{background:linear-gradient(135deg,#b52a4b,#70152d)!important}
 body.theme-purple .team.left,body.theme-purple .team.batting-team{background:linear-gradient(135deg,#8653c7,#49277a)!important}
 
-
-/* Bottom event history strip: repeated 4s, 6s and wickets accumulate in one row. */
-.event-history-strip{position:fixed;left:0;right:0;bottom:0;z-index:35;min-height:clamp(24px,4.8vh,42px);display:flex;align-items:center;gap:clamp(3px,.45vw,7px);padding:3px 8px;background:linear-gradient(90deg,#f69a36,#ffbd62);border-top:1px solid #ffe0a8;overflow:hidden;white-space:nowrap;box-shadow:0 -2px 10px #0005}
-.event-history-strip .event-chip{flex:0 0 auto;min-width:clamp(28px,3.5vw,46px);height:clamp(22px,4vh,36px);display:grid;place-items:center;position:relative;overflow:hidden;border-right:1px solid #ffffff55;color:#111;font-size:clamp(16px,2.5vw,27px);font-weight:1000;font-style:italic;text-shadow:0 1px 0 #fff8}
-.event-history-strip .event-chip:before{content:attr(data-mark);position:absolute;inset:-7px auto auto 2px;font-size:1.6em;opacity:.12;transform:rotate(-15deg)}
-.event-history-strip .event-chip.wicket{background:#b51e2c;color:#fff;border-radius:4px;text-shadow:none}
-.event-history-strip .event-chip.four{background:#ffd17d}
-.event-history-strip .event-chip.six{background:#ff9d35}
 </style>
 </head>
 <body>
@@ -315,7 +299,6 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
  <div class="live-result-strip" id="liveResultStrip" hidden></div>
 </div>
 <div class="match-finish" id="matchFinish" aria-live="polite"><div class="finish-title">🏆 MATCH RESULT 🏆</div><div class="finish-result" id="finishResult">Match completed</div><div id="finishScorecards"></div><div class="finish-caption">FINAL SCORECARD · CRICKET SCORER BY JCL</div></div>
-<div class="event-history-strip" id="eventHistoryStrip" aria-live="polite"></div>
 <div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span></div>
 <div class="over-card" id="overCard" aria-hidden="true"></div>
 <div class="state" id="state">Connecting to live score…</div>
@@ -323,12 +306,11 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyDta_AAwNpU-9OAWtVgYGhB-GmGaZZFLsI",authDomain:"jcl-cricket-scorer.firebaseapp.com",projectId:"jcl-cricket-scorer",storageBucket:"jcl-cricket-scorer.firebasestorage.app",messagingSenderId:"112116011790",appId:"1:112116011790:web:d6d2a4ca7416dce53efd5f",measurementId:"G-DFJ3V8ZCV8"};
-const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const matchId=params.get("match");const theme=["classic","emerald","crimson","purple","white-silver"].includes(params.get("theme"))?params.get("theme"):"classic";document.body.classList.add("theme-"+theme);
+const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const matchId=params.get("match");const theme=["classic","emerald","crimson","purple"].includes(params.get("theme"))?params.get("theme"):"classic";document.body.classList.add("theme-"+theme);
 const safe=(v,fallback="—")=>v===undefined||v===null||v===""?fallback:String(v);
 const playerName=(v,fallback="—")=>safe(v,fallback).toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase());
 function ballClass(label){const s=String(label||"").toUpperCase();if(s==="W"||s.includes("WICKET"))return"wicket";if(s==="4"||s==="6"||s.startsWith("4")||s.startsWith("6"))return"boundary";if(/WD|NB|B|LB|PEN/.test(s))return"extra";return""}
-let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;let eventHistory=[];
-function addEventChip(kind){const mark=kind==="six"?"6":kind==="four"?"4":"W";eventHistory.push({kind,mark});if(eventHistory.length>24)eventHistory=eventHistory.slice(-24);const strip=$("eventHistoryStrip");if(strip)strip.innerHTML=eventHistory.map(e=>`<span class="event-chip ${e.kind}" data-mark="${e.mark}">${e.mark}</span>`).join("");}
+let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;
 function showBoundaryBanner(kind, milestoneRuns=0, batterName=""){
  const el=$("boundaryBanner");el.classList.remove("four","six","wicket","milestone","show");void el.offsetWidth;
  el.classList.add(kind);
@@ -381,16 +363,16 @@ function detectEvents(d){
  const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0}];
  let milestoneHit=null;
  for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(!np)continue;const m=milestones.find(n=>op.runs<n&&np.runs>=n);if(m){milestoneHit={runs:m,name:np.name};break;}}
- if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);showOverCard(d);}
+ if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);}
  const oldLegal=Number(old.LegalBalls)||0;const newLegal=Number(d.LegalBalls)||0;
  const oldRuns=Number(old.Runs)||0;const newRuns=Number(d.Runs)||0;const oldWickets=Number(old.Wickets)||0;const newWickets=Number(d.Wickets)||0;
  const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
  // Keep the full scorecard visible for its complete 10-second display window.
- if(newWickets>oldWickets){showBoundaryBanner("wicket");addEventChip("wicket");}
+ if(newWickets>oldWickets){showBoundaryBanner("wicket");}
  else if(ballChanged||newRuns>oldRuns){
    const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
-   if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");addEventChip("six");}
-   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");addEventChip("four");}
+   if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");}
+   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");}
  }
  // Show the full scorecard after each fifth-of-innings checkpoint and at powerplay end.
  if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){

@@ -42,14 +42,6 @@
 .oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
 @media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
 
-
-/* White & Silver theme: matching full scorecard palette. */
-body.theme-white-silver .over-card{background:#f5f7f9;color:#243342;border-color:#9aa9b7}
-body.theme-white-silver .oc-top{background:#dce3e9;color:#243342}
-body.theme-white-silver .oc-target{color:#52677a}
-body.theme-white-silver .oc-section h3{background:#e7edf2;color:#34495a}
-body.theme-white-silver .oc-table th{background:#dfe5eb;color:#263746}
-body.theme-white-silver .oc-partnership strong{color:#52677a}
 /* Large boundary banner overlays the full lower-third scoreboard briefly. */
 .boundary-banner{position:fixed;left:1%;right:1%;bottom:2.2%;height:clamp(112px,24vh,190px);z-index:25;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);background:linear-gradient(105deg,rgba(4,13,25,.94),rgba(12,29,48,.88));border:3px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 0 35px #ffd16655,0 5px 24px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
 .boundary-banner.show{opacity:1;visibility:visible;transform:scale(1)}
@@ -266,7 +258,7 @@ body.theme-white-silver .oc-partnership strong{color:#52677a}
 .brandicon-img{display:block;width:38px;height:38px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
 @media(max-width:700px){.brandicon-img{width:30px;height:30px}}
 
-/* User-selectable broadcast themes: classic, emerald, crimson, purple, white-silver */
+/* User-selectable broadcast themes: append ?theme=classic|emerald|crimson|purple */
 body.theme-classic{--gold:#ffd166;--ink:#071321;--panel:#101f31;--red:#e84950}
 body.theme-emerald{--gold:#b8ffcf;--ink:#061b16;--panel:#0d3026;--red:#ff6b6b}
 body.theme-crimson{--gold:#ffe0e0;--ink:#210b12;--panel:#35121d;--red:#ff4058}
@@ -323,7 +315,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyDta_AAwNpU-9OAWtVgYGhB-GmGaZZFLsI",authDomain:"jcl-cricket-scorer.firebaseapp.com",projectId:"jcl-cricket-scorer",storageBucket:"jcl-cricket-scorer.firebasestorage.app",messagingSenderId:"112116011790",appId:"1:112116011790:web:d6d2a4ca7416dce53efd5f",measurementId:"G-DFJ3V8ZCV8"};
-const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const matchId=params.get("match");const theme=["classic","emerald","crimson","purple","white-silver"].includes(params.get("theme"))?params.get("theme"):"classic";document.body.classList.add("theme-"+theme);
+const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const matchId=params.get("match");const theme=["classic","emerald","crimson","purple"].includes(params.get("theme"))?params.get("theme"):"classic";document.body.classList.add("theme-"+theme);
 const safe=(v,fallback="—")=>v===undefined||v===null||v===""?fallback:String(v);
 const playerName=(v,fallback="—")=>safe(v,fallback).toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase());
 function ballClass(label){const s=String(label||"").toUpperCase();if(s==="W"||s.includes("WICKET"))return"wicket";if(s==="4"||s==="6"||s.startsWith("4")||s.startsWith("6"))return"boundary";if(/WD|NB|B|LB|PEN/.test(s))return"extra";return""}

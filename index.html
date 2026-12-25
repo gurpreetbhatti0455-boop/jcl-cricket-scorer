@@ -683,7 +683,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
  <div class="run-popup" style="max-width:440px">
   <h2>Live Overlay Link Ready</h2>
   <p>Copy this link for PRISM Live. To resume scoring on another device, sign in with the same Google account that created this match.</p>
-  <label for="overlayThemeSelect">Overlay theme</label><select id="overlayThemeSelect"><option value="classic">JCL Theme</option><option value="emerald">Emerald Green</option><option value="crimson">Crimson Red</option><option value="purple">Purple Night</option><option value="white-silver">White &amp; Silver</option></select>
+  <label for="overlayThemeSelect">Overlay theme</label><select id="overlayThemeSelect"><option value="classic">JCL Theme</option><option value="emerald">Emerald Green</option><option value="crimson">Crimson Red</option><option value="purple">Purple Night</option></select>
    <label for="overlayLinkValue">Overlay Link</label><input id="overlayLinkValue" readonly value="" style="font-size:12px">
   <button id="copyOverlayLinkBtn" class="btn green run-popup-cancel">Copy Overlay Link</button>
   <button id="continueToPlayersBtn" class="btn run-popup-cancel">Continue: Select Batsmen & Bowler</button>
@@ -1599,7 +1599,7 @@ function showMultiSessionHistory(){
   localStorage.setItem("jclMultipleMatchMode","1");localStorage.removeItem("jclTournamentMode");updateMultipleModeBadge();
   window.__JCL_openRemoteMatch(resumeId).catch(e=>alert(e.message));
  });
- $("homePanelContent").querySelectorAll("[data-session-copy-overlay]").forEach(b=>b.onclick=async()=>{const id=b.dataset.sessionCopyOverlay;if(!id||id.startsWith("local-")){alert("No cloud overlay link is available for this match yet.");return;}const url=new URL("overlay.html",location.href);url.searchParams.set("match",id);try{await navigator.clipboard.writeText(url.href);b.textContent="Copied!";}catch(e){prompt("Copy this overlay link",url.href);}});
+ $("homePanelContent").querySelectorAll("[data-session-copy-overlay]").forEach(b=>b.onclick=async()=>{const id=b.dataset.sessionCopyOverlay;if(!id||id.startsWith("local-")){alert("No cloud overlay link is available for this match yet.");return;}const url=new URL("jalandhar-cricket-live/",location.href);url.searchParams.set("match",id);try{await navigator.clipboard.writeText(url.href);b.textContent="Copied!";}catch(e){prompt("Copy this overlay link",url.href);}});
  $("homePanelContent").querySelectorAll("[data-session-points]").forEach(b=>b.onclick=()=>{const session=getMultiSessionHistory().find(x=>x.id===b.dataset.sessionPoints);if(!session)return;showPanel(`Point Table — ${session.name||"Multiple Match Session"}`,`${multiResultsHtml(session.results||[])}<button class="btn home-action" id="backToMultiHistory">← Back to Match History</button>`);$("backToMultiHistory").onclick=showMultiSessionHistory;});
  $("homePanelContent").querySelectorAll("[data-session-scoreboards]").forEach(b=>b.onclick=()=>showMultiSessionScoreboards(b.dataset.sessionScoreboards));
  $("homePanelContent").querySelectorAll("[data-session-end]").forEach(b=>b.onclick=()=>{if(finishMultiSession(b.dataset.sessionEnd,true)){showMultiSessionHistory();}});
@@ -1748,6 +1748,11 @@ $("customOvers").addEventListener("change",()=>{
   syncPowerplayOptions(n,"");
  }else syncPowerplayOptions(0);
 });
+// Show and populate Powerplay duration as soon as Match Setup loads.
+(()=>{
+ const initialOvers=selectedOvers();
+ if(initialOvers>0) syncPowerplayOptions(initialOvers, String(defaultPowerplayOvers(initialOvers)));
+})();
 $("startBtn").onclick=()=>{
  const oversLimit=selectedOvers();
  if(!oversLimit){alert("Please select an overs option or enter a valid number in Choose manually.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
@@ -1774,7 +1779,7 @@ async function confirmTossAndStart(){
   try{const activeSession=JSON.parse(localStorage.getItem("jclMultiSession")||"null");if(activeSession&&!activeSession.ended){activeSession.currentMatchId=jclMatchId;activeSession.lastMatchName=state.matchName;localStorage.setItem("jclMultiSession",JSON.stringify(activeSession));}}catch(e){}
  }
  window.__JCL_createdAtMs=Date.now();
- const overlayUrl=new URL("overlay.html",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);jclOverlayUrl=overlayUrl.href;
+ const overlayUrl=new URL("jalandhar-cricket-live/",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);jclOverlayUrl=overlayUrl.href;
  $("overlayLinkValue").value=jclOverlayUrl;
   $("overlayThemeSelect").value="classic";
   $("overlayThemeSelect").onchange=()=>{const u=new URL(jclOverlayUrl);u.searchParams.set("theme",$("overlayThemeSelect").value);jclOverlayUrl=u.href;$("overlayLinkValue").value=jclOverlayUrl;};
@@ -2176,7 +2181,7 @@ window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
  state=saved; manualTarget=Number(saved.manualTarget)>0?Number(saved.manualTarget):null; jclMatchId=docId; undoStack=Array.isArray(savedUndoStack)?savedUndoStack.slice(-12):[]; widePending=false; pendingBowlerSelection=false;
  $("teamA").value=state.teams?.[0]||"Team 1"; $("teamB").value=state.teams?.[1]||"Team 2"; $("matchName").value=state.matchName||"JCL Match"; $("matchCountry").value=state.matchCountry||"India"; $("matchState").value=state.matchState||""; $("matchCity").value=state.matchCity||"";
  $("maxOvers").value=String(state.maxOvers||20);$("maxOversPerBowler").value=String(state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers||20));syncPowerplayOptions(state.maxOvers||20,String(state.powerplayOvers||""));$("maxOversPerBowler").max=String(state.maxOvers||20); $("playerCount").value=String(state.playerCount||11)=== "11"?"11":"manual"; $("manualPlayerCount").value=String(state.playerCount||11); $("manualPlayerCount").classList.toggle("hidden",$("playerCount").value!=="manual"); $("currentBowler").value=state.current.bowler||"Bowler 1";
- const overlayUrl=new URL("overlay.html",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);jclOverlayUrl=overlayUrl.href;
+ const overlayUrl=new URL("jalandhar-cricket-live/",window.location.href);overlayUrl.searchParams.set("match",jclMatchId);jclOverlayUrl=overlayUrl.href;
  document.body.classList.remove("home-mode");document.body.classList.add("match-live"); render(); record("Match restored. Continue scoring.");
 };
 const __jclOriginalRender=render;
@@ -2339,7 +2344,7 @@ async function listScreen(mode){
   const tourBtn=$("createTournamentFromHistory");if(tourBtn)tourBtn.onclick=()=>showModeLanding("tournament");
   $("homePanelContent").querySelectorAll("[data-open-match]").forEach(b=>b.onclick=()=>window.__JCL_openRemoteMatch(b.dataset.openMatch).catch(e=>alert(e.message)));
   $("homePanelContent").querySelectorAll("[data-scoreboard]").forEach(b=>b.onclick=()=>openSavedMatchScorecard(b.dataset.scoreboard));
-  $("homePanelContent").querySelectorAll("[data-copy-overlay]").forEach(b=>b.onclick=async()=>{const url=new URL("overlay.html",location.href);url.searchParams.set("match",b.dataset.copyOverlay);try{await navigator.clipboard.writeText(url.href);b.textContent="Copied!";}catch(e){prompt("Copy this overlay link",url.href);}});
+  $("homePanelContent").querySelectorAll("[data-copy-overlay]").forEach(b=>b.onclick=async()=>{const url=new URL("jalandhar-cricket-live/",location.href);url.searchParams.set("match",b.dataset.copyOverlay);try{await navigator.clipboard.writeText(url.href);b.textContent="Copied!";}catch(e){prompt("Copy this overlay link",url.href);}});
   $("homePanelContent").querySelectorAll("[data-delete-match]").forEach(b=>b.onclick=()=>deleteSavedMatch(b.dataset.deleteMatch));
  }catch(e){showPanel("Error",`<p>${esc(e.message)}</p>`);}
 }

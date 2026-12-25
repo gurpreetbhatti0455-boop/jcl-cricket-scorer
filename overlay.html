@@ -270,6 +270,14 @@ body.theme-emerald .team.left,body.theme-emerald .team.batting-team{background:l
 body.theme-crimson .team.left,body.theme-crimson .team.batting-team{background:linear-gradient(135deg,#b52a4b,#70152d)!important}
 body.theme-purple .team.left,body.theme-purple .team.batting-team{background:linear-gradient(135deg,#8653c7,#49277a)!important}
 
+
+/* Bottom event history strip: repeated 4s, 6s and wickets accumulate in one row. */
+.event-history-strip{position:fixed;left:0;right:0;bottom:0;z-index:35;min-height:clamp(24px,4.8vh,42px);display:flex;align-items:center;gap:clamp(3px,.45vw,7px);padding:3px 8px;background:linear-gradient(90deg,#f69a36,#ffbd62);border-top:1px solid #ffe0a8;overflow:hidden;white-space:nowrap;box-shadow:0 -2px 10px #0005}
+.event-history-strip .event-chip{flex:0 0 auto;min-width:clamp(28px,3.5vw,46px);height:clamp(22px,4vh,36px);display:grid;place-items:center;position:relative;overflow:hidden;border-right:1px solid #ffffff55;color:#111;font-size:clamp(16px,2.5vw,27px);font-weight:1000;font-style:italic;text-shadow:0 1px 0 #fff8}
+.event-history-strip .event-chip:before{content:attr(data-mark);position:absolute;inset:-7px auto auto 2px;font-size:1.6em;opacity:.12;transform:rotate(-15deg)}
+.event-history-strip .event-chip.wicket{background:#b51e2c;color:#fff;border-radius:4px;text-shadow:none}
+.event-history-strip .event-chip.four{background:#ffd17d}
+.event-history-strip .event-chip.six{background:#ff9d35}
 </style>
 </head>
 <body>
@@ -299,6 +307,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
  <div class="live-result-strip" id="liveResultStrip" hidden></div>
 </div>
 <div class="match-finish" id="matchFinish" aria-live="polite"><div class="finish-title">🏆 MATCH RESULT 🏆</div><div class="finish-result" id="finishResult">Match completed</div><div id="finishScorecards"></div><div class="finish-caption">FINAL SCORECARD · CRICKET SCORER BY JCL</div></div>
+<div class="event-history-strip" id="eventHistoryStrip" aria-live="polite"></div>
 <div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span></div>
 <div class="over-card" id="overCard" aria-hidden="true"></div>
 <div class="state" id="state">Connecting to live score…</div>
@@ -310,7 +319,8 @@ const $=id=>document.getElementById(id);const params=new URLSearchParams(locatio
 const safe=(v,fallback="—")=>v===undefined||v===null||v===""?fallback:String(v);
 const playerName=(v,fallback="—")=>safe(v,fallback).toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase());
 function ballClass(label){const s=String(label||"").toUpperCase();if(s==="W"||s.includes("WICKET"))return"wicket";if(s==="4"||s==="6"||s.startsWith("4")||s.startsWith("6"))return"boundary";if(/WD|NB|B|LB|PEN/.test(s))return"extra";return""}
-let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;
+let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;let eventHistory=[];
+function addEventChip(kind){const mark=kind==="six"?"6":kind==="four"?"4":"W";eventHistory.push({kind,mark});if(eventHistory.length>24)eventHistory=eventHistory.slice(-24);const strip=$("eventHistoryStrip");if(strip)strip.innerHTML=eventHistory.map(e=>`<span class="event-chip ${e.kind}" data-mark="${e.mark}">${e.mark}</span>`).join("");}
 function showBoundaryBanner(kind, milestoneRuns=0, batterName=""){
  const el=$("boundaryBanner");el.classList.remove("four","six","wicket","milestone","show");void el.offsetWidth;
  el.classList.add(kind);
@@ -363,16 +373,16 @@ function detectEvents(d){
  const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0}];
  let milestoneHit=null;
  for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(!np)continue;const m=milestones.find(n=>op.runs<n&&np.runs>=n);if(m){milestoneHit={runs:m,name:np.name};break;}}
- if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);}
+ if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);showOverCard(d);}
  const oldLegal=Number(old.LegalBalls)||0;const newLegal=Number(d.LegalBalls)||0;
  const oldRuns=Number(old.Runs)||0;const newRuns=Number(d.Runs)||0;const oldWickets=Number(old.Wickets)||0;const newWickets=Number(d.Wickets)||0;
  const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
  // Keep the full scorecard visible for its complete 10-second display window.
- if(newWickets>oldWickets){showBoundaryBanner("wicket");}
+ if(newWickets>oldWickets){showBoundaryBanner("wicket");addEventChip("wicket");}
  else if(ballChanged||newRuns>oldRuns){
    const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
-   if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");}
-   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");}
+   if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");addEventChip("six");}
+   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");addEventChip("four");}
  }
  // Show the full scorecard after each fifth-of-innings checkpoint and at powerplay end.
  if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){

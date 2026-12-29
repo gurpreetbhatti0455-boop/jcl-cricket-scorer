@@ -814,10 +814,12 @@ function syncPowerplayOptions(overs,selected=""){
  select.value=choice>=1&&choice<=n?String(choice):"";
 }
 function freshState(){let a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",max=selectedOvers()||20;
-let bat1=$("strikerName").value.trim()||"Love",bat2=$("nonName").value.trim()||"Gurpreet",bow=$("bowlerName").value.trim()||"Aditya";
+let bat1=$("strikerName").value.trim(),bat2=$("nonName").value.trim(),bow=$("bowlerName").value.trim();
 const pc=$("playerCount")?.value==="manual"?Number($("manualPlayerCount").value)||11:Number($("playerCount")?.value)||11;
 return {version:4,extraOptions:(()=>{try{return JSON.parse(localStorage.getItem("jclExtraOptions")||"null")||{noBall:true,wide:true,legBye:true,bye:true}}catch(e){return {noBall:true,wide:true,legBye:true,bye:true}}})(),playerCount:Math.max(1,Math.min(11,pc)),matchName:$("matchName").value.trim()||"JCL Match",matchCountry:$("matchCountry").value||"India",matchState:$("matchState").value.trim()||"",matchCity:$("matchCity").value.trim()||"",toss:"",teams:[a,b],maxOvers:max,bowlerOverLimit:Math.max(1,Number($("maxOversPerBowler")?.value)||defaultBowlerLimit(max)),powerplayOvers:Math.max(1,Math.min(max,Number($("powerplayOvers")?.value)||defaultPowerplayOvers(max))),inningsNo:1,innings:[],current:{batting:0,runs:0,wickets:0,legalBalls:0,ballsFaced:0,extras:{wides:0,noBalls:0,byes:0,legByes:0,penalty:0},batters:[{name:bat1,runs:0,balls:0,fours:0,sixes:0,out:false},{name:bat2,runs:0,balls:0,fours:0,sixes:0,out:false}],striker:0,nonStriker:1,bowler:bow,bowlers:{},partnership:0,partnershipBalls:0,partnershipStartStats:{},partnerships:[],fallOfWickets:[],overEvents:[],deliveryLog:[]},status:"live"}}
 let state=freshState();
+// Populate Powerplay Duration on initial setup load (not only after changing overs).
+syncPowerplayOptions(selectedOvers(),String(defaultPowerplayOvers(selectedOvers())));
 let pendingBowlerSelection=false;
 function clone(x){return JSON.parse(JSON.stringify(x))}
 // Keep only the last 12 actions (approximately two overs) to reduce repeated full-state snapshots.

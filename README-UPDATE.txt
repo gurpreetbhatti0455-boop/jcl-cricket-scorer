@@ -1,8 +1,6 @@
-Cricket Scorer by JCL — PDF layout correction
+Cricket Scorer by JCL — 622 update
 
-- PDF heading now keeps “CRICKET SCORER” together on the first line and “BY JCL” directly underneath, with a smaller font and left alignment.
-- Bowling columns are now Bowler, O, R, M, W, ECO.
-- Removed the duplicate middle economy/extra columns; the final ECO column is the only economy column.
-- Maiden overs are calculated from the innings delivery log: six legal balls with zero runs conceded to the bowler.
+Files: index.html, overlay.html (Red & Blue), overlay-silver.html (Silver & Gray).
+Changes: opening player names no longer default to Love/Gurpreet/Aditya; overlay shows a Coming Soon lower-third with both teams and toss details until striker, non-striker and bowler are all entered; normal live scoreboard appears immediately after all three names are entered; Powerplay Duration options are populated on initial setup load with the standard default selected; full over/powerplay scorecard popup auto-hides after 3.5 seconds; Red & Blue full scorecard popup uses charcoal styling.
 
-Deploy the included index.html and overlay.html to update the GitHub Pages app.
+The Red & Blue overlay file remains separate from the Silver & Gray overlay file.

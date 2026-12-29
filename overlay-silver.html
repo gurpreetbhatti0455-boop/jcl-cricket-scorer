@@ -286,12 +286,25 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 .event-history-strip .event-chip.wicket{background:#b51e2c;color:#fff;border-radius:4px;text-shadow:none}
 .event-history-strip .event-chip.four{background:#ffd17d}
 .event-history-strip .event-chip.six{background:#ff9d35}
+
+/* Pre-start state: occupies the same lower-third position until opening players are entered. */
+.pre-match-banner{position:fixed;left:3.5%;right:3.5%;bottom:2.2%;z-index:23;min-height:112px;padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(110deg,rgba(18,22,28,.98),rgba(38,43,50,.98));border:2px solid #8b949e;box-shadow:0 5px 22px #000b;color:#fff}
+.pre-match-banner[hidden]{display:none!important}.pre-match-kicker{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:2px;color:#b9c1ca}.pre-match-title{font-family:'Oswald',Inter,sans-serif;font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1;color:#fff;letter-spacing:2px}.pre-match-teams{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%;font-size:clamp(13px,2vw,22px);font-weight:900;text-transform:uppercase}.pre-match-teams b{font-size:.7em;color:#b9c1ca}.pre-match-toss{font-size:clamp(9px,1.2vw,14px);font-weight:800;color:#e0e4e8;text-transform:uppercase}.pre-match-note{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:1.6px;color:#aeb7c1}
+@media(max-width:600px){.pre-match-banner{left:1%;right:1%;bottom:2%;min-height:105px;padding:8px 5px;gap:4px}.pre-match-teams{gap:8px;font-size:clamp(12px,3vw,18px)}}
+
 </style>
 </head>
 <body>
 <div class="topbar" aria-label="Match broadcast details">
  <div class="brandmark"><img class="brandicon-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div><div class="brandname">CRICKET SCORER</div><div class="brandapp">BY JCL</div></div></div>
  <div class="venueclock"><div id="venue">INDIA · PUNJAB</div><div id="localDateTime">10 OCT 2026 · 3:30 PM</div></div>
+</div>
+<div class="pre-match-banner" id="preMatchBanner" aria-live="polite" hidden>
+ <div class="pre-match-kicker">CRICKET SCORER BY JCL</div>
+ <div class="pre-match-title">COMING SOON</div>
+ <div class="pre-match-teams"><span id="preMatchBattingTeam">TEAM A</span><b>VS</b><span id="preMatchBowlingTeam">TEAM B</span></div>
+ <div class="pre-match-toss" id="preMatchToss">TOSS DETAILS</div>
+ <div class="pre-match-note">MATCH WILL START SHORTLY</div>
 </div>
 <div class="lower" id="lowerScoreboard" role="status" aria-live="polite">
  <section class="batters">
@@ -371,7 +384,7 @@ function showOverCard(d){
  <div class="oc-section"><h3>Bowling</h3><table class="oc-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Eco</th></tr></thead><tbody>${bowlingRows||'<tr><td colspan="5">No bowling figures yet</td></tr>'}</tbody></table></div>
  <div class="oc-grid"><div class="oc-section"><h3>Partnerships</h3>${partnershipRows||'<div class="oc-foot">No partnerships yet</div>'}</div><div class="oc-section"><h3>Fall of Wickets</h3><table class="oc-table"><thead><tr><th>Wkt</th><th>Batter</th><th>Score</th><th>Over</th><th>How out</th></tr></thead><tbody>${fowRows||'<tr><td colspan="5">No wickets yet</td></tr>'}</tbody></table></div></div>
  <div class="oc-foot">POWERPLAY: ${powerplay?`${powerplay} OVERS`:"Not set"} · * NOT OUT · CRICKET SCORER BY JCL</div>`;
- el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),10000);
+ el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),3500);
 }
 function detectEvents(d){
  if(!previousSnapshot){previousSnapshot=d;return;}
@@ -428,6 +441,30 @@ function updateResultBanner(d){
 function render(d){
  detectEvents(d);
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
+ const hasOpeningPlayers=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
+ const preMatch=$("preMatchBanner"),lower=$("lowerScoreboard");
+ if(preMatch&&lower){
+  const preStart= !hasOpeningPlayers && d.Status!=="completed";
+  preMatch.hidden=!preStart;lower.style.display=preStart?"none":"";
+  if(preStart){
+   $("preMatchBattingTeam").textContent=String(batting).toUpperCase();
+   $("preMatchBowlingTeam").textContent=String(bowling).toUpperCase();
+   const toss=String(d.Toss||"");
+   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
+  }
+ }
+ const hasOpeningPlayers=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
+ const preMatch=$("preMatchBanner"),lower=$("lowerScoreboard");
+ if(preMatch&&lower){
+  const preStart= !hasOpeningPlayers && d.Status!=="completed";
+  preMatch.hidden=!preStart;lower.style.display=preStart?"none":"";
+  if(preStart){
+   $("preMatchBattingTeam").textContent=String(batting).toUpperCase();
+   $("preMatchBowlingTeam").textContent=String(bowling).toUpperCase();
+   const toss=String(d.Toss||"");
+   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
+  }
+ }
  // Broadcast layout: active batting team is always blue on the left; bowling team is red on the right.
  $("leftTeam").innerHTML=`${safe(batting,"BATTING").toUpperCase()} <span class="team-role">BATTING</span>`;$("rightTeam").innerHTML=`${safe(bowling,"BOWLING").toUpperCase()} <span class="team-role">BOWLING</span>`;$("leftTeam").classList.add("batting-team");$("leftTeam").classList.remove("opposition-team");$("rightTeam").classList.add("opposition-team");$("rightTeam").classList.remove("batting-team");$("score").classList.add("batting-score");
  $("score").textContent=`${d.Runs??0}/${d.Wickets??0}`;$("overs").textContent=`${safe(d.Overs,"0.0")} OV`;

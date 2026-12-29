@@ -271,8 +271,8 @@ body.theme-crimson .team.left,body.theme-crimson .team.batting-team{background:l
 body.theme-purple .team.left,body.theme-purple .team.batting-team{background:linear-gradient(135deg,#8653c7,#49277a)!important}
 
 
-.pre-match-banner{position:fixed;left:3.5%;right:3.5%;bottom:2.2%;z-index:23;min-height:112px;padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(110deg,rgba(18,22,28,.98),rgba(38,43,50,.98));border:2px solid #8b949e;box-shadow:0 5px 22px #000b;color:#fff}
-.pre-match-banner[hidden]{display:none!important}
+.pre-match-banner{position:fixed;left:3.5%;right:3.5%;bottom:5.5%;z-index:30;min-height:clamp(145px,22vh,230px);padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(110deg,rgba(18,22,28,.98),rgba(38,43,50,.98));border:2px solid #8b949e;box-shadow:0 5px 22px #000b;color:#fff}
+.pre-match-banner[hidden]{display:none!important}.jcl-event-ticker[hidden]{display:none!important}
 .pre-match-kicker{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:2px;color:#b9c1ca}
 .pre-match-title{font-family:'Oswald',Inter,sans-serif;font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1;color:#fff;letter-spacing:2px}
 .pre-match-teams{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%;font-size:clamp(13px,2vw,22px);font-weight:900;text-transform:uppercase}
@@ -280,7 +280,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 .pre-match-toss,.pre-match-note{font-size:clamp(9px,1.2vw,14px);font-weight:800;color:#e0e4e8;text-transform:uppercase}
 .pre-match-note{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:1.6px;color:#aeb7c1}
 .lower{border-top:0!important}
-@media(max-width:600px){.pre-match-banner{left:1%;right:1%;bottom:2%;min-height:105px;padding:8px 5px;gap:4px}.pre-match-teams{gap:8px;font-size:clamp(12px,3vw,18px)}}
+@media(max-width:600px){.pre-match-banner{left:1%;right:1%;bottom:5%;min-height:clamp(125px,20vh,190px);padding:8px 5px;gap:4px}.pre-match-teams{gap:8px;font-size:clamp(12px,3vw,18px)}}
 
 
 .jcl-event-ticker{position:fixed;top:auto;bottom:0;left:0;right:0;height:10mm;min-height:30px;max-height:42px;z-index:22;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(90deg,#142b42,#263747 55%,#8f263b);border-bottom:2px solid #aab3bd;box-shadow:0 3px 10px #0008;color:#fff;overflow:hidden}
@@ -469,16 +469,27 @@ function render(d){
  }
 
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
- const openingPlayersReady=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
- const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard");
+ const isRealPlayerName=(value,role)=>{
+  const name=String(value||"").trim().replace(/\\s+/g," ").toLowerCase();
+  if(!name)return false;
+  const placeholders=new Set(["batter","batter 1","batter 2","player","player 1","player 2","bowler","bowler 1","select batter","select bowler","waiting for next batter","—","-"]);
+  if(placeholders.has(name))return false;
+  if(role==="bowler"&&/^bowler\\s*\\d*$/.test(name))return false;
+  if(role!=="bowler"&&/^(batter|player)\\s*\\d*$/.test(name))return false;
+  return true;
+ };
+ const openingPlayersReady=isRealPlayerName(d.Striker,"batter")&&isRealPlayerName(d.NonStriker,"batter")&&isRealPlayerName(d.Bowler,"bowler");
+ const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard"),eventTicker=$("jclEventTicker");
  if(preMatchBanner&&liveLower){
   const showPreMatch=!openingPlayersReady&&String(d.Status||"live").toLowerCase()!=="completed";
   preMatchBanner.hidden=!showPreMatch;
   liveLower.style.display=showPreMatch?"none":"";
+  if(eventTicker)eventTicker.hidden=showPreMatch;
   if(showPreMatch){
    $("preMatchTeamA").textContent=String(d.TeamA||"TEAM A").toUpperCase();
    $("preMatchTeamB").textContent=String(d.TeamB||"TEAM B").toUpperCase();
-   $("preMatchToss").textContent=String(d.Toss||"TOSS COMPLETED").toUpperCase();
+   const toss=String(d.Toss||"").trim();
+   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
    $("preMatchOvers").textContent=`${Number(d.MaxOvers)||20} OVERS MATCH · MATCH WILL START SHORTLY`;
   }
  }

@@ -21,25 +21,25 @@
 .over-card{position:fixed;left:1%;right:1%;bottom:2.2%;z-index:24;padding:10px 14px;background:linear-gradient(115deg,rgba(5,15,28,.98),rgba(13,30,49,.98));border:2px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 8px 30px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}.over-card.show{opacity:1;visibility:visible}.over-card .oc-title{font-size:clamp(10px,1.2vw,14px);font-weight:900;letter-spacing:2px;color:#ffd166}.over-card .oc-score{font-family:'Oswald',Inter,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.05;color:#fff}.over-card .oc-meta{font-size:clamp(10px,1.1vw,13px);font-weight:800;color:#dbe7f5}.oc-table{width:100%;border-collapse:collapse;margin-top:5px;font-size:clamp(9px,1.1vw,13px);text-align:left}.oc-table th,.oc-table td{padding:4px 7px;border-bottom:1px solid #ffffff25}.oc-table th{color:#ffd166;font-size:.9em}.oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center}.oc-table .oc-section td{background:#ffffff12;color:#ffd166;font-weight:900;letter-spacing:.7px}.oc-foot{margin-top:5px;font-size:clamp(9px,1vw,12px);color:#dbe7f5;font-weight:800}@media(max-width:700px){.over-card{left:1%;right:1%;bottom:2%;padding:6px 5px}.oc-table th,.oc-table td{padding:3px 2px;font-size:8px}}@media(max-width:460px){.over-card{left:.5%;right:.5%;bottom:2%;padding:4px 3px}.oc-table th,.oc-table td{padding:2px 1px;font-size:6.5px}}
 
 /* Full scorecard shown at innings checkpoints and powerplay completion. */
-.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#171b20;color:#f3f5f7;border:3px solid #68727d;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
+.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#f7f8fa;color:#17232d;border:3px solid #00ad84;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
 .over-card.show{opacity:1;visibility:visible;pointer-events:auto}
-.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#303840;color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#00ad84;color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
 .oc-brand{font-size:clamp(12px,1.5vw,21px);font-weight:900;letter-spacing:.4px}
 .oc-meta{font-size:clamp(10px,1.1vw,15px);font-weight:700;text-align:right}
 .oc-score{font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.05}
-.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#c5d0da;margin:0 2px}
-.oc-section{background:#22282f;border:1px solid #424b55;border-radius:6px;overflow:hidden}
-.oc-section h3{margin:0;padding:5px 9px;background:#343d46;color:#f0f3f6;font-size:clamp(11px,1.15vw,16px);font-weight:900}
+.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#147d67;margin:0 2px}
+.oc-section{background:#fff;border:1px solid #dce3e8;border-radius:6px;overflow:hidden}
+.oc-section h3{margin:0;padding:5px 9px;background:#e8f2ef;color:#1d3b3b;font-size:clamp(11px,1.15vw,16px);font-weight:900}
 .oc-table{width:100%;border-collapse:collapse;font-size:clamp(9px,1vw,14px);text-align:left;margin:0}
-.oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #46515c}
-.oc-table th{background:#2d353d;color:#e6ebef;font-weight:900}
+.oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #e0e5e8}
+.oc-table th{background:#f0f3f5;color:#273944;font-weight:900}
 .oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center;white-space:nowrap}
-.oc-table .oc-dismiss{display:block;color:#b5c0ca;font-size:.86em;font-weight:500;margin-top:2px;white-space:normal}
+.oc-table .oc-dismiss{display:block;color:#63717b;font-size:.86em;font-weight:500;margin-top:2px;white-space:normal}
 .oc-table .oc-notout{color:#1682b4;font-weight:900}
 .oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.7vw,10px)}
-.oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #46515c;font-size:clamp(8px,.9vw,12px)}
-.oc-partnership strong{color:#d1d9e0;white-space:nowrap}
-.oc-foot{font-size:clamp(8px,.85vw,12px);color:#c0c9d1;font-weight:700;padding:3px 5px}
+.oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #e0e5e8;font-size:clamp(8px,.9vw,12px)}
+.oc-partnership strong{color:#147d67;white-space:nowrap}
+.oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
 @media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
 
 /* Large boundary banner overlays the full lower-third scoreboard briefly. */
@@ -271,9 +271,15 @@ body.theme-crimson .team.left,body.theme-crimson .team.batting-team{background:l
 body.theme-purple .team.left,body.theme-purple .team.batting-team{background:linear-gradient(135deg,#8653c7,#49277a)!important}
 
 
-/* Pre-start state: occupies the same lower-third position until opening players are entered. */
 .pre-match-banner{position:fixed;left:3.5%;right:3.5%;bottom:2.2%;z-index:23;min-height:112px;padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(110deg,rgba(18,22,28,.98),rgba(38,43,50,.98));border:2px solid #8b949e;box-shadow:0 5px 22px #000b;color:#fff}
-.pre-match-banner[hidden]{display:none!important}.pre-match-kicker{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:2px;color:#b9c1ca}.pre-match-title{font-family:'Oswald',Inter,sans-serif;font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1;color:#fff;letter-spacing:2px}.pre-match-teams{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%;font-size:clamp(13px,2vw,22px);font-weight:900;text-transform:uppercase}.pre-match-teams b{font-size:.7em;color:#b9c1ca}.pre-match-toss{font-size:clamp(9px,1.2vw,14px);font-weight:800;color:#e0e4e8;text-transform:uppercase}.pre-match-note{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:1.6px;color:#aeb7c1}
+.pre-match-banner[hidden]{display:none!important}
+.pre-match-kicker{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:2px;color:#b9c1ca}
+.pre-match-title{font-family:'Oswald',Inter,sans-serif;font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1;color:#fff;letter-spacing:2px}
+.pre-match-teams{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%;font-size:clamp(13px,2vw,22px);font-weight:900;text-transform:uppercase}
+.pre-match-teams b{font-size:.7em;color:#b9c1ca}
+.pre-match-toss,.pre-match-note{font-size:clamp(9px,1.2vw,14px);font-weight:800;color:#e0e4e8;text-transform:uppercase}
+.pre-match-note{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:1.6px;color:#aeb7c1}
+.lower{border-top:0!important}
 @media(max-width:600px){.pre-match-banner{left:1%;right:1%;bottom:2%;min-height:105px;padding:8px 5px;gap:4px}.pre-match-teams{gap:8px;font-size:clamp(12px,3vw,18px)}}
 
 </style>
@@ -286,9 +292,9 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 <div class="pre-match-banner" id="preMatchBanner" aria-live="polite" hidden>
  <div class="pre-match-kicker">CRICKET SCORER BY JCL</div>
  <div class="pre-match-title">COMING SOON</div>
- <div class="pre-match-teams"><span id="preMatchBattingTeam">TEAM A</span><b>VS</b><span id="preMatchBowlingTeam">TEAM B</span></div>
+ <div class="pre-match-teams"><span id="preMatchTeamA">TEAM A</span><b>VS</b><span id="preMatchTeamB">TEAM B</span></div>
  <div class="pre-match-toss" id="preMatchToss">TOSS DETAILS</div>
- <div class="pre-match-note">MATCH WILL START SHORTLY</div>
+ <div class="pre-match-note" id="preMatchOvers">MATCH STARTING SHORTLY</div>
 </div>
 <div class="lower" id="lowerScoreboard" role="status" aria-live="polite">
  <section class="batters">
@@ -366,7 +372,7 @@ function showOverCard(d){
  <div class="oc-section"><h3>Bowling</h3><table class="oc-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Eco</th></tr></thead><tbody>${bowlingRows||'<tr><td colspan="5">No bowling figures yet</td></tr>'}</tbody></table></div>
  <div class="oc-grid"><div class="oc-section"><h3>Partnerships</h3>${partnershipRows||'<div class="oc-foot">No partnerships yet</div>'}</div><div class="oc-section"><h3>Fall of Wickets</h3><table class="oc-table"><thead><tr><th>Wkt</th><th>Batter</th><th>Score</th><th>Over</th><th>How out</th></tr></thead><tbody>${fowRows||'<tr><td colspan="5">No wickets yet</td></tr>'}</tbody></table></div></div>
  <div class="oc-foot">POWERPLAY: ${powerplay?`${powerplay} OVERS`:"Not set"} · * NOT OUT · CRICKET SCORER BY JCL</div>`;
- el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),3500);
+ el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),10000);
 }
 function detectEvents(d){
  if(!previousSnapshot){previousSnapshot=d;return;}
@@ -423,28 +429,17 @@ function updateResultBanner(d){
 function render(d){
  detectEvents(d);
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
- const hasOpeningPlayers=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
- const preMatch=$("preMatchBanner"),lower=$("lowerScoreboard");
- if(preMatch&&lower){
-  const preStart= !hasOpeningPlayers && d.Status!=="completed";
-  preMatch.hidden=!preStart;lower.style.display=preStart?"none":"";
-  if(preStart){
-   $("preMatchBattingTeam").textContent=String(batting).toUpperCase();
-   $("preMatchBowlingTeam").textContent=String(bowling).toUpperCase();
-   const toss=String(d.Toss||"");
-   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
-  }
- }
- const hasOpeningPlayers=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
- const preMatch=$("preMatchBanner"),lower=$("lowerScoreboard");
- if(preMatch&&lower){
-  const preStart= !hasOpeningPlayers && d.Status!=="completed";
-  preMatch.hidden=!preStart;lower.style.display=preStart?"none":"";
-  if(preStart){
-   $("preMatchBattingTeam").textContent=String(batting).toUpperCase();
-   $("preMatchBowlingTeam").textContent=String(bowling).toUpperCase();
-   const toss=String(d.Toss||"");
-   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
+ const openingPlayersReady=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
+ const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard");
+ if(preMatchBanner&&liveLower){
+  const showPreMatch=!openingPlayersReady&&String(d.Status||"live").toLowerCase()!=="completed";
+  preMatchBanner.hidden=!showPreMatch;
+  liveLower.style.display=showPreMatch?"none":"";
+  if(showPreMatch){
+   $("preMatchTeamA").textContent=String(d.TeamA||"TEAM A").toUpperCase();
+   $("preMatchTeamB").textContent=String(d.TeamB||"TEAM B").toUpperCase();
+   $("preMatchToss").textContent=String(d.Toss||"TOSS COMPLETED").toUpperCase();
+   $("preMatchOvers").textContent=`${Number(d.MaxOvers)||20} OVERS MATCH · MATCH WILL START SHORTLY`;
   }
  }
  // Broadcast layout: active batting team is always blue on the left; bowling team is red on the right.

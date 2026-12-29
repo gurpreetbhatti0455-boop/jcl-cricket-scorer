@@ -2240,27 +2240,14 @@ $("googleSignInBtn").onclick=async()=>{
 };
 $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){alert(e.message)}};
 window.__JCL_publishFirebase=async()=>{
- await waitAuth;
- const p=window.__JCL_getFirebasePayload?.();
- if(!p||!p.MatchCode)return;
- if(!currentUser){const st=$("status");if(st)st.textContent="Live overlay needs Google sign-in. Sign in, then scoring will sync automatically.";return;}
+ await waitAuth;const p=window.__JCL_getFirebasePayload?.();if(!p||!p.MatchCode||!currentUser)return;
  const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
  const publicPayload={MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
- const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
- if(comparable===lastJson||busy){if(busy)queued=true;return;}
- busy=true;
- try{
-  await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
-  await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
-  lastJson=comparable;
-  const st=$("status");if(st)st.textContent="Live overlay connected · score synced";
- }catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="LIVE OVERLAY SYNC ERROR: "+(e.code||e.message)+". Check Google sign-in and Firestore rules.";}
+ const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});if(comparable===lastJson||busy){if(busy)queued=true;return;}lastJson=comparable;busy=true;
+ try{await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});}
+ catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="Firebase sync error: "+e.message;}
  finally{busy=false;if(queued){queued=false;window.__JCL_publishFirebase();}}
 };
-// Retry after Google authentication and periodically while a match is live. This prevents
-// a fast scoring action during initial Firebase startup from leaving the public overlay stale.
-onAuthStateChanged(auth,u=>{currentUser=u;window.__JCL_user=u;if(u)setTimeout(()=>window.__JCL_publishFirebase?.(),0);});
-setInterval(()=>{if(document.body.classList.contains("match-live")&&jclMatchId)window.__JCL_publishFirebase?.();},2500);
 window.__JCL_listMatches=async(mode)=>{
  await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");
  let snap;

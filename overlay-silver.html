@@ -21,25 +21,25 @@
 .over-card{position:fixed;left:1%;right:1%;bottom:2.2%;z-index:24;padding:10px 14px;background:linear-gradient(115deg,rgba(5,15,28,.98),rgba(13,30,49,.98));border:2px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 8px 30px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}.over-card.show{opacity:1;visibility:visible}.over-card .oc-title{font-size:clamp(10px,1.2vw,14px);font-weight:900;letter-spacing:2px;color:#ffd166}.over-card .oc-score{font-family:'Oswald',Inter,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.05;color:#fff}.over-card .oc-meta{font-size:clamp(10px,1.1vw,13px);font-weight:800;color:#dbe7f5}.oc-table{width:100%;border-collapse:collapse;margin-top:5px;font-size:clamp(9px,1.1vw,13px);text-align:left}.oc-table th,.oc-table td{padding:4px 7px;border-bottom:1px solid #ffffff25}.oc-table th{color:#ffd166;font-size:.9em}.oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center}.oc-table .oc-section td{background:#ffffff12;color:#ffd166;font-weight:900;letter-spacing:.7px}.oc-foot{margin-top:5px;font-size:clamp(9px,1vw,12px);color:#dbe7f5;font-weight:800}@media(max-width:700px){.over-card{left:1%;right:1%;bottom:2%;padding:6px 5px}.oc-table th,.oc-table td{padding:3px 2px;font-size:8px}}@media(max-width:460px){.over-card{left:.5%;right:.5%;bottom:2%;padding:4px 3px}.oc-table th,.oc-table td{padding:2px 1px;font-size:6.5px}}
 
 /* Full scorecard shown at innings checkpoints and powerplay completion. */
-.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#f7f8fa;color:#17232d;border:3px solid #00ad84;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
+.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:linear-gradient(145deg,#111d2b,#263747);color:#f4f7fa;border:3px solid #9aa6b2;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
 .over-card.show{opacity:1;visibility:visible;pointer-events:auto}
-.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#00ad84;color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(100deg,#183b5b,#9f263d);color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
 .oc-brand{font-size:clamp(12px,1.5vw,21px);font-weight:900;letter-spacing:.4px}
 .oc-meta{font-size:clamp(10px,1.1vw,15px);font-weight:700;text-align:right}
 .oc-score{font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.05}
-.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#147d67;margin:0 2px}
-.oc-section{background:#fff;border:1px solid #dce3e8;border-radius:6px;overflow:hidden}
-.oc-section h3{margin:0;padding:5px 9px;background:#e8f2ef;color:#1d3b3b;font-size:clamp(11px,1.15vw,16px);font-weight:900}
+.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#d6dde5;margin:0 2px}
+.oc-section{background:#172638;border:1px solid #536273;border-radius:6px;overflow:hidden}
+.oc-section h3{margin:0;padding:5px 9px;background:#243b52;color:#fff;font-size:clamp(11px,1.15vw,16px);font-weight:900}
 .oc-table{width:100%;border-collapse:collapse;font-size:clamp(9px,1vw,14px);text-align:left;margin:0}
-.oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #e0e5e8}
-.oc-table th{background:#f0f3f5;color:#273944;font-weight:900}
+.oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #ffffff24}
+.oc-table th{background:#344454;color:#fff;font-weight:900}
 .oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center;white-space:nowrap}
 .oc-table .oc-dismiss{display:block;color:#63717b;font-size:.86em;font-weight:500;margin-top:2px;white-space:normal}
 .oc-table .oc-notout{color:#1682b4;font-weight:900}
 .oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.7vw,10px)}
-.oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #e0e5e8;font-size:clamp(8px,.9vw,12px)}
-.oc-partnership strong{color:#147d67;white-space:nowrap}
-.oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
+.oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #ffffff24;font-size:clamp(8px,.9vw,12px)}
+.oc-partnership strong{color:#d6dde5;white-space:nowrap}
+.oc-foot{font-size:clamp(8px,.85vw,12px);color:#d3dbe3;font-weight:700;padding:3px 5px}
 @media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
 
 
@@ -298,6 +298,30 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 .lower{border-top:0!important}
 @media(max-width:600px){.pre-match-banner{left:1%;right:1%;bottom:2%;min-height:105px;padding:8px 5px;gap:4px}.pre-match-teams{gap:8px;font-size:clamp(12px,3vw,18px)}}
 
+
+.jcl-event-ticker{position:fixed;top:auto;bottom:0;left:0;right:0;height:10mm;min-height:30px;max-height:42px;z-index:22;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(90deg,#142b42,#263747 55%,#8f263b);border-bottom:2px solid #aab3bd;box-shadow:0 3px 10px #0008;color:#fff;overflow:hidden}
+.ticker-label{flex:0 0 auto;font-size:clamp(8px,.9vw,11px);font-weight:1000;letter-spacing:1.5px;color:#d5dce3}
+.ticker-balls{display:flex;align-items:center;gap:14px;min-width:0;overflow:hidden;white-space:nowrap;height:100%}.ticker-event-group{display:flex;align-items:center;gap:6px;flex:0 0 auto;animation:jclTickerRise 5s linear infinite}@keyframes jclTickerRise{0%{transform:translateY(110%)}12%{transform:translateY(0)}82%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+.ticker-ball{min-width:22px;height:22px;padding:0 9px;border-radius:4px;display:grid;place-items:center;background:#657383;color:#fff;font-size:12px;font-weight:1000;letter-spacing:.4px;border:1px solid #aab3bd}
+.ticker-ball.six{background:#1e5d91;border-color:#79c8ff}
+.ticker-ball.four{background:#a72d45;border-color:#ff9aaa}
+.ticker-ball.wicket{background:#d3263f;border-color:#ffb1bc}
+.ticker-ball.extra{background:#59636e}
+body{padding-top:0;padding-bottom:10mm}
+.over-card{background:linear-gradient(145deg,#111d2b,#263747)!important;color:#f4f7fa!important;border:3px solid #9aa6b2!important;border-radius:12px!important}
+.oc-top{background:linear-gradient(100deg,#183b5b,#9f263d)!important;color:#fff!important}
+.oc-section{background:#172638!important;border-color:#536273!important}
+.oc-section h3{background:#243b52!important;color:#fff!important}
+.oc-table th{background:#344454!important;color:#fff!important}
+.oc-table td{color:#f4f7fa!important;border-bottom-color:#ffffff24!important}
+.oc-target,.oc-partnership strong{color:#d6dde5!important}
+.oc-foot{color:#d3dbe3!important}
+.boundary-banner{border-color:#9aa6b2!important;background:linear-gradient(105deg,rgba(9,24,39,.97),rgba(115,28,49,.94))!important}
+.boundary-banner .boundary-word{color:#f4f7fa!important;text-shadow:0 3px 0 #263747,0 0 18px #b7c2cc88!important}
+.boundary-banner.six{border-color:#5fa9dd!important}
+.boundary-banner.four{border-color:#bd5669!important}
+.boundary-banner.wicket{border-color:#e23b52!important}
+
 </style>
 </head>
 <body>
@@ -311,6 +335,9 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
  <div class="pre-match-teams"><span id="preMatchTeamA">TEAM A</span><b>VS</b><span id="preMatchTeamB">TEAM B</span></div>
  <div class="pre-match-toss" id="preMatchToss">TOSS DETAILS</div>
  <div class="pre-match-note" id="preMatchOvers">MATCH STARTING SHORTLY</div>
+</div>
+<div class="jcl-event-ticker" id="jclEventTicker" aria-label="Recent scoring events">
+ <div class="ticker-balls" id="jclTickerBalls"><span class="ticker-empty">—</span></div>
 </div>
 <div class="lower" id="lowerScoreboard" role="status" aria-live="polite">
  <section class="batters">
@@ -417,7 +444,7 @@ function detectEvents(d){
   const checkpoints=Array.from({length:5},(_,i)=>Math.ceil(maxOvers*(i+1)/5));
   const regularCheckpoint=checkpoints.includes(completedOvers);
   const powerplayEnd=Number(d.PowerplayOvers)>0&&completedOvers===Number(d.PowerplayOvers);
-  if((regularCheckpoint||powerplayEnd)&&d.Status!=="completed")showOverCard(d);
+  if((regularCheckpoint||powerplayEnd)&&d.Status!=="completed"){const latest=newBalls[newBalls.length-1]||{};const lab=String(latest.label??"").toUpperCase();const eventOnLastBall=lab==="4"||lab==="6"||lab==="W"||lab.startsWith("W+");if(eventOnLastBall){clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>showOverCard(d),2300);}else showOverCard(d);}
  }
  previousSnapshot=d;
 }
@@ -446,6 +473,19 @@ function updateResultBanner(d){
 }
 function render(d){
  detectEvents(d);
+ const ticker=$("jclTickerBalls");
+ if(ticker){
+  const balls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
+  const events=balls.map(b=>{
+   const label=String(b.label??"").toUpperCase();
+   if(label==="6"||label.includes("SIX"))return {word:"SIX",kind:"six",count:10};
+   if(label==="4"||label.includes("FOUR"))return {word:"FOUR",kind:"four",count:8};
+   if(label==="W"||label.startsWith("W+"))return {word:"WICKET",kind:"wicket",count:5};
+   return null;
+  }).filter(Boolean);
+  ticker.innerHTML=events.length?events.map(e=>`<span class="ticker-event-group ${e.kind}">${Array.from({length:e.count},()=>`<span class="ticker-ball ${e.kind}">${e.word}</span>`).join("")}</span>`).join(""):'<span class="ticker-empty">';
+ }
+
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
  const openingPlayersReady=!!(String(d.Striker||"").trim()&&String(d.NonStriker||"").trim()&&String(d.Bowler||"").trim());
  const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard");

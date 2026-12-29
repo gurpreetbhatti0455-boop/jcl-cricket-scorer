@@ -1,6 +1,16 @@
-Cricket Scorer by JCL — 622 update
+CRICKET SCORER BY JCL — FIXED EVENT WORD COUNTS
 
-Files: index.html, overlay.html (Red & Blue), overlay-silver.html (Silver & Gray).
-Changes: opening player names no longer default to Love/Gurpreet/Aditya; overlay shows a Coming Soon lower-third with both teams and toss details until striker, non-striker and bowler are all entered; normal live scoreboard appears immediately after all three names are entered; Powerplay Duration options are populated on initial setup load with the standard default selected; full over/powerplay scorecard popup auto-hides after 3.5 seconds; Red & Blue full scorecard popup uses charcoal styling.
+Replace in repository root:
+- index.html
+- overlay.html
+- overlay-silver.html
 
-The Red & Blue overlay file remains separate from the Silver & Gray overlay file.
+Event ribbon behaviour:
+- Each SIX event displays SIX exactly 10 times.
+- Each FOUR event displays FOUR exactly 8 times.
+- Each WICKET event displays WICKET exactly 5 times.
+- Event text animates upward inside the lower event ribbon.
+- Six/Four are blue; Wicket is red.
+- Existing Scoreboard / This Over / Analysis tabs remain in index.html.
+
+Validation: inline JavaScript syntax and ZIP integrity checked. Verify the visual animation in PRISM before live use.

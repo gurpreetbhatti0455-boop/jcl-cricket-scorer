@@ -272,7 +272,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 
 
 .pre-match-banner{position:fixed;left:3.5%;right:3.5%;bottom:5.5%;z-index:30;min-height:clamp(145px,22vh,230px);padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:linear-gradient(110deg,rgba(18,22,28,.98),rgba(38,43,50,.98));border:2px solid #8b949e;box-shadow:0 5px 22px #000b;color:#fff}
-.pre-match-banner[hidden]{display:none!important}.jcl-event-ticker[hidden]{display:none!important}
+.pre-match-banner[hidden]{display:none!important}.jcl-event-ticker[hidden],.event-history-strip[hidden]{display:none!important}
 .pre-match-kicker{font-size:clamp(8px,1vw,12px);font-weight:900;letter-spacing:2px;color:#b9c1ca}
 .pre-match-title{font-family:'Oswald',Inter,sans-serif;font-size:clamp(28px,5vw,54px);font-weight:900;line-height:1;color:#fff;letter-spacing:2px}
 .pre-match-teams{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%;font-size:clamp(13px,2vw,22px);font-weight:900;text-transform:uppercase}
@@ -469,22 +469,27 @@ function render(d){
  }
 
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
- const isRealPlayerName=(value,role)=>{
-  const name=String(value||"").trim().replace(/\\s+/g," ").toLowerCase();
-  if(!name)return false;
-  const placeholders=new Set(["batter","batter 1","batter 2","player","player 1","player 2","bowler","bowler 1","select batter","select bowler","waiting for next batter","—","-"]);
-  if(placeholders.has(name))return false;
-  if(role==="bowler"&&/^bowler\\s*\\d*$/.test(name))return false;
-  if(role!=="bowler"&&/^(batter|player)\\s*\\d*$/.test(name))return false;
-  return true;
+ const cleanPlayerName=value=>String(value??"").trim().replace(/\s+/g," ");
+ const isPlaceholderPlayer=value=>{
+  const name=cleanPlayerName(value).toLowerCase();
+  return !name||/^(batter|player|bowler|select|waiting)(\s+\d+)?$/.test(name)||["—","-","n/a","na"].includes(name);
  };
- const openingPlayersReady=isRealPlayerName(d.Striker,"batter")&&isRealPlayerName(d.NonStriker,"batter")&&isRealPlayerName(d.Bowler,"bowler");
+ const scorecard=d.LiveScorecard&&typeof d.LiveScorecard==="object"?d.LiveScorecard:{};
+ const scoreBatters=Array.isArray(scorecard.batters)?scorecard.batters:[];
+ const openingStrikerForReady=cleanPlayerName(d.Striker)||cleanPlayerName(scoreBatters.find(b=>!b.out)?.name);
+ const openingNonStrikerForReady=cleanPlayerName(d.NonStriker)||cleanPlayerName(scoreBatters.filter(b=>!b.out&&cleanPlayerName(b.name)!==openingStrikerForReady)[0]?.name);
+ const openingBowlerForReady=cleanPlayerName(d.Bowler)||cleanPlayerName(scorecard.currentBowler)||cleanPlayerName(scorecard.bowler);
+ const openingPlayersReady=!isPlaceholderPlayer(openingStrikerForReady)&&!isPlaceholderPlayer(openingNonStrikerForReady)&&!isPlaceholderPlayer(openingBowlerForReady);
  const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard"),eventTicker=$("jclEventTicker");
+ const eventHistory=$("eventHistoryStrip");
  if(preMatchBanner&&liveLower){
-  const showPreMatch=!openingPlayersReady&&String(d.Status||"live").toLowerCase()!=="completed";
+  const matchFinished=["completed","innings-complete"].includes(String(d.Status||"").toLowerCase());
+  const showPreMatch=!openingPlayersReady&&!matchFinished;
   preMatchBanner.hidden=!showPreMatch;
+  preMatchBanner.style.display=showPreMatch?"flex":"none";
   liveLower.style.display=showPreMatch?"none":"";
-  if(eventTicker)eventTicker.hidden=showPreMatch;
+  if(eventTicker){eventTicker.hidden=showPreMatch;eventTicker.style.display=showPreMatch?"none":"";}
+  if(eventHistory){eventHistory.hidden=showPreMatch;eventHistory.style.display=showPreMatch?"none":"";}
   if(showPreMatch){
    $("preMatchTeamA").textContent=String(d.TeamA||"TEAM A").toUpperCase();
    $("preMatchTeamB").textContent=String(d.TeamB||"TEAM B").toUpperCase();

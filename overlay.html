@@ -662,7 +662,14 @@ function render(d){
 }
 function updateClock(){const now=new Date();const date=now.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();const time=now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});$("localDateTime").textContent=`${date} · ${time}`;}
 updateClock();setInterval(updateClock,30000);
-if(!matchId){$("state").textContent="Open the overlay link copied from JCL Scorer.";}else{try{const app=initializeApp(firebaseConfig);const db=getFirestore(app);onSnapshot(doc(db,"PublicMatches",matchId),snap=>{if(!snap.exists()){$("state").textContent="Waiting for the scorer to publish this match…";return;}render(snap.data());},err=>{$("state").textContent=`Score connection error: ${err.code||err.message}`;console.error(err);});}catch(e){$("state").textContent=`Connection error: ${e.code||e.message}`;console.error(e);}}
+function showWaitingPreMatch(message){
+ const banner=$("preMatchBanner"),lower=$("lowerScoreboard"),ticker=$("jclEventTicker");
+ if(banner){banner.hidden=false;banner.style.display="flex";$("preMatchTeamA").textContent="TEAM A";$("preMatchTeamB").textContent="TEAM B";$("preMatchToss").textContent="MATCH STARTING SOON";$("preMatchOvers").textContent="WAITING FOR LIVE MATCH DATA";}
+ if(lower)lower.style.display="none";
+ if(ticker){ticker.hidden=true;ticker.style.display="none";}
+ $("state").textContent=message;
+}
+if(!matchId){showWaitingPreMatch("Open the complete overlay link copied from JCL Scorer.");}else{try{const app=initializeApp(firebaseConfig);const db=getFirestore(app);onSnapshot(doc(db,"PublicMatches",matchId),snap=>{if(!snap.exists()){showWaitingPreMatch("Waiting for the scorer to publish this match…");return;}render(snap.data());},err=>{showWaitingPreMatch(`Score connection error: ${err.code||err.message}`);console.error(err);});}catch(e){showWaitingPreMatch(`Connection error: ${e.code||e.message}`);console.error(e);}}
 </script>
 </body>
 </html>

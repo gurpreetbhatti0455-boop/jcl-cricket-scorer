@@ -48,7 +48,7 @@ footer{text-align:center;padding:4px 12px 22px;color:var(--muted);font-size:10px
 .ball-chip{border:1px solid #cfd8cf;border-radius:9px;min-width:38px;padding:7px 9px;text-align:center;font-size:12px;font-weight:800;background:#fff;color:#222}
 .ball-chip.extra{background:#fff5dc;border-color:#e7ca78}.ball-chip.wicket{background:#ffe8e8;border-color:#e2a3a3}
 body.match-live main>.setup,body.match-live main>.overlay-wrap,body.match-live main>.rightcol,body.match-live main>#playerManager{display:none!important}
-body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #labNewBatter,body.match-live #currentBowler,body.match-live #newBatter,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
+body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #currentBowler,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
 body.match-live .scorecard{grid-column:1/-1}body.match-live main{max-width:760px}
 
 .delivery-head{align-items:center}
@@ -622,7 +622,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div style="height:13px"></div><h2 id="controlHeading">Ball controls</h2>
 <div class="grid2">
 <div><label id="labNextBowler">Next/current bowler</label><input id="currentBowler" value="Bowler 1" maxlength="24"></div>
-<div><label id="labNewBatter">New batter after wicket</label><input id="newBatter" value="" maxlength="24" placeholder="Enter next batter name"><button type="button" class="btn soft" id="addPendingBatterBtn" style="margin-top:6px;width:100%">ADD BATTER</button></div>
+
 </div>
 <div class="rowbtn" style="margin-top:9px"><button class="btn soft" id="changeEnds">Swap striker / ends</button><button class="btn soft" id="endOver">End over / change bowler</button><button class="btn soft" id="nextInnings">Start next innings</button></div>
 <div class="status" id="status">Ready. Set up your match.</div>
@@ -894,7 +894,7 @@ function addNoBall(batRuns=0){if(state.status==="innings-complete"||cur().legalB
 function addBye(kind){
  if(!enforceBowlerLimit())return;if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls;c.runs++;c.extras[kind]++;c.ballsFaced++;legalDelivery();swapStrikers();logDelivery(kind==="byes"?"B1":"LB1",1,before,c.batters[c.striker]?.name,c.bowler);record(`${kind==="byes"?"Bye":"Leg-bye"} +1 recorded.`);render()}
 function wicket(){
- if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
+ if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Use the OUT dialog to enter the next batter.`);render()}
 function retireBatter(){
  const c=cur(),b=c.batters[c.striker];
  if(!b||b.out){record("No active striker to retire.");return}
@@ -1647,6 +1647,7 @@ function bowlerMaidenCount(name){
 }
 function render(){
 let c=cur();
+
 if(state.inningsNo===1&&(state.status==="innings-complete"||c.legalBalls>=state.maxOvers*6||c.wickets>=Math.max(1,(Number(state.playerCount)||11)-1))){
  const last=state.innings[state.innings.length-1];
  if(!(last&&last.summary&&last.summary.team===state.teams[c.batting]&&last.summary.runs===c.runs&&last.summary.legalBalls===c.legalBalls)){
@@ -1829,8 +1830,20 @@ $("confirmOpeningPlayers").onclick=()=>{
  record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);render();
 };
 $("copyOverlayLinkBtn").onclick=async()=>{
- try{await navigator.clipboard.writeText(jclOverlayUrl);$("copyOverlayLinkBtn").textContent="Copied!";}
- catch(e){$("overlayLinkValue").focus();$("overlayLinkValue").select();try{document.execCommand("copy");$("copyOverlayLinkBtn").textContent="Copied!";}catch(_){alert("Please copy the link manually.");}}
+ const btn=$("copyOverlayLinkBtn");
+ try{
+  btn.disabled=true;btn.textContent="Preparing live link…";
+  if(!jclMatchId||!jclOverlayUrl)throw new Error("Match link is missing. Please start the match again.");
+  // The Firebase module verifies that the public match document exists before copying.
+  if(!window.__JCL_verifyPublicMatch)throw new Error("Live connection is still starting. Please wait a moment and try again.");
+  await window.__JCL_verifyPublicMatch(jclMatchId);
+  await navigator.clipboard.writeText(jclOverlayUrl);btn.textContent="Copied!";
+ }catch(e){
+  console.error("Overlay link publish/verify failed",e);alert(e.message||"Could not prepare the live overlay link.");
+  $("overlayLinkValue").value=jclOverlayUrl;$("overlayLinkValue").focus();$("overlayLinkValue").select();
+  try{document.execCommand("copy");}catch(_){}
+  btn.textContent="Copy Overlay Link";
+ }finally{btn.disabled=false;}
 };
 $("continueToPlayersBtn").onclick=()=>{$("overlayLinkBackdrop").classList.add("hidden");$("openingPlayersBackdrop").classList.remove("hidden");};
 $("cancelOpeningPlayers").onclick=()=>$("openingPlayersBackdrop").classList.add("hidden");
@@ -1965,7 +1978,7 @@ document.addEventListener("keydown", e => {
 function openWicketDialog(){
  const c=cur(),sel=$("outBatterSelect");
  sel.innerHTML=c.batters.map((b,i)=>!b.out?`<option value="${i}" ${i===c.striker?"selected":""}>${esc(b.name)}${i===c.striker?" (striker)":" (non-striker)"}</option>`:"").join("");
- $("nextBatterName").value=$("newBatter").value.trim();
+ $("nextBatterName").value="";
  $("fielderName").value="";
  $("runOutCompletedRuns").value="0";
  $("runOutRunsField").classList.toggle("hidden",$("dismissalType").value!=="Run out");
@@ -1982,8 +1995,8 @@ function confirmWicket(){
  const maxWickets=Math.max(1,(Number(state.playerCount)||11)-1);
  const needsNextBatter=(c.wickets+1)<maxWickets;
  const isSuggestion=/^Batter\s+\d+$/i.test(nextName);
- if(needsNextBatter&&isSuggestion){
-  alert("Please enter the next batter's actual name, or leave it blank and add the batter later.");
+ if(needsNextBatter&&(!nextName||isSuggestion)){
+  alert("Please enter the next batter's name here before confirming the wicket.");
   $("nextBatterName").focus();$("nextBatterName").select();return;
  }
  const completedRuns=type==="Run out"?Math.max(0,Math.min(6,Number($("runOutCompletedRuns").value)||0)):0;
@@ -2009,11 +2022,7 @@ function confirmWicket(){
   const nextIndex=c.batters.length-1;
   if(wasStriker)c.striker=nextIndex;else c.nonStriker=nextIndex;
   c.pendingBatter=false;c.pendingBatterOutIndex=null;
-  $("newBatter").value="";
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}. ${nextName} comes in.`);
- }else if(needsNextBatter){
-  c.pendingBatter=true;c.pendingBatterOutIndex=outIndex;
-  record(`${outBatter.name} OUT. Waiting for next batter. Enter the name below and tap ADD BATTER.`);
  }else{
   c.pendingBatter=false;c.pendingBatterOutIndex=null;
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}.`);
@@ -2021,24 +2030,6 @@ function confirmWicket(){
  closeWicketDialog();render();
  if(c.legalBalls>0&&c.legalBalls%6===0)openBowlerDialog();
 }
-function addPendingBatter(){
- const c=cur(),name=$("newBatter").value.trim();
- if(!c.pendingBatter){record("No pending wicket. Record a wicket first.");return;}
- if(!name){record("Enter the next batter name first.");$("newBatter").focus();return;}
- const outIndex=Number(c.pendingBatterOutIndex);
- const outBatter=c.batters[outIndex];
- if(!outBatter||!outBatter.out){record("Could not identify the dismissed batter. Please check the scorecard.");return;}
- pushUndo();
- const next={name,runs:0,balls:0,fours:0,sixes:0,out:false};
- c.batters.push(next);resetPartnershipStart(c);
- const nextIndex=c.batters.length-1;
- if(outIndex===c.striker)c.striker=nextIndex;else if(outIndex===c.nonStriker)c.nonStriker=nextIndex;else c.striker=nextIndex;
- c.pendingBatter=false;c.pendingBatterOutIndex=null;
- $("newBatter").value="";
- record(`${name} is now batting.`);
- render();
-}
-$("addPendingBatterBtn").onclick=addPendingBatter;
 function openBowlerDialog(){
  const c=cur();
  if(state.status==="completed"||state.status==="innings-complete"||c.legalBalls>=state.maxOvers*6||c.wickets>=Math.max(1,(Number(state.playerCount)||11)-1)){
@@ -2278,6 +2269,7 @@ const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),p
 let currentUser=null,lastJson="",busy=false,queued=false;
 const $=id=>document.getElementById(id);
 const waitAuth=new Promise(resolve=>onAuthStateChanged(auth,u=>{currentUser=u;window.__JCL_user=u;if(u){document.body.classList.add("home-mode");$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");$("signedInLabel").textContent="Signed in: "+(u.displayName||u.email||"Google account");}else{document.body.classList.add("home-mode");$("googleSignInArea").classList.remove("hidden");$("homeActions").classList.add("hidden");}resolve(u);}));
+
 // Use popup sign-in on GitHub Pages to avoid redirect-storage issues on mobile browsers.
 $("googleSignInBtn").onclick=async()=>{
   const btn=$("googleSignInBtn");
@@ -2306,6 +2298,20 @@ window.__JCL_publishFirebase=async()=>{
  try{await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});}
  catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="Firebase sync error: "+e.message;}
  finally{busy=false;if(queued){queued=false;window.__JCL_publishFirebase();}}
+};
+window.__JCL_verifyPublicMatch=async(matchId)=>{
+ await waitAuth;
+ if(!currentUser)throw new Error("Please sign in with Google first. Live overlay cannot receive scores until the scorer is signed in.");
+ if(!matchId)throw new Error("Match link is missing. Please start the match again.");
+ // Force a fresh write, then verify the public document before the URL is copied.
+ lastJson="";
+ await window.__JCL_publishFirebase();
+ for(let attempt=0;attempt<16;attempt++){
+  const snap=await getDoc(doc(db,"PublicMatches",matchId));
+  if(snap.exists())return true;
+  await new Promise(resolve=>setTimeout(resolve,250));
+ }
+ throw new Error("The live match has not reached Firebase yet. Check your internet connection and try Copy Overlay Link again.");
 };
 window.__JCL_listMatches=async(mode)=>{
  await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");

@@ -306,6 +306,46 @@ body{padding-top:0;padding-bottom:10mm}
 .boundary-banner.four{border-color:#bd5669!important}
 .boundary-banner.wicket{border-color:#e23b52!important}
 
+
+/* JCL requested layout: pre-match and event cards use the exact live lower-third footprint. */
+.pre-match-banner{
+ left:.5%!important;right:.5%!important;width:99%!important;bottom:0!important;
+ min-height:clamp(44px,8.55vh,65px)!important;max-height:14vh!important;height:auto!important;
+ padding:3px 8px!important;gap:1px!important;z-index:35!important;border-radius:6px 6px 0 0!important;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;
+ background:linear-gradient(105deg,rgba(8,25,42,.98),rgba(112,29,49,.98))!important;
+ border:1px solid #aab3bd!important;box-shadow:0 3px 12px #0009!important;
+}
+.pre-match-banner[hidden]{display:none!important}
+.pre-match-kicker{display:none!important}
+.pre-match-teams{order:1;gap:8px!important;font-size:clamp(8px,2.5vw,13px)!important;line-height:1.05;white-space:nowrap}
+.pre-match-teams span{max-width:43%;overflow:hidden;text-overflow:ellipsis}
+.pre-match-teams b{font-size:.8em!important}
+.pre-match-title{order:3;font-size:clamp(16px,4.8vw,30px)!important;line-height:1!important;letter-spacing:1.5px!important;text-shadow:0 2px 5px #000b}
+.pre-match-toss{display:none!important}
+.pre-match-note{order:2;font-size:clamp(7px,1.8vw,10px)!important;line-height:1!important;letter-spacing:1px!important;color:#ffd166!important}
+.boundary-banner{
+ left:.5%!important;right:.5%!important;width:99%!important;bottom:0!important;
+ height:clamp(44px,8.55vh,65px)!important;min-height:0!important;max-height:14vh!important;
+ z-index:45!important;border-radius:6px 6px 0 0!important;clip-path:none!important;
+ padding:3px 7px!important;gap:1px!important;flex-direction:column!important;
+ background:linear-gradient(105deg,rgba(8,25,42,.99),rgba(112,29,49,.99))!important;
+}
+.boundary-banner .boundary-word{display:block;width:100%;font-size:clamp(16px,4.5vw,30px)!important;line-height:1!important;letter-spacing:.5px!important;word-spacing:clamp(3px,1vw,8px)!important;white-space:nowrap!important;}
+.boundary-banner .boundary-sub{font-size:clamp(6px,1.5vw,9px)!important;letter-spacing:1px!important;line-height:1!important}
+.boundary-banner .boundary-detail{display:none;font-size:clamp(7px,1.65vw,11px);font-weight:900;line-height:1.05;letter-spacing:.2px;color:#fff;white-space:nowrap}
+.boundary-banner.wicket{flex-direction:row!important;gap:clamp(5px,1.2vw,14px)!important;padding:3px 8px!important}
+.boundary-banner.wicket .boundary-word{width:auto;flex:0 0 auto;font-size:clamp(13px,3.5vw,25px)!important}
+.boundary-banner.wicket .boundary-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;overflow:hidden}
+.boundary-banner.wicket .boundary-sub{font-size:clamp(7px,1.7vw,11px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.boundary-banner.wicket .boundary-detail{display:block;white-space:normal;text-align:left}
+.boundary-banner.milestone .boundary-word{font-size:clamp(18px,5vw,34px)!important}
+.boundary-banner.milestone .boundary-sub{font-size:clamp(7px,1.8vw,12px)!important}
+.boundary-banner.milestone .boundary-detail{display:block;white-space:normal;text-align:center;font-size:clamp(7px,1.7vw,12px)!important;line-height:1.25}
+@media(max-width:390px){.boundary-banner .boundary-word{font-size:clamp(14px,4.1vw,22px)!important;word-spacing:2px!important}}
+/* The narrow legacy ticker is intentionally disabled; the full-size event banner is used instead. */
+.jcl-event-ticker{display:none!important}
+
 </style>
 </head>
 <body>
@@ -321,7 +361,7 @@ body{padding-top:0;padding-bottom:10mm}
  <div class="pre-match-note" id="preMatchOvers">MATCH STARTING SHORTLY</div>
 </div>
 <div class="jcl-event-ticker" id="jclEventTicker" aria-label="Recent scoring events">
- <div class="ticker-balls" id="jclTickerBalls"><span class="ticker-empty">—</span></div>
+ <div class="ticker-balls" id="jclTickerBalls"></div>
 </div>
 <div class="lower" id="lowerScoreboard" role="status" aria-live="polite">
  <section class="batters">
@@ -345,7 +385,7 @@ body{padding-top:0;padding-bottom:10mm}
  <div class="live-result-strip" id="liveResultStrip" hidden></div>
 </div>
 <div class="match-finish" id="matchFinish" aria-live="polite"><div class="finish-title">🏆 MATCH RESULT 🏆</div><div class="finish-result" id="finishResult">Match completed</div><div id="finishScorecards"></div><div class="finish-caption">FINAL SCORECARD · CRICKET SCORER BY JCL</div></div>
-<div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span></div>
+<div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><div class="boundary-copy"><span class="boundary-sub" id="boundarySub">BOUNDARY!</span><span class="boundary-detail" id="boundaryDetail"></span></div></div>
 <div class="over-card" id="overCard" aria-hidden="true"></div>
 <div class="state" id="state">Connecting to live score…</div>
 <script type="module">
@@ -357,18 +397,30 @@ const safe=(v,fallback="—")=>v===undefined||v===null||v===""?fallback:String(v
 const playerName=(v,fallback="—")=>safe(v,fallback).toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase());
 function ballClass(label){const s=String(label||"").toUpperCase();if(s==="W"||s.includes("WICKET"))return"wicket";if(s==="4"||s==="6"||s.startsWith("4")||s.startsWith("6"))return"boundary";if(/WD|NB|B|LB|PEN/.test(s))return"extra";return""}
 let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;
-function showBoundaryBanner(kind, milestoneRuns=0, batterName=""){
- const el=$("boundaryBanner");el.classList.remove("four","six","wicket","milestone","show");void el.offsetWidth;
- el.classList.add(kind);
+function showBoundaryBanner(kind, milestoneRuns=0, batter=null){
+ const el=$("boundaryBanner"),word=$("boundaryWord"),sub=$("boundarySub"),detail=$("boundaryDetail");
+ el.classList.remove("four","six","wicket","milestone","show");void el.offsetWidth;el.classList.add(kind);
+ detail.textContent="";
  if(kind==="milestone"){
-  const label=milestoneRuns===50?"HALF CENTURY!":milestoneRuns===100?"CENTURY!":milestoneRuns===150?"150 RUNS!":"DOUBLE CENTURY!";
-  $("boundaryWord").textContent=String(milestoneRuns);
-  $("boundarySub").textContent=`${label}${batterName?" · "+batterName:""}`;
+  const label=milestoneRuns===50?"FIFTY":milestoneRuns===100?"CENTURY":milestoneRuns===150?"150 RUNS":"DOUBLE CENTURY";
+  const runs=Number(batter?.runs)||milestoneRuns,balls=Number(batter?.balls)||0;
+  const sr=balls?(runs/balls*100).toFixed(2):"0.00";
+  word.textContent=String(milestoneRuns);
+  sub.textContent=`${label} IN THIS INNINGS${batter?.name?" · "+batter.name:""}`;
+  detail.textContent=`${runs} RUNS  ·  ${balls} BALLS  ·  SR ${sr}  ·  4s ${Number(batter?.fours)||0}  ·  6s ${Number(batter?.sixes)||0}`;
+ }else if(kind==="wicket"){
+  word.textContent="WICKET  WICKET";
+  const name=batter?.name||"BATTER";
+  const runs=Number(batter?.runs)||0,balls=Number(batter?.balls)||0;
+  const sr=balls?(runs/balls*100).toFixed(2):"0.00";
+  sub.textContent=`${name.toUpperCase()} · OUT THIS INNINGS`;
+  detail.textContent=`${runs} RUNS  ·  ${balls} BALLS  ·  SR ${sr}  ·  4s ${Number(batter?.fours)||0}  ·  6s ${Number(batter?.sixes)||0}`;
  }else{
-  $("boundaryWord").textContent=kind==="wicket"?"WICKET!":kind==="six"?"SIX!":"FOUR!";
-  $("boundarySub").textContent=kind==="wicket"?"WICKET FALLEN":kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";
+  word.textContent=kind==="six"?"SIX  SIX  SIX  SIX":"FOUR  FOUR  FOUR  FOUR";
+  sub.textContent=kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";
  }
- const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="milestone"?3500:2100);
+ const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);
+ boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="milestone"?4000:kind==="wicket"?4500:2100);
 }
 function showOverCard(d){
  const el=$("overCard"),sc=d.LiveScorecard||{};
@@ -403,30 +455,48 @@ function showOverCard(d){
 }
 function detectEvents(d){
  if(!previousSnapshot){previousSnapshot=d;return;}
- const old=previousSnapshot;const oldBalls=Array.isArray(old.CurrentOverBalls)?old.CurrentOverBalls:[];const newBalls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
- const milestones=[200,150,100,50];
- const oldPlayers=[{name:String(old.Striker||""),runs:Number(old.StrikerRuns)||0},{name:String(old.NonStriker||""),runs:Number(old.NonStrikerRuns)||0}];
- const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0}];
- let milestoneHit=null;
- for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(!np)continue;const m=milestones.find(n=>op.runs<n&&np.runs>=n);if(m){milestoneHit={runs:m,name:np.name};break;}}
- if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);}
- const oldLegal=Number(old.LegalBalls)||0;const newLegal=Number(d.LegalBalls)||0;
- const oldRuns=Number(old.Runs)||0;const newRuns=Number(d.Runs)||0;const oldWickets=Number(old.Wickets)||0;const newWickets=Number(d.Wickets)||0;
- const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
- // Keep the full scorecard visible for its complete 10-second display window.
- if(newWickets>oldWickets){showBoundaryBanner("wicket");}
- else if(ballChanged||newRuns>oldRuns){
-   const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
-   if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");}
-   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){showBoundaryBanner("four");}
+ const old=previousSnapshot;
+ const oldBalls=Array.isArray(old.CurrentOverBalls)?old.CurrentOverBalls:[];
+ const newBalls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
+ const oldBatters=Array.isArray(old.LiveScorecard?.batters)?old.LiveScorecard.batters:[];
+ const newBatters=Array.isArray(d.LiveScorecard?.batters)?d.LiveScorecard.batters:[];
+ const milestones=[200,150,100,50];let milestoneHit=null;
+ for(const np of newBatters){
+  if(!np?.name)continue;
+  const op=oldBatters.find(x=>x?.name===np.name);
+  const oldRuns=Number(op?.runs)||0,newRuns=Number(np.runs)||0;
+  const reached=milestones.find(n=>oldRuns<n&&newRuns>=n);
+  if(reached){milestoneHit={...np,runs:reached,name:np.name};break;}
  }
- // Show the full scorecard after each fifth-of-innings checkpoint and at powerplay end.
+ // Backward-compatible fallback for older overlay data that has no LiveScorecard batter list.
+ if(!milestoneHit&&!newBatters.length){
+  const oldPlayers=[{name:String(old.Striker||""),runs:Number(old.StrikerRuns)||0},{name:String(old.NonStriker||""),runs:Number(old.NonStrikerRuns)||0}];
+  const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0,balls:Number(d.StrikerBalls)||0,fours:Number(d.StrikerFours)||0,sixes:Number(d.StrikerSixes)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0,balls:Number(d.NonStrikerBalls)||0,fours:Number(d.NonStrikerFours)||0,sixes:Number(d.NonStrikerSixes)||0}];
+  for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(np){const reached=milestones.find(n=>op.runs<n&&np.runs>=n);if(reached){milestoneHit={...np,runs:reached,name:np.name};break;}}}
+ }
+ if(milestoneHit)showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit);
+ const oldLegal=Number(old.LegalBalls)||0,newLegal=Number(d.LegalBalls)||0;
+ const oldRuns=Number(old.Runs)||0,newRuns=Number(d.Runs)||0;
+ const oldWickets=Number(old.Wickets)||0,newWickets=Number(d.Wickets)||0;
+ const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
+ if(newWickets>oldWickets){
+  const dismissed=newBatters.find(nb=>nb?.out&&!oldBatters.find(ob=>ob?.name===nb.name&&ob.out))||newBatters.find(nb=>nb?.out&&nb.name===d.LastOutBatter);
+  showBoundaryBanner("wicket",0,dismissed||{name:d.LastOutBatter||old.Striker||"BATTER",runs:d.LastOutBatterRuns??old.StrikerRuns,balls:d.LastOutBatterBalls??old.StrikerBalls,fours:d.LastOutBatterFours??old.StrikerFours,sixes:d.LastOutBatterSixes??old.StrikerSixes});
+ }else if(ballChanged||newRuns>oldRuns){
+  const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
+  if(label==="6"||label.startsWith("6 ")||label.includes("SIX"))showBoundaryBanner("six");
+  else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR"))showBoundaryBanner("four");
+ }
  if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){
   const completedOvers=newLegal/6,maxOvers=Number(d.MaxOvers)||20;
   const checkpoints=Array.from({length:5},(_,i)=>Math.ceil(maxOvers*(i+1)/5));
   const regularCheckpoint=checkpoints.includes(completedOvers);
   const powerplayEnd=Number(d.PowerplayOvers)>0&&completedOvers===Number(d.PowerplayOvers);
-  if((regularCheckpoint||powerplayEnd)&&d.Status!=="completed"){const latest=newBalls[newBalls.length-1]||{};const lab=String(latest.label??"").toUpperCase();const eventOnLastBall=lab==="4"||lab==="6"||lab==="W"||lab.startsWith("W+");if(eventOnLastBall){clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>showOverCard(d),2300);}else showOverCard(d);}
+  if((regularCheckpoint||powerplayEnd)&&d.Status!=="completed"){
+   const latest=newBalls[newBalls.length-1]||{},lab=String(latest.label??"").toUpperCase();
+   const eventOnLastBall=lab==="4"||lab==="6"||lab==="W"||lab.startsWith("W+");
+   if(eventOnLastBall){clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>showOverCard(d),2300);}else showOverCard(d);
+  }
  }
  previousSnapshot=d;
 }
@@ -456,16 +526,17 @@ function updateResultBanner(d){
 function render(d){
  detectEvents(d);
  const ticker=$("jclTickerBalls");
+ let tickerEvents=[];
  if(ticker){
   const balls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
-  const events=balls.map(b=>{
+  tickerEvents=balls.map(b=>{
    const label=String(b.label??"").toUpperCase();
    if(label==="6"||label.includes("SIX"))return {word:"SIX",kind:"six",count:10};
    if(label==="4"||label.includes("FOUR"))return {word:"FOUR",kind:"four",count:8};
    if(label==="W"||label.startsWith("W+"))return {word:"WICKET",kind:"wicket",count:5};
    return null;
   }).filter(Boolean);
-  ticker.innerHTML=events.length?events.map(e=>`<span class="ticker-event-group ${e.kind}">${Array.from({length:e.count},()=>`<span class="ticker-ball ${e.kind}">${e.word}</span>`).join("")}</span>`).join(""):'<span class="ticker-empty">';
+  ticker.innerHTML=tickerEvents.length?tickerEvents.map(e=>`<span class="ticker-event-group ${e.kind}">${Array.from({length:e.count},()=>`<span class="ticker-ball ${e.kind}">${e.word}</span>`).join("")}</span>`).join(""):'';
  }
 
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
@@ -488,14 +559,14 @@ function render(d){
   preMatchBanner.hidden=!showPreMatch;
   preMatchBanner.style.display=showPreMatch?"flex":"none";
   liveLower.style.display=showPreMatch?"none":"";
-  if(eventTicker){eventTicker.hidden=showPreMatch;eventTicker.style.display=showPreMatch?"none":"";}
+  if(eventTicker){const showTicker=!showPreMatch&&tickerEvents.length>0;eventTicker.hidden=!showTicker;eventTicker.style.display=showTicker?"flex":"none";}
   if(eventHistory){eventHistory.hidden=showPreMatch;eventHistory.style.display=showPreMatch?"none":"";}
   if(showPreMatch){
    $("preMatchTeamA").textContent=String(d.TeamA||"TEAM A").toUpperCase();
    $("preMatchTeamB").textContent=String(d.TeamB||"TEAM B").toUpperCase();
    const toss=String(d.Toss||"").trim();
    $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
-   $("preMatchOvers").textContent=`${Number(d.MaxOvers)||20} OVERS MATCH · MATCH WILL START SHORTLY`;
+   $("preMatchOvers").textContent=`${Number(d.MaxOvers)||20} OVERS MATCH`;
   }
  }
  // Broadcast layout: active batting team is always blue on the left; bowling team is red on the right.

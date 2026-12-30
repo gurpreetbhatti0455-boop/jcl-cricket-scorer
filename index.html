@@ -564,7 +564,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div><label id="labB">Second team name</label><input id="teamB" value="" placeholder="Example: JCL" maxlength="28"></div>
 <div><label id="labOvers">Overs per innings</label><select id="maxOvers"><option value="1">1 over</option><option value="5">5 overs</option><option value="10">10 overs</option><option value="15">15 overs</option><option value="20">20 overs</option><option value="25">25 overs</option><option value="30">30 overs</option><option value="40">40 overs</option><option value="50">50 overs</option><option value="custom">Choose manually</option></select><input id="customOvers" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter overs (1–100)" class="hidden" style="margin-top:8px"></div>
 <div class="bowler-limit-cell"><label for="maxOversPerBowler">Max overs / bowler</label><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"></div>
-<div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
+<div id="powerplaySetupWrap"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
  <div><label for="playerCount">Players per team</label><select id="playerCount"><option value="11" selected>11 players (standard)</option><option value="manual">Select manually</option></select><select id="manualPlayerCount" class="hidden" style="margin-top:8px"><option value="1">1 players</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div>
 <div><label id="labMatch">Match / tournament</label><input id="matchName" value="JCL T20 Match" maxlength="45"></div>
 <div><label for="matchCountry">Match country</label><select id="matchCountry"><option value="India" selected>India</option><option value="Other">Other country</option></select></div>
@@ -817,15 +817,15 @@ function defaultBowlerLimit(overs){return Math.max(1,Math.ceil((Number(overs)||2
 function defaultPowerplayOvers(overs){return Math.max(1,Math.min(Number(overs)||20,Math.ceil((Number(overs)||20)*0.3)));}
 function syncPowerplayOptions(overs,selected=""){
  const wrap=$("powerplaySetupWrap"),select=$("powerplayOvers"),n=Number(overs)||0;
- if(!n){wrap.classList.add("hidden");select.innerHTML='<option value="">Select powerplay overs</option>';select.value="";return;}
+ if(!n){wrap.classList.remove("hidden");select.innerHTML='<option value="">Select powerplay overs</option>';select.value="";return;}
  const previous=selected||select.value||"";
  select.innerHTML='<option value="">Select powerplay overs</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?"over":"overs"}</option>`).join("");
  wrap.classList.remove("hidden");
  const choice=Number(previous);
- select.value=choice>=1&&choice<=n?String(choice):"";
+ select.value=choice>=1&&choice<=n?String(choice):String(defaultPowerplayOvers(n));
 }
 function freshState(){let a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",max=selectedOvers()||20;
-let bat1=$("strikerName").value.trim()||"Love",bat2=$("nonName").value.trim()||"Gurpreet",bow=$("bowlerName").value.trim()||"Aditya";
+let bat1=$("strikerName").value.trim(),bat2=$("nonName").value.trim(),bow=$("bowlerName").value.trim();
 const pc=$("playerCount")?.value==="manual"?Number($("manualPlayerCount").value)||11:Number($("playerCount")?.value)||11;
 return {version:4,extraOptions:(()=>{try{return JSON.parse(localStorage.getItem("jclExtraOptions")||"null")||{noBall:true,wide:true,legBye:true,bye:true}}catch(e){return {noBall:true,wide:true,legBye:true,bye:true}}})(),playerCount:Math.max(1,Math.min(11,pc)),matchName:$("matchName").value.trim()||"JCL Match",matchCountry:$("matchCountry").value||"India",matchState:$("matchState").value.trim()||"",matchCity:$("matchCity").value.trim()||"",toss:"",teams:[a,b],maxOvers:max,bowlerOverLimit:Math.max(1,Number($("maxOversPerBowler")?.value)||defaultBowlerLimit(max)),powerplayOvers:Math.max(1,Math.min(max,Number($("powerplayOvers")?.value)||defaultPowerplayOvers(max))),inningsNo:1,innings:[],current:{batting:0,runs:0,wickets:0,legalBalls:0,ballsFaced:0,extras:{wides:0,noBalls:0,byes:0,legByes:0,penalty:0},batters:[{name:bat1,runs:0,balls:0,fours:0,sixes:0,out:false},{name:bat2,runs:0,balls:0,fours:0,sixes:0,out:false}],striker:0,nonStriker:1,bowler:bow,bowlers:{},partnership:0,partnershipBalls:0,partnershipStartStats:{},partnerships:[],fallOfWickets:[],overEvents:[],deliveryLog:[]},status:"live"}}
 let state=freshState();
@@ -945,7 +945,7 @@ function nextInnings(){if(state.inningsNo===1){finishCurrentInnings();openSecond
 function updateSetup(){
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",ov=selectedOvers();
  if(!ov){alert("Please enter a valid number of overs.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
- if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
+
  if(!document.body.classList.contains("match-live")){record("Setup details saved. Tap Start new match when ready.");return;}
  state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=ov;state.bowlerOverLimit=Math.max(1,Math.min(ov,Number($("maxOversPerBowler").value)||defaultBowlerLimit(ov)));state.powerplayOvers=Math.max(1,Math.min(ov,Number($("powerplayOvers").value)||defaultPowerplayOvers(ov)));cur().bowler=$("currentBowler").value.trim()||cur().bowler;record("Match details updated.");render()
 }
@@ -1775,11 +1775,12 @@ $("customOvers").addEventListener("change",()=>{
   syncPowerplayOptions(n,"");
  }else syncPowerplayOptions(0);
 });
+syncPowerplayOptions(selectedOvers());
 let jclUseOverlayForMatch=true;let jclSelectedOverlayTheme="classic";
 $("startBtn").onclick=()=>{
  const oversLimit=selectedOvers();
  if(!oversLimit){alert("Please select an overs option or enter a valid number in Choose manually.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
- if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
+
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2";
  $("tossWinner").innerHTML=`<option value="0">${esc(a)}</option><option value="1">${esc(b)}</option>`;
  jclUseOverlayForMatch=true;jclSelectedOverlayTheme="classic";$("overlayThemeSelect").value="classic";

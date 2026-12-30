@@ -2255,7 +2255,7 @@ window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
  document.body.classList.remove("home-mode");document.body.classList.add("match-live"); render(); record("Match restored. Continue scoring.");
 };
 const __jclOriginalRender=render;
-render=function(){__jclOriginalRender();if(window.__JCL_publishFirebase)window.__JCL_publishFirebase();};
+render=function(){__jclOriginalRender();if(window.__JCL_publishFirebase)window.__JCL_publishFirebase().catch(e=>console.error("Background Firebase sync failed",e));};
 
 render();
 </script>
@@ -2266,7 +2266,7 @@ import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, quer
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDta_AAwNpU-9OAWtVgYGhB-GmGaZZFLsI",authDomain:"jcl-cricket-scorer.firebaseapp.com",projectId:"jcl-cricket-scorer",storageBucket:"jcl-cricket-scorer.firebasestorage.app",messagingSenderId:"112116011790",appId:"1:112116011790:web:d6d2a4ca7416dce53efd5f",measurementId:"G-DFJ3V8ZCV8"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),provider=new GoogleAuthProvider();
-let currentUser=null,lastJson="",busy=false,queued=false;
+let currentUser=null,lastJson="",publishQueue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const waitAuth=new Promise(resolve=>onAuthStateChanged(auth,u=>{currentUser=u;window.__JCL_user=u;if(u){document.body.classList.add("home-mode");$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");$("signedInLabel").textContent="Signed in: "+(u.displayName||u.email||"Google account");}else{document.body.classList.add("home-mode");$("googleSignInArea").classList.remove("hidden");$("homeActions").classList.add("hidden");}resolve(u);}));
 
@@ -2291,27 +2291,39 @@ $("googleSignInBtn").onclick=async()=>{
 };
 $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){alert(e.message)}};
 window.__JCL_publishFirebase=async()=>{
- await waitAuth;const p=window.__JCL_getFirebasePayload?.();if(!p||!p.MatchCode||!currentUser)return;
+ await waitAuth;
+ const p=window.__JCL_getFirebasePayload?.();
+ if(!p||!p.MatchCode)return false;
+ if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
  const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
  const publicPayload={MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
- const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});if(comparable===lastJson||busy){if(busy)queued=true;return;}lastJson=comparable;busy=true;
- try{await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});}
- catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="Firebase sync error: "+e.message;}
- finally{busy=false;if(queued){queued=false;window.__JCL_publishFirebase();}}
+ const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
+ if(comparable===lastJson)return true;
+ const writeTask=publishQueue.then(async()=>{
+  await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
+  await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
+  lastJson=comparable;
+  return true;
+ });
+ publishQueue=writeTask.catch(e=>{lastJson="";throw e;});
+ return writeTask;
 };
 window.__JCL_verifyPublicMatch=async(matchId)=>{
  await waitAuth;
  if(!currentUser)throw new Error("Please sign in with Google first. Live overlay cannot receive scores until the scorer is signed in.");
  if(!matchId)throw new Error("Match link is missing. Please start the match again.");
- // Force a fresh write, then verify the public document before the URL is copied.
+ // Publish both documents first; surface the actual Firestore error if a write is rejected.
  lastJson="";
- await window.__JCL_publishFirebase();
- for(let attempt=0;attempt<16;attempt++){
+ try{
+  await window.__JCL_publishFirebase();
   const snap=await getDoc(doc(db,"PublicMatches",matchId));
   if(snap.exists())return true;
-  await new Promise(resolve=>setTimeout(resolve,250));
+  throw new Error("The PublicMatches document was not found after publishing. Check Firestore rules for the PublicMatches collection.");
+ }catch(e){
+  console.error("Firebase overlay publish/verify error",e);
+  const code=e?.code?` (${e.code})`:"";
+  throw new Error(`Could not publish the live match to Firebase${code}: ${e?.message||String(e)}`);
  }
- throw new Error("The live match has not reached Firebase yet. Check your internet connection and try Copy Overlay Link again.");
 };
 window.__JCL_listMatches=async(mode)=>{
  await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");

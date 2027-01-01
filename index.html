@@ -1910,6 +1910,51 @@ if(runButtonContainer){
   catch(error){console.error("JCL scoring button error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
  });
 }
+
+// JCL scoring hotfix: keep 4, 6 and OUT responsive after every render.
+// A document-level capture listener survives any scoring UI refresh and
+// prevents older element/container handlers from double-processing a tap.
+document.addEventListener("click", function jclPersistentScoringHandler(event) {
+  const target = event.target;
+  if (!target || !target.closest || !document.body.classList.contains("match-live")) return;
+  const runButton = target.closest('.runs button[data-run="4"], .runs button[data-run="6"]');
+  const wicketButton = target.closest("#wicketBtn");
+  if (!runButton && !wicketButton) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const control = runButton || wicketButton;
+  if (control.disabled) return;
+
+  try {
+    if (runButton) {
+      const runs = Number(runButton.dataset.run);
+      if (runs === 4 || runs === 6) addBatRuns(runs);
+      return;
+    }
+
+    if (state.status === "innings-complete" || state.status === "completed" ||
+        cur().legalBalls >= state.maxOvers * 6) {
+      if (state.inningsNo === 1) {
+        finishCurrentInnings();
+        openSecondInningsSetup();
+      } else {
+        finishCurrentInnings();
+      }
+      return;
+    }
+    if (widePending) {
+      record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
+      return;
+    }
+    openWicketDialog();
+  } catch (error) {
+    console.error("JCL persistent scoring handler error", error);
+    record("Scoring error: " + (error && error.message ? error.message : "Please refresh and try again."));
+  }
+}, true);
+
 $("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
 $("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};

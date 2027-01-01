@@ -2312,13 +2312,16 @@ window.__JCL_verifyPublicMatch=async(matchId)=>{
  await waitAuth;
  if(!currentUser)throw new Error("Please sign in with Google first. Live overlay cannot receive scores until the scorer is signed in.");
  if(!matchId)throw new Error("Match link is missing. Please start the match again.");
- // Publish both documents first; surface the actual Firestore error if a write is rejected.
  lastJson="";
  try{
-  await window.__JCL_publishFirebase();
-  const snap=await getDoc(doc(db,"PublicMatches",matchId));
+  const payload=window.__JCL_getFirebasePayload?.();
+  if(!payload||!payload.MatchCode)throw new Error("The scorer has not created a Firebase match record yet. Close this window, continue to the players screen, and try again.");
+  if(String(payload.MatchCode)!==String(matchId))throw new Error(`Match ID mismatch. Overlay URL: ${matchId}; scorer data: ${payload.MatchCode}. Start a fresh match and copy its new overlay link.`);
+  const published=await window.__JCL_publishFirebase();
+  if(published!==true)throw new Error("Firebase publish did not run because the scorer returned no match data. Please start a fresh match and try again.");
+  const snap=await getDoc(doc(db,"PublicMatches",payload.MatchCode));
   if(snap.exists())return true;
-  throw new Error("The PublicMatches document was not found after publishing. Check Firestore rules for the PublicMatches collection.");
+  throw new Error(`Firebase write finished, but PublicMatches/${payload.MatchCode} could not be read back. Check Firestore Rules and the signed-in account.`);
  }catch(e){
   console.error("Firebase overlay publish/verify error",e);
   const code=e?.code?` (${e.code})`:"";

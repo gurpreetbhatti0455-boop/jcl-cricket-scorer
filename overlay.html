@@ -132,7 +132,7 @@
 .player-extras{text-align:right!important;font-variant-numeric:tabular-nums;min-width:58px}
 .center-bottom{justify-content:center!important;text-align:center!important;min-height:10px}
 .center-bottom span{width:100%;text-align:center}
-.over-label{transform:translateY(7px)!important}
+.over-label{display:none!important}
 .chase-panel{position:relative}
 #targetHeading{display:none!important}
 
@@ -148,7 +148,7 @@
 .bowler-extra{color:#f1d58a!important;font-weight:900!important}
 .ball-row{gap:2px!important}
 .ball{min-width:clamp(10px,1.25vw,16px)!important;height:clamp(10px,1.25vw,16px)!important;font-size:clamp(6px,.7vw,9px)!important}
-.over-label{transform:translateY(9px)!important;font-size:clamp(6px,.72vw,9px)!important}
+.over-label{display:none!important}
 .section-label{font-size:clamp(6px,.72vw,9px)!important;margin-bottom:0!important}
 @media(max-width:700px){
  .lower{left:.5%!important;right:.5%!important;width:99%!important;min-height:clamp(44px,8.55vh,65px)!important;max-height:14vh!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1.55fr) minmax(0,.68fr) minmax(0,.92fr)!important}
@@ -156,7 +156,7 @@
  .bowler-name{font-size:clamp(7px,1.55vw,10px)!important}
  .bowler-figures{font-size:clamp(5px,1.05vw,7px)!important}
  .ball{min-width:10px!important;height:10px!important;font-size:5.5px!important}
- .over-label{font-size:6px!important;transform:translateY(8px)!important}
+ .over-label{display:none!important}
 }
 @media(max-width:390px){.bowler-figures{font-size:5px!important}.bowler-extra{letter-spacing:-.15px}.batters,.center,.chase-panel,.bowling{padding-left:2px!important;padding-right:2px!important}}
 
@@ -181,7 +181,10 @@
 @media(max-width:700px){.bowler-name,.player-name{font-size:clamp(7px,1.55vw,10px)!important}}
 
 
-/* Bowler panel: keep the over label beside the Bowler heading, and put THIS OVER on the ball-results line. */
+/* Bowler panel: show bowler conceded runs and legal balls; THIS OVER remains below. */
+.over-label{display:none!important}
+.bowler-figures{font-size:clamp(7px,.82vw,11px)!important;line-height:1.1!important;font-weight:900!important;color:#f4d58c!important;white-space:nowrap!important}
+@media(max-width:700px){.bowler-figures{font-size:clamp(5px,1.1vw,8px)!important}}
 .this-over-line{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap;margin-top:1px}
 .this-over-label{font-size:clamp(7px,.82vw,10px);font-weight:1000;color:var(--gold);white-space:nowrap;flex:0 0 auto}
 .this-over-line .ball-row{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:nowrap}
@@ -350,8 +353,8 @@ body{padding-top:0;padding-bottom:10mm}
 /* JCL full-width event lower-third: same footprint as the live scoreboard. */
 .boundary-banner{
  left:.5%!important;right:.5%!important;width:99%!important;bottom:0!important;
- height:clamp(46px,8.55vh,72px)!important;min-height:clamp(46px,8.55vh,72px)!important;
- max-height:14vh!important;padding:0!important;margin:0!important;gap:0!important;
+ height:clamp(58px,10.5vh,90px)!important;min-height:clamp(58px,10.5vh,90px)!important;
+ max-height:16vh!important;padding:0!important;margin:0!important;gap:0!important;
  display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;
  border:1px solid #aab3bd!important;border-radius:6px 6px 0 0!important;clip-path:none!important;
  overflow:hidden!important;transform:none!important;box-shadow:0 -2px 16px #0009!important;
@@ -409,7 +412,7 @@ body{padding-top:0;padding-bottom:10mm}
  </section>
  <section class="chase-panel"><div class="section-label" id="targetHeading">MATCH TARGET</div><div id="targetCycle" class="target-cycle">TARGET —</div><div id="chaseInfo" class="chase-copy">RUNS / BALLS REMAINING</div><div id="inningsMeta" class="innings-meta">INNINGS 1 · LIVE</div></section>
  <section class="bowling">
-  <div class="ball-head"><div class="section-label">Bowler</div><div class="over-label" id="overLabel">OVER 1</div></div>
+  <div class="ball-head"><div class="section-label">Bowler</div></div>
   <div class="bowler-name" id="bowler">Bowler</div>
   <div class="bowler-figures" id="bowlerFigures">0 W · 0 R · 0.0 OV</div>
   <div class="this-over-line"><span class="this-over-label">THIS OVER:</span><div class="ball-row" id="ballRow"><span class="ball">—</span></div></div>
@@ -490,6 +493,10 @@ function detectEvents(d){
  const old=previousSnapshot;
  const oldBalls=Array.isArray(old.CurrentOverBalls)?old.CurrentOverBalls:[];
  const newBalls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];
+ const oldDeliveryCount=Number(old.DeliveryCount)||0,newDeliveryCount=Number(d.DeliveryCount)||0;
+ const recent=Array.isArray(d.RecentDeliveries)?d.RecentDeliveries:[];
+ const firstRecentSeq=newDeliveryCount-recent.length+1;
+ const unseenDeliveries=recent.filter(x=>Number(x.seq||0)>oldDeliveryCount && Number(x.seq||0)>=firstRecentSeq);
  const oldBatters=Array.isArray(old.LiveScorecard?.batters)?old.LiveScorecard.batters:[];
  const newBatters=Array.isArray(d.LiveScorecard?.batters)?d.LiveScorecard.batters:[];
  const milestones=[200,150,100,50];let milestoneHit=null;
@@ -514,10 +521,15 @@ function detectEvents(d){
  if(newWickets>oldWickets){
   const dismissed=newBatters.find(nb=>nb?.out&&!oldBatters.find(ob=>ob?.name===nb.name&&ob.out))||newBatters.find(nb=>nb?.out&&nb.name===d.LastOutBatter);
   showBoundaryBanner("wicket",0,dismissed||{name:d.LastOutBatter||old.Striker||"BATTER",runs:d.LastOutBatterRuns??old.StrikerRuns,balls:d.LastOutBatterBalls??old.StrikerBalls,fours:d.LastOutBatterFours??old.StrikerFours,sixes:d.LastOutBatterSixes??old.StrikerSixes});
- }else if(ballChanged||newRuns>oldRuns){
-  const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
-  if(label==="6"||label.startsWith("6 ")||label.includes("SIX"))showBoundaryBanner("six");
-  else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR"))showBoundaryBanner("four");
+ }else{
+  // Process every delivery since the previous snapshot, not only the latest ball.
+  // This preserves a FOUR/SIX banner even when multiple scores arrive quickly.
+  const candidates=unseenDeliveries.length?unseenDeliveries:(ballChanged||newRuns>oldRuns?[newBalls[newBalls.length-1]||{}]:[]);
+  for(const delivery of candidates){
+   const label=String(delivery.label??delivery.result??"").toUpperCase();
+   if(label==="6"||label.startsWith("6 ")||label.includes("SIX"))showBoundaryBanner("six");
+   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR"))showBoundaryBanner("four");
+  }
  }
  if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){
   const completedOvers=newLegal/6,maxOvers=Number(d.MaxOvers)||20;
@@ -664,9 +676,14 @@ function render(d){
  if(window.__jclLastBowlerName===undefined){window.__jclLastBowlerName=bowlerName;$("bowler").textContent=bowlerName;}
  else if(bowlerName!==window.__jclLastBowlerName){window.__jclLastBowlerName=bowlerName;const el=$("bowler");el.textContent=`${bowlerName} · BOWLING NOW`;el.classList.add("bowler-announcement");clearTimeout(window.__jclBowlerAnnounceTimer);window.__jclBowlerAnnounceTimer=setTimeout(()=>{if(window.__jclLastBowlerName===bowlerName){el.textContent=bowlerName;el.classList.remove("bowler-announcement");}},2600);}
  else if(!$("bowler").classList.contains("bowler-announcement"))$("bowler").textContent=bowlerName;
- const legal=Number(d.BowlerLegal)||0;const bo=`${Math.floor(legal/6)}.${legal%6}`;
- const econ=legal?((Number(d.BowlerRuns)||0)/(legal/6)).toFixed(2):"0.00";$("bowlerFigures").innerHTML=`<span>${d.BowlerWickets??0} W</span> · ${d.BowlerRuns??0} R · ${bo} OV <span class="bowler-extra">(ECO ${econ} · WD ${d.BowlerWides??0} · NB ${d.BowlerNoBalls??0})</span>`;
- $("overLabel").textContent=`OVER ${d.CurrentOverNo||Math.floor((Number(d.LegalBalls)||0)/6)+1}`;
+ const legal=Number(d.BowlerLegal)||0;
+ const bowlerOvers=`${Math.floor(legal/6)}.${legal%6}`;
+ const bowlerRows=Array.isArray(scorecard.bowlers)?scorecard.bowlers:[];
+ const currentBowlerRow=bowlerRows.find(b=>cleanPlayerName(b?.name).toLowerCase()===bowlerName.toLowerCase());
+ const bowlerWickets=Number(currentBowlerRow?.wickets??d.BowlerWickets)||0;
+ const bowlerRuns=Number(currentBowlerRow?.runs??d.BowlerRuns)||0;
+ // Broadcast figures: wickets-runs and overs; no separate OVER label.
+ $("bowlerFigures").textContent=`${bowlerWickets}–${bowlerRuns} · ${bowlerOvers} OV`;
  let balls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];if(!balls.length&&Array.isArray(d.RecentOverBalls))balls=d.RecentOverBalls.slice(-6);const row=$("ballRow");row.innerHTML="";
  if(!balls.length){row.innerHTML='<span class="ball">WAIT</span>';}else{balls.slice(-6).forEach(b=>{const el=document.createElement("span");el.className=`ball ${ballClass(b.label)}`;el.textContent=safe(b.label,"·");el.title=`Over ${b.over||d.CurrentOverNo||""}, ball ${b.ball||""}: ${b.runs||0} run(s)`;row.appendChild(el);});}
  const finish=$("matchFinish");
@@ -705,3 +722,12 @@ if(!matchId){showWaitingPreMatch("Open the complete overlay link copied from JCL
 </script>
 </body>
 </html>
+
+/* JCL broadcast bowler panel: figures beside name, current-over balls underneath. */
+.bowling .ball-head{justify-content:flex-start!important}
+.bowling .over-label{display:none!important}
+.bowling .bowler-figures{font-size:clamp(9px,1.05vw,13px)!important;line-height:1.15!important;white-space:nowrap!important;color:#ffd166!important;font-weight:900!important}
+.bowling .this-over-line{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important}
+.bowling .this-over-label{font-size:clamp(7px,.78vw,10px)!important;white-space:nowrap!important;color:#ffd166!important;font-weight:900!important}
+.bowling .ball-row{display:flex!important;gap:3px!important;min-width:0!important;flex-wrap:nowrap!important}
+@media(max-width:700px){.bowling .bowler-figures{font-size:clamp(7px,1.35vw,10px)!important}.bowling .this-over-label{font-size:7px!important}}

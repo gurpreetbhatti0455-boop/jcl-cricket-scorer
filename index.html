@@ -1823,22 +1823,42 @@ $("cancelOverlayTheme").onclick=()=>{$("overlayThemeBackdrop").classList.add("hi
 $("confirmTossBtn").onclick=confirmTossAndStart;
 $("confirmOpeningPlayers").onclick=async()=>{
  const a=$("openingStriker").value.trim(),b=$("openingNonStriker").value.trim(),bow=$("openingBowler").value.trim();
- if(!a||!b||!bow){alert("Please enter striker, non-striker, and opening bowler names.");return}
+ if(!a||!b||!bow){alert("Please enter striker, non-striker, and opening bowler names.");return;}
+ if(a.toLowerCase()===b.toLowerCase()){alert("Please enter two different batter names.");return;}
  const confirmBtn=$("confirmOpeningPlayers");
- confirmBtn.disabled=true;
+ if(confirmBtn.dataset.starting==="1")return;
+ confirmBtn.dataset.starting="1";confirmBtn.disabled=true;const oldLabel=confirmBtn.textContent;confirmBtn.textContent="Starting scoring…";
  try{
-  state.current.batters[0].name=a;state.current.batters[1].name=b;state.current.bowler=bow;pendingBowlerSelection=false;
-  state.current.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
+  // Commit the opening lineup locally first so scoring starts immediately and never waits on Firebase.
+  const c=state.current||(state.current={});
+  if(!Array.isArray(c.batters))c.batters=[];
+  while(c.batters.length<2)c.batters.push({name:"",runs:0,balls:0,fours:0,sixes:0,out:false});
+  c.striker=0;c.nonStriker=1;
+  c.batters[0]={...c.batters[0],name:a};c.batters[1]={...c.batters[1],name:b};
+  c.bowler=bow;
+  if(!c.bowlers||typeof c.bowlers!=="object")c.bowlers={};
+  if(!c.bowlers[bow])c.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
+  else c.bowlers[bow]={...c.bowlers[bow],name:bow};
+  c.pendingBatter=false;c.pendingBatterOutIndex=null;
+  pendingBowlerSelection=false;
   document.body.classList.add("match-live");$("openingPlayersBackdrop").classList.add("hidden");
-  record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);render();
-  // Force an acknowledged Firebase publish after the opening players are saved.
-  // The background render sync remains in place for every subsequent scoring update.
-  if(window.__JCL_verifyPublicMatch) await window.__JCL_verifyPublicMatch(jclMatchId);
-  else if(window.__JCL_publishFirebase) await window.__JCL_publishFirebase(jclMatchId);
+  record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);
+  render();
+  // Publish the exact opening-player state after the scoring UI is already active.
+  // A Firebase failure must not block local scoring; render() will retry on later updates.
+  try{
+   if(window.__JCL_publishFirebase)await window.__JCL_publishFirebase(jclMatchId);
+   if(window.__JCL_verifyPublicMatch)await window.__JCL_verifyPublicMatch(jclMatchId);
+  }catch(syncError){
+   console.error("Opening-player Firebase sync failed",syncError);
+   record("Live overlay sync pending. Scoring can continue; check Google sign-in and Firestore permissions.");
+  }
  }catch(e){
-  console.error("Opening-player live publish failed",e);
-  alert("Players are saved and scoring can continue, but the live overlay could not be updated: "+(e.message||e));
- }finally{confirmBtn.disabled=false;}
+  console.error("Could not start first-innings scoring",e);
+  alert("Could not start scoring: "+(e?.message||String(e)));
+ }finally{
+  confirmBtn.disabled=false;confirmBtn.dataset.starting="0";confirmBtn.textContent=oldLabel;
+ }
 };
 $("copyOverlayLinkBtn").onclick=async()=>{
  const btn=$("copyOverlayLinkBtn");

@@ -1514,6 +1514,9 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
  vertical-align:super!important;line-height:0!important;margin-left:2px!important;
 }
 </style>
+
+
+
 </body></html>`;
 }
 function downloadScorecardPDF(themeOverride){
@@ -1887,6 +1890,30 @@ $("saveExtraOptions").onclick=()=>{state.extraOptions={noBall:$("optNoBall").che
 $("cancelExtraOptions").onclick=()=>$("extraSetupBackdrop").classList.add("hidden");
 
 // JCL scoring reliability: delegated handler keeps run buttons responsive even after UI updates.
+const runButtonContainer=document.querySelector(".runs");
+const fourRunButton=document.querySelector('.runs [data-run="4"]');
+if(fourRunButton){
+ fourRunButton.addEventListener("click",event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  if(fourRunButton.disabled)return;
+  try{addBatRuns(4);}
+  catch(error){console.error("JCL four-run scoring error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
+ });
+}
+if(runButtonContainer){
+ runButtonContainer.addEventListener("click",event=>{
+  const button=event.target.closest("[data-run]");
+  if(!button || !runButtonContainer.contains(button))return;
+  event.preventDefault();
+  if(button.disabled)return;
+  const value=Number(button.dataset.run);
+  if(!Number.isInteger(value)||value<0||value>6)return;
+  try{addBatRuns(value);}
+  catch(error){console.error("JCL scoring button error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
+ });
+}
+$("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
 $("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
@@ -1897,58 +1924,6 @@ $("moreOverthrow").onclick=()=>{let v=prompt("Total runs completed on this deliv
 $("wideBtn").onclick=()=>addWide(1);$("noBallBtn").onclick=()=>addNoBall(0);$("byeBtn").onclick=()=>addBye("byes");$("legByeBtn").onclick=()=>addBye("legByes");$("penaltyBtn").onclick=addPenalty;$("retireBtn").onclick=retireBatter;$("liveSwapBtn").onclick=swapEnds;$("changeEnds").onclick=swapEnds;$("endOver").onclick=endOver;$("nextInnings").onclick=nextInnings;
 $("undoBtn").onclick=()=>{if(!undoStack.length){record("Nothing to undo.");return}state=undoStack.pop();record("Last action undone.");render()};
 $("anytimePdfBtn").onclick=downloadScorecardPDF;
-// JCL single, persistent scoring dispatcher.
-// This listener is attached to document (not the .runs node), so it remains
-// active if render() rebuilds/replaces the scoring controls.
-if (!window.__JCL_scoringDispatcherInstalled) {
-  window.__JCL_scoringDispatcherInstalled = true;
-  document.addEventListener("click", function (event) {
-    const button = event.target && event.target.closest
-      ? event.target.closest("button")
-      : null;
-    if (!button) return;
-
-    const inScoringGrid = !!button.closest(".runs");
-    const runValue = button.hasAttribute("data-run")
-      ? Number(button.getAttribute("data-run"))
-      : NaN;
-    const isRunButton = inScoringGrid && button.classList.contains("runbtn") &&
-      Number.isInteger(runValue) && runValue >= 0 && runValue <= 6;
-    const isWicketButton = button.id === "wicketBtn";
-    if (!isRunButton && !isWicketButton) return;
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (button.disabled) return;
-
-    try {
-      if (isRunButton) {
-        addBatRuns(runValue);
-        return;
-      }
-
-      if (state.status === "innings-complete" || state.status === "completed" ||
-          cur().legalBalls >= state.maxOvers * 6) {
-        if (state.inningsNo === 1) {
-          finishCurrentInnings();
-          openSecondInningsSetup();
-        } else {
-          finishCurrentInnings();
-        }
-        return;
-      }
-      if (widePending) {
-        record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-        return;
-      }
-      openWicketDialog();
-    } catch (error) {
-      console.error("JCL scoring dispatcher failed", error);
-      record("Scoring error: " + (error && error.message ? error.message : "Please try again."));
-    }
-  }, true);
-}
-
 if($("overlayMode"))$("overlayMode").onclick=()=>{
  const on=!document.body.classList.contains("overlay-only");
  document.body.classList.toggle("overlay-only",on);
@@ -2389,7 +2364,6 @@ async function flushLatestFirebaseScore(){
   for(const w of waiters){if(failure)w.reject(failure);else w.resolve(true);}
  }
 }
-window.__JCL_activeMatchId=()=>jclMatchId;
 window.__JCL_publishFirebase=async(matchIdOverride)=>{
  await waitAuth;
  if(!window.__JCL_getFirebasePayload?.(matchIdOverride))return false;
@@ -2829,6 +2803,63 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
  vertical-align:super!important;line-height:0!important;margin-left:2px!important;
 }
 </style>
+<script>
+// JCL scoring control master handler (capture phase).
+// Stops older overlapping click handlers from swallowing or duplicating a delivery.
+(function(){
+  if (window.__JCL_scoringMasterHandlerInstalled) return;
+  window.__JCL_scoringMasterHandlerInstalled = true;
+  document.addEventListener('click', function(event){
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target || !document.body.classList.contains('match-live')) return;
+    const run = target.closest('.runs button[data-run]');
+    const wicketButton = target.closest('#wicketBtn');
+    const wideButton = target.closest('#wideBtn');
+    const noBallButton = target.closest('#noBallBtn');
+    const byeButton = target.closest('#byeBtn');
+    const legByeButton = target.closest('#legByeBtn');
+    const control = run || wicketButton || wideButton || noBallButton || byeButton || legByeButton;
+    if (!control || control.disabled) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    try {
+      if (run) {
+        const n = Number(run.dataset.run);
+        if (Number.isInteger(n) && n >= 0 && n <= 6) addBatRuns(n);
+      } else if (wicketButton) {
+        if (state.status === 'innings-complete' || state.status === 'completed' || cur().legalBalls >= state.maxOvers * 6) {
+          if (state.inningsNo === 1) { finishCurrentInnings(); openSecondInningsSetup(); }
+          else finishCurrentInnings();
+        } else if (widePending) {
+          record('Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.');
+        } else {
+          openWicketDialog();
+        }
+      } else if (wideButton) {
+        addWide(1);
+      } else if (noBallButton) {
+        addNoBall(0);
+      } else if (byeButton) {
+        addBye('byes');
+      } else if (legByeButton) {
+        addBye('legByes');
+      }
+      // Force the over strip to reflect the authoritative delivery log after state mutation.
+      const c = cur();
+      const currentOver = Math.floor((Number(c.legalBalls) || 0) / 6) + 1;
+      const head = document.querySelector('.delivery-head');
+      if (head) {
+        const title = head.querySelector('#currentOverTitle');
+        if (title) title.textContent = `Over ${currentOver}`;
+      }
+    } catch (error) {
+      console.error('JCL scoring master handler failed', error);
+      if (typeof record === 'function') record('Scoring error: ' + (error?.message || 'Please try again.'));
+    }
+  }, true);
+})();
+</script>
 </body></html>
 
 
@@ -2870,22 +2901,17 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 <script>
 // JCL instant overlay acknowledgement: trigger a fresh Firebase publish directly
 // after each scoring control interaction, independently of the visual render cycle.
-document.addEventListener("click", function jclPublishAfterScoring(event) {
-  const target = event.target;
-  if (!target || !target.closest || !document.body.classList.contains("match-live")) return;
-  const control = target.closest('.runs .runbtn, #wicketBtn, #wideBtn, #noBallBtn, #byeBtn, #legByeBtn, #penaltyBtn, [data-score-action]');
-  if (!control) return;
-
-  // Run after the scoring handler finishes mutating the in-memory match state.
-  // Publish the exact active match ID; do not wait for the one-second safety timer.
-  setTimeout(() => {
-    if (typeof window.__JCL_publishFirebase !== "function") return;
-    const matchId = typeof window.__JCL_activeMatchId === "function" ? window.__JCL_activeMatchId() : (window.__JCL_activeMatchId || window.jclMatchId || "");
-    window.__JCL_publishFirebase(matchId || undefined).catch(error => {
-      console.error("Instant Firebase score publish failed", error);
-      const status = document.getElementById("status");
-      if (status) status.textContent = "Score saved on this device; live overlay sync failed. Check internet/sign-in.";
-    });
-  }, 0);
+document.addEventListener("click", (event) => {
+  const control = event.target.closest(
+    '.runbtn, #wideBtn, #noBallBtn, #byeBtn, #legByeBtn, #wicketBtn, [data-score-action]'
+  );
+  if (!control || !document.body.classList.contains("match-live")) return;
+  queueMicrotask(() => {
+    if (typeof window.__JCL_publishFirebase === "function") {
+      window.__JCL_publishFirebase().catch(err =>
+        console.error("Instant overlay publish failed", err)
+      );
+    }
+  });
 }, true);
 </script>

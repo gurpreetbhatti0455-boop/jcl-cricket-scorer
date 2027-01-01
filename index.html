@@ -1033,10 +1033,13 @@ function buildPrintableScorecard(themeOverride){
     const name=inn.summary?.team||state.teams[inn.batting]||`Team ${idx+1}`;
     const partnerships=[...(inn.partnerships||[])];
     const activeRuns=Number(inn.partnership)||0,activeBalls=Number(inn.partnershipBalls)||0;
-    if(activeRuns>0||activeBalls>0){
-      const pair=[inn.batters?.[inn.striker],inn.batters?.[inn.nonStriker]].filter(Boolean);
-      const activeNames=pair.map(b=>playerName(b.name)+(b.out?"":"*")).join(" & ");
-      partnerships.push({batters:activeNames||"Current batters",runs:activeRuns,balls:activeBalls,active:true,batterScores:partnershipPlayerFigures(inn)});
+    {
+      const pair=[inn.batters?.[inn.striker],inn.batters?.[inn.nonStriker]].filter(b=>b&&String(b.name||"").trim()&&!b.out);
+      // Show the currently active stand even when it is still 0 runs / 0 balls.
+      if(pair.length){
+        const activeNames=pair.map(b=>playerName(b.name)+"*").join(" & ");
+        partnerships.push({batters:activeNames||"Current batters",runs:activeRuns,balls:activeBalls,active:true,batterScores:partnershipPlayerFigures(inn)});
+      }
     }
     const partnershipRows=partnerships.map((p,i)=>{
       const figures=p.batterScores||[];
@@ -1889,33 +1892,44 @@ $("extraSetupBtn").onclick=()=>{const o=state.extraOptions||{noBall:true,wide:tr
 $("saveExtraOptions").onclick=()=>{state.extraOptions={noBall:$("optNoBall").checked,wide:$("optWide").checked,legBye:$("optLegBye").checked,bye:$("optBye").checked};localStorage.setItem("jclExtraOptions",JSON.stringify(state.extraOptions));$("extraSetupBackdrop").classList.add("hidden");render()};
 $("cancelExtraOptions").onclick=()=>$("extraSetupBackdrop").classList.add("hidden");
 
-// JCL scoring reliability: delegated handler keeps run buttons responsive even after UI updates.
-const runButtonContainer=document.querySelector(".runs");
-const fourRunButton=document.querySelector('.runs [data-run="4"]');
-if(fourRunButton){
- fourRunButton.addEventListener("click",event=>{
+// JCL unified scoring handler: one click = one scoring action.
+// Capture phase prevents older/duplicate handlers from processing the same tap.
+const jclScoringButtons=document.querySelector('.runs');
+if(jclScoringButtons){
+ jclScoringButtons.addEventListener('click',event=>{
+  const control=event.target.closest('.runbtn');
+  if(!control || !jclScoringButtons.contains(control)) return;
   event.preventDefault();
   event.stopPropagation();
-  if(fourRunButton.disabled)return;
-  try{addBatRuns(4);}
-  catch(error){console.error("JCL four-run scoring error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
- });
+  event.stopImmediatePropagation();
+  if(control.disabled) return;
+  try{
+   if(control.hasAttribute('data-run')){
+    const value=Number(control.getAttribute('data-run'));
+    if(Number.isInteger(value)&&value>=0&&value<=6) addBatRuns(value);
+   }else if(control.id==='wicketBtn'){
+    if(state.status==='innings-complete'||state.status==='completed'||cur().legalBalls>=state.maxOvers*6){
+     if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup();}
+     else finishCurrentInnings();
+    }else if(widePending){
+     record('Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.');
+    }else openWicketDialog();
+   }else if(control.id==='customRunBtn'){
+    const value=prompt('Enter Manual Score — how many runs would you like to add?','');
+    if(value===null||String(value).trim()==='') return;
+    const n=Number(value);
+    if(!Number.isInteger(n)||n<0){alert('Please enter a valid whole number of runs.');return;}
+    addBatRuns(n);
+   }
+  }catch(error){
+   console.error('JCL scoring button error',error);
+   record('Scoring error: '+(error?.message||'Please try again.'));
+  }
+ },true);
 }
-if(runButtonContainer){
- runButtonContainer.addEventListener("click",event=>{
-  const button=event.target.closest("[data-run]");
-  if(!button || !runButtonContainer.contains(button))return;
-  event.preventDefault();
-  if(button.disabled)return;
-  const value=Number(button.dataset.run);
-  if(!Number.isInteger(value)||value<0||value>6)return;
-  try{addBatRuns(value);}
-  catch(error){console.error("JCL scoring button error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
- });
-}
-$("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
+$("wicketBtn").onclick=null;
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
-$("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};
+$("customRunBtn").onclick=null;
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
 $("moreClose").onclick=()=>$("moreMenu").classList.add("hidden");
 $("moreEndMatch").onclick=()=>{$("moreMenu").classList.add("hidden");$("endFirstInningsBtn").textContent=state.inningsNo===1?"End First Innings / Start Second Innings":"End Current Match";$("endMatchBackdrop").classList.remove("hidden")};
@@ -2120,7 +2134,7 @@ $("confirmRetireBtn").onclick=confirmRetireBatter;
 $("cancelRetireBtn").onclick=()=>$("retireBackdrop").classList.add("hidden");
 $("retireNextBatterName").addEventListener("keydown",e=>{if(e.key==="Enter")confirmRetireBatter();});
 $("retireBackdrop").addEventListener("click",e=>{if(e.target.id==="retireBackdrop")e.target.classList.add("hidden")});
-$("wicketBtn").onclick=openWicketDialog;
+$("wicketBtn").onclick=null;
 $("dismissalType").addEventListener("change",()=>{
  $("runOutRunsField").classList.toggle("hidden",$("dismissalType").value!=="Run out");
  if($("dismissalType").value!=="Run out")$("runOutCompletedRuns").value="0";

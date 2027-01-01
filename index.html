@@ -1821,13 +1821,24 @@ $("cancelOverlayChoice").onclick=()=>{jclUseOverlayForMatch=false;$("overlayChoi
 $("confirmOverlayTheme").onclick=()=>{jclUseOverlayForMatch=true;jclSelectedOverlayTheme=$("overlayThemeSelect").value==="white-silver"?"white-silver":"classic";$("overlayThemeBackdrop").classList.add("hidden");$("tossBackdrop").classList.remove("hidden");};
 $("cancelOverlayTheme").onclick=()=>{$("overlayThemeBackdrop").classList.add("hidden");jclUseOverlayForMatch=false;$("tossBackdrop").classList.remove("hidden");};
 $("confirmTossBtn").onclick=confirmTossAndStart;
-$("confirmOpeningPlayers").onclick=()=>{
+$("confirmOpeningPlayers").onclick=async()=>{
  const a=$("openingStriker").value.trim(),b=$("openingNonStriker").value.trim(),bow=$("openingBowler").value.trim();
  if(!a||!b||!bow){alert("Please enter striker, non-striker, and opening bowler names.");return}
- state.current.batters[0].name=a;state.current.batters[1].name=b;state.current.bowler=bow;pendingBowlerSelection=false;
- state.current.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
- document.body.classList.add("match-live");$("openingPlayersBackdrop").classList.add("hidden");
- record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);render();
+ const confirmBtn=$("confirmOpeningPlayers");
+ confirmBtn.disabled=true;
+ try{
+  state.current.batters[0].name=a;state.current.batters[1].name=b;state.current.bowler=bow;pendingBowlerSelection=false;
+  state.current.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
+  document.body.classList.add("match-live");$("openingPlayersBackdrop").classList.add("hidden");
+  record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);render();
+  // Force an acknowledged Firebase publish after the opening players are saved.
+  // The background render sync remains in place for every subsequent scoring update.
+  if(window.__JCL_verifyPublicMatch) await window.__JCL_verifyPublicMatch(jclMatchId);
+  else if(window.__JCL_publishFirebase) await window.__JCL_publishFirebase(jclMatchId);
+ }catch(e){
+  console.error("Opening-player live publish failed",e);
+  alert("Players are saved and scoring can continue, but the live overlay could not be updated: "+(e.message||e));
+ }finally{confirmBtn.disabled=false;}
 };
 $("copyOverlayLinkBtn").onclick=async()=>{
  const btn=$("copyOverlayLinkBtn");

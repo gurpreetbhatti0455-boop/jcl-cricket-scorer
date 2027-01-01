@@ -2389,6 +2389,7 @@ async function flushLatestFirebaseScore(){
   for(const w of waiters){if(failure)w.reject(failure);else w.resolve(true);}
  }
 }
+window.__JCL_activeMatchId=()=>jclMatchId;
 window.__JCL_publishFirebase=async(matchIdOverride)=>{
  await waitAuth;
  if(!window.__JCL_getFirebasePayload?.(matchIdOverride))return false;
@@ -2869,17 +2870,22 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 <script>
 // JCL instant overlay acknowledgement: trigger a fresh Firebase publish directly
 // after each scoring control interaction, independently of the visual render cycle.
-document.addEventListener("click", (event) => {
-  const control = event.target.closest(
-    '.runbtn, #wideBtn, #noBallBtn, #byeBtn, #legByeBtn, #wicketBtn, [data-score-action]'
-  );
-  if (!control || !document.body.classList.contains("match-live")) return;
-  queueMicrotask(() => {
-    if (typeof window.__JCL_publishFirebase === "function") {
-      window.__JCL_publishFirebase().catch(err =>
-        console.error("Instant overlay publish failed", err)
-      );
-    }
-  });
+document.addEventListener("click", function jclPublishAfterScoring(event) {
+  const target = event.target;
+  if (!target || !target.closest || !document.body.classList.contains("match-live")) return;
+  const control = target.closest('.runs .runbtn, #wicketBtn, #wideBtn, #noBallBtn, #byeBtn, #legByeBtn, #penaltyBtn, [data-score-action]');
+  if (!control) return;
+
+  // Run after the scoring handler finishes mutating the in-memory match state.
+  // Publish the exact active match ID; do not wait for the one-second safety timer.
+  setTimeout(() => {
+    if (typeof window.__JCL_publishFirebase !== "function") return;
+    const matchId = typeof window.__JCL_activeMatchId === "function" ? window.__JCL_activeMatchId() : (window.__JCL_activeMatchId || window.jclMatchId || "");
+    window.__JCL_publishFirebase(matchId || undefined).catch(error => {
+      console.error("Instant Firebase score publish failed", error);
+      const status = document.getElementById("status");
+      if (status) status.textContent = "Score saved on this device; live overlay sync failed. Check internet/sign-in.";
+    });
+  }, 0);
 }, true);
 </script>

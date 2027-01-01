@@ -1,15 +1,13 @@
-CRICKET SCORER BY JCL — COMING SOON + LIVE PLAYER SYNC FIX
+CRICKET SCORER BY JCL — FINAL SCORING BUTTON FIX
 
-Replace only these three files in the GitHub repository root:
-- index.html
-- overlay.html
-- overlay-silver.html
+Based on the latest previously supplied scoring ZIP.
 
-Fixes:
-1. Placeholder names such as Batter 1 / Batter 2 / Bowler / Bowler 1 are no longer treated as actual player names.
-2. After toss and overlay copy, the overlay shows a large COMING SOON panel with both teams, toss details, and match overs until all three opening player names are real.
-3. During the pre-match state, the bottom event ribbon is hidden so it cannot appear as a thin stray line.
-4. As soon as the scorer publishes striker, non-striker, and bowler names, the live scoreboard and event ribbon appear.
-5. The existing event ribbon counts (10 SIX / 8 FOUR / 5 WICKET) and Analysis tabs are retained.
+Fix:
+- One capture-phase document handler now handles every button[data-run] (0–6), without depending on the .runs wrapper.
+- It also handles WICKET and opens the existing wicket dialog.
+- The handler survives scoring panel re-renders.
+- No button colours, dimensions, grid layout, Firebase module, or overlay design were changed.
 
-Validation: JavaScript syntax and ZIP integrity checked. Real Firebase/PRISM live test is still required.
+Replace index.html in the GitHub repository root. The two overlay files are included unchanged for a complete file set.
+
+Validation: replacement handler syntax and ZIP integrity checked. Real Firebase/PRISM live testing remains required.

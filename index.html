@@ -1033,13 +1033,10 @@ function buildPrintableScorecard(themeOverride){
     const name=inn.summary?.team||state.teams[inn.batting]||`Team ${idx+1}`;
     const partnerships=[...(inn.partnerships||[])];
     const activeRuns=Number(inn.partnership)||0,activeBalls=Number(inn.partnershipBalls)||0;
-    {
-      const pair=[inn.batters?.[inn.striker],inn.batters?.[inn.nonStriker]].filter(b=>b&&String(b.name||"").trim()&&!b.out);
-      // Show the currently active stand even when it is still 0 runs / 0 balls.
-      if(pair.length){
-        const activeNames=pair.map(b=>playerName(b.name)+"*").join(" & ");
-        partnerships.push({batters:activeNames||"Current batters",runs:activeRuns,balls:activeBalls,active:true,batterScores:partnershipPlayerFigures(inn)});
-      }
+    if(activeRuns>0||activeBalls>0){
+      const pair=[inn.batters?.[inn.striker],inn.batters?.[inn.nonStriker]].filter(Boolean);
+      const activeNames=pair.map(b=>playerName(b.name)+(b.out?"":"*")).join(" & ");
+      partnerships.push({batters:activeNames||"Current batters",runs:activeRuns,balls:activeBalls,active:true,batterScores:partnershipPlayerFigures(inn)});
     }
     const partnershipRows=partnerships.map((p,i)=>{
       const figures=p.batterScores||[];
@@ -1892,44 +1889,10 @@ $("extraSetupBtn").onclick=()=>{const o=state.extraOptions||{noBall:true,wide:tr
 $("saveExtraOptions").onclick=()=>{state.extraOptions={noBall:$("optNoBall").checked,wide:$("optWide").checked,legBye:$("optLegBye").checked,bye:$("optBye").checked};localStorage.setItem("jclExtraOptions",JSON.stringify(state.extraOptions));$("extraSetupBackdrop").classList.add("hidden");render()};
 $("cancelExtraOptions").onclick=()=>$("extraSetupBackdrop").classList.add("hidden");
 
-// JCL unified scoring handler: one click = one scoring action.
-// Capture phase prevents older/duplicate handlers from processing the same tap.
-const jclScoringButtons=document.querySelector('.runs');
-if(jclScoringButtons){
- jclScoringButtons.addEventListener('click',event=>{
-  const control=event.target.closest('.runbtn');
-  if(!control || !jclScoringButtons.contains(control)) return;
-  event.preventDefault();
-  event.stopPropagation();
-  event.stopImmediatePropagation();
-  if(control.disabled) return;
-  try{
-   if(control.hasAttribute('data-run')){
-    const value=Number(control.getAttribute('data-run'));
-    if(Number.isInteger(value)&&value>=0&&value<=6) addBatRuns(value);
-   }else if(control.id==='wicketBtn'){
-    if(state.status==='innings-complete'||state.status==='completed'||cur().legalBalls>=state.maxOvers*6){
-     if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup();}
-     else finishCurrentInnings();
-    }else if(widePending){
-     record('Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.');
-    }else openWicketDialog();
-   }else if(control.id==='customRunBtn'){
-    const value=prompt('Enter Manual Score — how many runs would you like to add?','');
-    if(value===null||String(value).trim()==='') return;
-    const n=Number(value);
-    if(!Number.isInteger(n)||n<0){alert('Please enter a valid whole number of runs.');return;}
-    addBatRuns(n);
-   }
-  }catch(error){
-   console.error('JCL scoring button error',error);
-   record('Scoring error: '+(error?.message||'Please try again.'));
-  }
- },true);
-}
-$("wicketBtn").onclick=null;
+// Duplicate legacy run-button handlers removed; the capture-phase JCL scoring master handler above owns scoring clicks.
+$("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
-$("customRunBtn").onclick=null;
+$("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
 $("moreClose").onclick=()=>$("moreMenu").classList.add("hidden");
 $("moreEndMatch").onclick=()=>{$("moreMenu").classList.add("hidden");$("endFirstInningsBtn").textContent=state.inningsNo===1?"End First Innings / Start Second Innings":"End Current Match";$("endMatchBackdrop").classList.remove("hidden")};
@@ -2134,7 +2097,7 @@ $("confirmRetireBtn").onclick=confirmRetireBatter;
 $("cancelRetireBtn").onclick=()=>$("retireBackdrop").classList.add("hidden");
 $("retireNextBatterName").addEventListener("keydown",e=>{if(e.key==="Enter")confirmRetireBatter();});
 $("retireBackdrop").addEventListener("click",e=>{if(e.target.id==="retireBackdrop")e.target.classList.add("hidden")});
-$("wicketBtn").onclick=null;
+$("wicketBtn").onclick=openWicketDialog;
 $("dismissalType").addEventListener("change",()=>{
  $("runOutRunsField").classList.toggle("hidden",$("dismissalType").value!=="Run out");
  if($("dismissalType").value!=="Run out")$("runOutCompletedRuns").value="0";
@@ -2295,9 +2258,9 @@ window.__JCL_getFirebasePayload=(matchIdOverride)=>{
  const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
  const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
  const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
- if(activePair.length===2&&(Number(c.partnership)||0)>0){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
+ if(activePair.length===2&&activePair.every(b=>b&&String(b.name||"").trim())){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
  const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
- const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;if(activeRuns>0||activeBalls>0){const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(Boolean);const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
+ const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(b=>b&&String(b.name||"").trim());if(pair.length===2){const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
  return {MatchCode:(matchIdOverride||jclMatchId),AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,DeliveryCount:(c.deliveryLog||[]).length,RecentDeliveries:(c.deliveryLog||[]).slice(-24).map((d,i)=>({...d,seq:(c.deliveryLog||[]).length- Math.min(24,(c.deliveryLog||[]).length)+i+1})),Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
 };
 window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
@@ -2899,9 +2862,9 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
  const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
  const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
  const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
- if(activePair.length===2&&(Number(c.partnership)||0)>0){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
+ if(activePair.length===2&&activePair.every(b=>b&&String(b.name||"").trim())){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
  const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
- const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;if(activeRuns>0||activeBalls>0){const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(Boolean);const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
+ const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(b=>b&&String(b.name||"").trim());if(pair.length===2){const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
  return {MatchCode:(matchIdOverride||jclMatchId),AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
 };
     window.__JCL_bridgeReady = true;

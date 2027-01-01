@@ -1,14 +1,11 @@
-CRICKET SCORER BY JCL — RENDER-AWARE SCORING BUTTON FIX
+CRICKET SCORER BY JCL — ROOT CAUSE REPAIR
 
-Root cause addressed:
-The scoring panel is rebuilt by render() after each ball. Binding only once to the old button elements can leave the newly-rendered Four, Six and Wicket buttons without their click handlers.
+This repair is based on the supplied 658(1).zip.
 
-Fix:
-- Removed the previous document-level capture scoring handler.
-- Added direct click handlers to all run buttons (0–6) and Wicket.
-- Wrapped render() so handlers are rebound every time the scoring panel is rebuilt.
-- The existing addBatRuns() and wicket dialog logic are retained.
-- No scoring button colours, sizes, layout, or overlay files were changed.
+Two concrete faults fixed:
+1) The printable scorecard template contained a literal </script> inside the main page script. Browsers treat that as the end of the real script even when it is inside a JavaScript template string. That exposed the remaining JavaScript as visible text and stopped later app functions (including New Match) from loading. The embedded closing tag is now escaped as <\/script> so the main page script remains intact.
+2) The active delegated scoring handler searched only for ".runs button[data-run]". It now catches any "button[data-run]" so Four/Six buttons continue to be handled even if the scoring panel wrapper changes after render.
 
-Replace index.html in the GitHub repository root. Overlay files are included unchanged.
-Validation: JavaScript syntax and ZIP integrity checked. Real live/Firebase/PRISM testing remains required.
+No scoring button colors, dimensions, or overlay designs were changed.
+Replace index.html in the GitHub repository root. The two overlay files are included unchanged.
+Validation: page script boundaries and JavaScript syntax checked; ZIP integrity checked. Live Firebase/PRISM verification is still required.

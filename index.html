@@ -1573,7 +1573,7 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
     }
   }, true);
 })();
-</script>
+<\/script>
 
 </body></html>`;
 }
@@ -2840,7 +2840,62 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 </style>
 
 
+<script>
+/* JCL: single delegated scoring controller for every run and wicket button. */
+(function () {
+  if (window.__JCL_ONE_SCORING_CONTROLLER__) return;
+  window.__JCL_ONE_SCORING_CONTROLLER__ = true;
 
+  document.addEventListener("click", function (event) {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target || !document.body.classList.contains("match-live")) return;
+
+    const runButton = target.closest('button[data-run]');
+    const wicketButton = target.closest("#wicketBtn");
+    const wideButton = target.closest("#wideBtn");
+    const noBallButton = target.closest("#noBallBtn");
+    const byeButton = target.closest("#byeBtn");
+    const legByeButton = target.closest("#legByeBtn");
+    const control = runButton || wicketButton || wideButton || noBallButton || byeButton || legByeButton;
+    if (!control || control.disabled) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    try {
+      if (runButton) {
+        const value = Number(runButton.getAttribute("data-run"));
+        if (Number.isInteger(value) && value >= 0 && value <= 6) addBatRuns(value);
+      } else if (wicketButton) {
+        if (state.status === "innings-complete" || state.status === "completed" ||
+            cur().legalBalls >= state.maxOvers * 6) {
+          if (state.inningsNo === 1) { finishCurrentInnings(); openSecondInningsSetup(); }
+          else finishCurrentInnings();
+        } else if (widePending) {
+          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
+        } else {
+          openWicketDialog();
+        }
+      } else if (wideButton) {
+        widePending = !widePending;
+        record(widePending ? "Wide selected. Now tap 0–6 for completed runs." : "Wide selection cancelled.");
+        wideButton.textContent = widePending ? "WIDE ✓" : "WIDE";
+        render();
+      } else if (noBallButton) {
+        addNoBall(0);
+      } else if (byeButton) {
+        addBye("byes");
+      } else if (legByeButton) {
+        addBye("legByes");
+      }
+    } catch (error) {
+      console.error("JCL scoring button error", error);
+      if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
+    }
+  }, true);
+})();
+</script>
 
 </body></html>
 
@@ -2881,62 +2936,3 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 </script>
 
 
-
-<script>
-/* JCL: rebind scoring controls after every scoring-panel render. */
-(function () {
-  if (window.__JCL_RENDER_REBIND_SCORING__) return;
-  window.__JCL_RENDER_REBIND_SCORING__ = true;
-
-  function bindScoringControls() {
-    document.querySelectorAll('button[data-run]').forEach(function (button) {
-      button.onclick = function (event) {
-        event.preventDefault();
-        if (button.disabled) return;
-        var value = Number(button.getAttribute("data-run"));
-        if (Number.isInteger(value) && value >= 0 && value <= 6) {
-          addBatRuns(value);
-        }
-      };
-    });
-
-    var wicketButton = document.getElementById("wicketBtn");
-    if (wicketButton) {
-      wicketButton.onclick = function (event) {
-        event.preventDefault();
-        if (wicketButton.disabled) return;
-        if (state.status === "innings-complete" || state.status === "completed" ||
-            cur().legalBalls >= state.maxOvers * 6) {
-          if (state.inningsNo === 1) {
-            finishCurrentInnings();
-            openSecondInningsSetup();
-          } else {
-            finishCurrentInnings();
-          }
-          return;
-        }
-        if (widePending) {
-          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-          return;
-        }
-        openWicketDialog();
-      };
-    }
-  }
-
-  if (typeof render === "function") {
-    var originalRender = render;
-    render = function () {
-      var result = originalRender.apply(this, arguments);
-      bindScoringControls();
-      return result;
-    };
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindScoringControls, { once: true });
-  } else {
-    bindScoringControls();
-  }
-})();
-</script>

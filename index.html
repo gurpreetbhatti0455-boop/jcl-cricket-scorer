@@ -2314,7 +2314,7 @@ window.__JCL_verifyPublicMatch=async(matchId)=>{
  if(!matchId)throw new Error("Match link is missing. Please start the match again.");
  lastJson="";
  try{
-  const payload=window.__JCL_getFirebasePayload?.();
+  const payload=window.__JCL_getFirebasePayload?.(matchId);
   if(!payload||!payload.MatchCode)throw new Error("The scorer has not created a Firebase match record yet. Close this window, continue to the players screen, and try again.");
   if(String(payload.MatchCode)!==String(matchId))throw new Error(`Match ID mismatch. Overlay URL: ${matchId}; scorer data: ${payload.MatchCode}. Start a fresh match and copy its new overlay link.`);
   const published=await window.__JCL_publishFirebase(matchId);

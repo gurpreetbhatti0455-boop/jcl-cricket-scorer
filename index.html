@@ -1887,75 +1887,6 @@ $("saveExtraOptions").onclick=()=>{state.extraOptions={noBall:$("optNoBall").che
 $("cancelExtraOptions").onclick=()=>$("extraSetupBackdrop").classList.add("hidden");
 
 // JCL scoring reliability: delegated handler keeps run buttons responsive even after UI updates.
-const runButtonContainer=document.querySelector(".runs");
-const fourRunButton=document.querySelector('.runs [data-run="4"]');
-if(fourRunButton){
- fourRunButton.addEventListener("click",event=>{
-  event.preventDefault();
-  event.stopPropagation();
-  if(fourRunButton.disabled)return;
-  try{addBatRuns(4);}
-  catch(error){console.error("JCL four-run scoring error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
- });
-}
-if(runButtonContainer){
- runButtonContainer.addEventListener("click",event=>{
-  const button=event.target.closest("[data-run]");
-  if(!button || !runButtonContainer.contains(button))return;
-  event.preventDefault();
-  if(button.disabled)return;
-  const value=Number(button.dataset.run);
-  if(!Number.isInteger(value)||value<0||value>6)return;
-  try{addBatRuns(value);}
-  catch(error){console.error("JCL scoring button error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
- });
-}
-
-// JCL scoring hotfix: keep 4, 6 and OUT responsive after every render.
-// A document-level capture listener survives any scoring UI refresh and
-// prevents older element/container handlers from double-processing a tap.
-document.addEventListener("click", function jclPersistentScoringHandler(event) {
-  const target = event.target;
-  if (!target || !target.closest || !document.body.classList.contains("match-live")) return;
-  const runButton = target.closest('.runs button[data-run="4"], .runs button[data-run="6"]');
-  const wicketButton = target.closest("#wicketBtn");
-  if (!runButton && !wicketButton) return;
-
-  event.preventDefault();
-  event.stopImmediatePropagation();
-
-  const control = runButton || wicketButton;
-  if (control.disabled) return;
-
-  try {
-    if (runButton) {
-      const runs = Number(runButton.dataset.run);
-      if (runs === 4 || runs === 6) addBatRuns(runs);
-      return;
-    }
-
-    if (state.status === "innings-complete" || state.status === "completed" ||
-        cur().legalBalls >= state.maxOvers * 6) {
-      if (state.inningsNo === 1) {
-        finishCurrentInnings();
-        openSecondInningsSetup();
-      } else {
-        finishCurrentInnings();
-      }
-      return;
-    }
-    if (widePending) {
-      record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-      return;
-    }
-    openWicketDialog();
-  } catch (error) {
-    console.error("JCL persistent scoring handler error", error);
-    record("Scoring error: " + (error && error.message ? error.message : "Please refresh and try again."));
-  }
-}, true);
-
-$("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
 $("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
@@ -1966,6 +1897,58 @@ $("moreOverthrow").onclick=()=>{let v=prompt("Total runs completed on this deliv
 $("wideBtn").onclick=()=>addWide(1);$("noBallBtn").onclick=()=>addNoBall(0);$("byeBtn").onclick=()=>addBye("byes");$("legByeBtn").onclick=()=>addBye("legByes");$("penaltyBtn").onclick=addPenalty;$("retireBtn").onclick=retireBatter;$("liveSwapBtn").onclick=swapEnds;$("changeEnds").onclick=swapEnds;$("endOver").onclick=endOver;$("nextInnings").onclick=nextInnings;
 $("undoBtn").onclick=()=>{if(!undoStack.length){record("Nothing to undo.");return}state=undoStack.pop();record("Last action undone.");render()};
 $("anytimePdfBtn").onclick=downloadScorecardPDF;
+// JCL single, persistent scoring dispatcher.
+// This listener is attached to document (not the .runs node), so it remains
+// active if render() rebuilds/replaces the scoring controls.
+if (!window.__JCL_scoringDispatcherInstalled) {
+  window.__JCL_scoringDispatcherInstalled = true;
+  document.addEventListener("click", function (event) {
+    const button = event.target && event.target.closest
+      ? event.target.closest("button")
+      : null;
+    if (!button) return;
+
+    const inScoringGrid = !!button.closest(".runs");
+    const runValue = button.hasAttribute("data-run")
+      ? Number(button.getAttribute("data-run"))
+      : NaN;
+    const isRunButton = inScoringGrid && button.classList.contains("runbtn") &&
+      Number.isInteger(runValue) && runValue >= 0 && runValue <= 6;
+    const isWicketButton = button.id === "wicketBtn";
+    if (!isRunButton && !isWicketButton) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (button.disabled) return;
+
+    try {
+      if (isRunButton) {
+        addBatRuns(runValue);
+        return;
+      }
+
+      if (state.status === "innings-complete" || state.status === "completed" ||
+          cur().legalBalls >= state.maxOvers * 6) {
+        if (state.inningsNo === 1) {
+          finishCurrentInnings();
+          openSecondInningsSetup();
+        } else {
+          finishCurrentInnings();
+        }
+        return;
+      }
+      if (widePending) {
+        record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
+        return;
+      }
+      openWicketDialog();
+    } catch (error) {
+      console.error("JCL scoring dispatcher failed", error);
+      record("Scoring error: " + (error && error.message ? error.message : "Please try again."));
+    }
+  }, true);
+}
+
 if($("overlayMode"))$("overlayMode").onclick=()=>{
  const on=!document.body.classList.contains("overlay-only");
  document.body.classList.toggle("overlay-only",on);

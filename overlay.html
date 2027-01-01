@@ -518,17 +518,27 @@ function detectEvents(d){
  const oldRuns=Number(old.Runs)||0,newRuns=Number(d.Runs)||0;
  const oldWickets=Number(old.Wickets)||0,newWickets=Number(d.Wickets)||0;
  const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
+ // Read every newly published delivery. Do not let the wicket-count branch
+ // suppress a boundary/wicket event carried by the same Firebase snapshot.
+ const candidates=unseenDeliveries.length?unseenDeliveries:(ballChanged||newRuns>oldRuns?[newBalls[newBalls.length-1]||{}]:[]);
+ let wicketBannerShown=false;
  if(newWickets>oldWickets){
   const dismissed=newBatters.find(nb=>nb?.out&&!oldBatters.find(ob=>ob?.name===nb.name&&ob.out))||newBatters.find(nb=>nb?.out&&nb.name===d.LastOutBatter);
   showBoundaryBanner("wicket",0,dismissed||{name:d.LastOutBatter||old.Striker||"BATTER",runs:d.LastOutBatterRuns??old.StrikerRuns,balls:d.LastOutBatterBalls??old.StrikerBalls,fours:d.LastOutBatterFours??old.StrikerFours,sixes:d.LastOutBatterSixes??old.StrikerSixes});
- }else{
-  // Process every delivery since the previous snapshot, not only the latest ball.
-  // This preserves a FOUR/SIX banner even when multiple scores arrive quickly.
-  const candidates=unseenDeliveries.length?unseenDeliveries:(ballChanged||newRuns>oldRuns?[newBalls[newBalls.length-1]||{}]:[]);
-  for(const delivery of candidates){
-   const label=String(delivery.label??delivery.result??"").toUpperCase();
-   if(label==="6"||label.startsWith("6 ")||label.includes("SIX"))showBoundaryBanner("six");
-   else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR"))showBoundaryBanner("four");
+  wicketBannerShown=true;
+ }
+ for(const delivery of candidates){
+  const label=String(delivery.label??delivery.result??"").trim().toUpperCase();
+  if(label==="W"||label.startsWith("W+")||label.includes("WICKET")){
+   if(!wicketBannerShown){
+    const dismissed=newBatters.find(nb=>nb?.out&&!oldBatters.find(ob=>ob?.name===nb.name&&ob.out))||newBatters.find(nb=>nb?.out&&nb.name===d.LastOutBatter);
+    showBoundaryBanner("wicket",0,dismissed||{name:delivery.batter||d.LastOutBatter||old.Striker||"BATTER",runs:d.LastOutBatterRuns??old.StrikerRuns,balls:d.LastOutBatterBalls??old.StrikerBalls,fours:d.LastOutBatterFours??old.StrikerFours,sixes:d.LastOutBatterSixes??old.StrikerSixes});
+    wicketBannerShown=true;
+   }
+  }else if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){
+   showBoundaryBanner("six");
+  }else if(label==="4"||label.startsWith("4 ")||label.includes("FOUR")){
+   showBoundaryBanner("four");
   }
  }
  if(newLegal>oldLegal&&newLegal>0&&newLegal%6===0&&oldLegal%6!==0){

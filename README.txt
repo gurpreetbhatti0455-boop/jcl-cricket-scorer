@@ -1,8 +1,18 @@
-Cricket Scorer by JCL — Powerplay visibility fix
+Cricket Scorer by JCL - Overlay Event Fix
 
-The Powerplay duration selector is now initialized immediately when Match Setup loads.
-It no longer waits for the user to change the Overs per innings dropdown.
-A default duration is selected based on the chosen innings overs.
+Files included:
+- index.html
+- overlay.html
+- overlay-silver.html
 
-The supplied overlay.html is included unchanged. For this specific issue, replacing
-index.html is the required change.
+What changed:
+- Updated both overlay themes to process new RecentDeliveries / CurrentOverBalls events independently.
+- A wicket update no longer prevents the same snapshot from being checked for a Four or Six event.
+- Wicket labels W and W+<runs> are recognized directly from delivery records.
+- Removed a redundant previousSnapshot assignment.
+
+Replace these three files in your existing project/repository. Keep the same Firebase project configuration and Firestore Rules; this package does not change database permissions.
+
+Validation:
+- ZIP integrity checked.
+- JavaScript syntax checks are required for each script block; this fix has not been tested against a live Firebase project or PRISM session.

@@ -2731,3 +2731,40 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 }
 </style>
 </body></html>
+
+
+<!-- JCL Firebase bridge fallback: define the scoring-to-Firebase payload hook
+     after the main page scripts, so an earlier script error cannot leave it undefined. -->
+<script>
+(function(){
+  if (typeof window.__JCL_getFirebasePayload === "function") return;
+  try {
+    if (typeof state === "undefined" || typeof jclMatchId === "undefined") {
+      window.__JCL_bridgeError = "Scoring state is not initialized; reload the scorer page.";
+      return;
+    }
+    window.__JCL_getFirebasePayload=(matchIdOverride)=>{
+ const c=state.current||{}, battingIndex=Number(c.batting)||0, batting=state.teams[battingIndex]||"Team A", bowling=state.teams[1-battingIndex]||"Team B";
+ const legal=Number(c.legalBalls)||0, runs=Number(c.runs)||0, inn=state.inningsNo||1;
+ const striker=(c.batters||[])[c.striker]||{}, non=(c.batters||[])[c.nonStriker]||{};
+ const target=state.isSuperOver?(state.inningsNo%2===0&&state.innings.length?Number(state.innings[state.innings.length-1].runs)+1:null):(Number(state.manualTarget)>0?Number(state.manualTarget):(inn>1&&state.innings?.[0]?Number(state.innings[0].runs)+1:null));
+ const bowlerStats=(c.bowlers||{})[c.bowler]||{};
+ const currentOverNo=Math.max(1,Math.ceil(legal/6));
+ const currentOverBalls=(c.deliveryLog||[]).filter(d=>Number(d.over)===currentOverNo).map(d=>({ball:d.ball,label:d.label,runs:d.runs}));
+ const currentBatters=(c.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out,dismissal:b.dismissalDetail||b.dismissal||""}));
+ const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
+ const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
+ const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
+ if(activePair.length===2&&(Number(c.partnership)||0)>0){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
+ const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
+ const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;if(activeRuns>0||activeBalls>0){const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(Boolean);const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
+ return {MatchCode:(matchIdOverride||jclMatchId),AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
+};
+    window.__JCL_bridgeReady = true;
+  } catch (e) {
+    window.__JCL_bridgeError = e && e.message ? e.message : String(e);
+    console.error("JCL Firebase bridge fallback failed", e);
+  }
+})();
+</script>
+

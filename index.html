@@ -1567,12 +1567,6 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
       } else if (legByeButton) {
         addBye("legByes");
       }
-      // Publish the latest in-memory state immediately for every scoring action.
-      // render() also schedules a background sync; this awaited flush guarantees
-      // the overlay receives the final state for 4s, 6s and other scoring taps.
-      if (runButton || wideButton || noBallButton || byeButton || legByeButton) {
-        window.__JCL_publishFirebaseNow?.().catch(error => console.error("Instant scoring sync failed", error));
-      }
     } catch (error) {
       console.error("JCL scoring button error", error);
       if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
@@ -2112,8 +2106,6 @@ function confirmWicket(){
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}.`);
  }
  closeWicketDialog();render();
- // The wicket becomes official at confirmation; push it to the overlay now.
- window.__JCL_publishFirebaseNow?.().catch(error=>console.error("Instant wicket sync failed",error));
  if(c.legalBalls>0&&c.legalBalls%6===0)openBowlerDialog();
 }
 function openBowlerDialog(){
@@ -2416,12 +2408,6 @@ window.__JCL_publishFirebase=async(matchIdOverride)=>{
  const result=new Promise((resolve,reject)=>publishWaiters.push({resolve,reject}));
  if(!publishInFlight)void flushLatestFirebaseScore();
  return result;
-};
-// Force a fresh Firestore write after a scoring tap. This avoids a stale
-// deduplication snapshot delaying boundary and wicket updates on the overlay.
-window.__JCL_publishFirebaseNow=async()=>{
- lastJson="";
- return window.__JCL_publishFirebase();
 };
 // Safety sync: publish the latest in-memory score periodically as well as on render.
 // This covers scoring actions that update parts of the UI without triggering a full render.
@@ -2855,65 +2841,54 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 
 
 <script>
-/* JCL: single delegated scoring controller for every run and wicket button. */
+/* JCL: one shared scoring handler for every run value and wicket. */
 (function () {
-  if (window.__JCL_ONE_SCORING_CONTROLLER__) return;
-  window.__JCL_ONE_SCORING_CONTROLLER__ = true;
+  if (window.__JCL_UNIFIED_SCORING_HANDLER__) return;
+  window.__JCL_UNIFIED_SCORING_HANDLER__ = true;
 
-  document.addEventListener("click", function (event) {
-    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    if (!target || !document.body.classList.contains("match-live")) return;
-
-    const runButton = target.closest(".runs button[data-run]");
-    const wicketButton = target.closest("#wicketBtn");
-    const wideButton = target.closest("#wideBtn");
-    const noBallButton = target.closest("#noBallBtn");
-    const byeButton = target.closest("#byeBtn");
-    const legByeButton = target.closest("#legByeBtn");
-    const control = runButton || wicketButton || wideButton || noBallButton || byeButton || legByeButton;
-    if (!control || control.disabled) return;
-
+  function handleScoringButton(event) {
+    const button = event.currentTarget;
+    if (!button || button.disabled || !document.body.classList.contains("match-live")) return;
     event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
 
     try {
-      if (runButton) {
-        const value = Number(runButton.getAttribute("data-run"));
-        if (Number.isInteger(value) && value >= 0 && value <= 6) addBatRuns(value);
-      } else if (wicketButton) {
+      if (button.hasAttribute("data-run")) {
+        const value = Number(button.getAttribute("data-run"));
+        if ([0, 1, 2, 3, 4, 5, 6].includes(value)) {
+          addBatRuns(value);
+          return;
+        }
+      }
+
+      if (button.id === "wicketBtn") {
         if (state.status === "innings-complete" || state.status === "completed" ||
             cur().legalBalls >= state.maxOvers * 6) {
-          if (state.inningsNo === 1) { finishCurrentInnings(); openSecondInningsSetup(); }
-          else finishCurrentInnings();
-        } else if (widePending) {
-          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-        } else {
-          openWicketDialog();
+          if (state.inningsNo === 1) {
+            finishCurrentInnings();
+            openSecondInningsSetup();
+          } else {
+            finishCurrentInnings();
+          }
+          return;
         }
-      } else if (wideButton) {
-        widePending = !widePending;
-        record(widePending ? "Wide selected. Now tap 0–6 for completed runs." : "Wide selection cancelled.");
-        wideButton.textContent = widePending ? "WIDE ✓" : "WIDE";
-        render();
-      } else if (noBallButton) {
-        addNoBall(0);
-      } else if (byeButton) {
-        addBye("byes");
-      } else if (legByeButton) {
-        addBye("legByes");
-      }
-      // Publish the latest in-memory state immediately after every scoring tap.
-      if (runButton || wideButton || noBallButton || byeButton || legByeButton) {
-        window.__JCL_publishFirebaseNow?.().catch(error => console.error("Instant scoring sync failed", error));
+        if (widePending) {
+          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
+          return;
+        }
+        openWicketDialog();
       }
     } catch (error) {
-      console.error("JCL scoring button error", error);
-      if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
+      console.error("JCL unified scoring handler error", error);
+      if (typeof record === "function") {
+        record("Scoring error: " + (error?.message || "Please try again."));
+      }
     }
-  }, true);
-})();
-</script>
+  }
+
+  document.querySelectorAll(".runs button[data-run], #wicketBtn").forEach(button => {
+    button.onclick = handleScoringButton;
+  });
+})();</script>
 
 </body></html>
 

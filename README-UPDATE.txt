@@ -1,16 +1,16 @@
-CRICKET SCORER BY JCL — FIXED EVENT WORD COUNTS
+CRICKET SCORER BY JCL — ONE SCORING HANDLER
 
-Replace in repository root:
-- index.html
-- overlay.html
-- overlay-silver.html
+Based on the newly uploaded 658(1).zip.
 
-Event ribbon behaviour:
-- Each SIX event displays SIX exactly 10 times.
-- Each FOUR event displays FOUR exactly 8 times.
-- Each WICKET event displays WICKET exactly 5 times.
-- Event text animates upward inside the lower event ribbon.
-- Six/Four are blue; Wicket is red.
-- Existing Scoreboard / This Over / Analysis tabs remain in index.html.
+The active scoring controls now share one click handler:
+- 0, 1, 2, 3, 4, 5 and 6 all call addBatRuns(value).
+- WICKET uses the existing wicket dialog and confirmation workflow.
+- This removes the old delegated capture handler that could intercept scoring button events inconsistently.
+- overlay.html and overlay-silver.html are preserved from the supplied ZIP.
 
-Validation: inline JavaScript syntax and ZIP integrity checked. Verify the visual animation in PRISM before live use.
+Replace these files in the GitHub repository root:
+index.html
+overlay.html
+overlay-silver.html
+
+Validation: the new handler passes Node syntax validation and the ZIP passes integrity validation. A real match/Firebase/PRISM test remains necessary.

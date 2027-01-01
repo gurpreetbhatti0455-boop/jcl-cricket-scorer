@@ -1567,6 +1567,12 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
       } else if (legByeButton) {
         addBye("legByes");
       }
+      // Publish the latest in-memory state immediately for every scoring action.
+      // render() also schedules a background sync; this awaited flush guarantees
+      // the overlay receives the final state for 4s, 6s and other scoring taps.
+      if (runButton || wideButton || noBallButton || byeButton || legByeButton) {
+        window.__JCL_publishFirebaseNow?.().catch(error => console.error("Instant scoring sync failed", error));
+      }
     } catch (error) {
       console.error("JCL scoring button error", error);
       if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
@@ -2106,6 +2112,8 @@ function confirmWicket(){
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}.`);
  }
  closeWicketDialog();render();
+ // The wicket becomes official at confirmation; push it to the overlay now.
+ window.__JCL_publishFirebaseNow?.().catch(error=>console.error("Instant wicket sync failed",error));
  if(c.legalBalls>0&&c.legalBalls%6===0)openBowlerDialog();
 }
 function openBowlerDialog(){
@@ -2408,6 +2416,12 @@ window.__JCL_publishFirebase=async(matchIdOverride)=>{
  const result=new Promise((resolve,reject)=>publishWaiters.push({resolve,reject}));
  if(!publishInFlight)void flushLatestFirebaseScore();
  return result;
+};
+// Force a fresh Firestore write after a scoring tap. This avoids a stale
+// deduplication snapshot delaying boundary and wicket updates on the overlay.
+window.__JCL_publishFirebaseNow=async()=>{
+ lastJson="";
+ return window.__JCL_publishFirebase();
 };
 // Safety sync: publish the latest in-memory score periodically as well as on render.
 // This covers scoring actions that update parts of the UI without triggering a full render.
@@ -2888,6 +2902,10 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
         addBye("byes");
       } else if (legByeButton) {
         addBye("legByes");
+      }
+      // Publish the latest in-memory state immediately after every scoring tap.
+      if (runButton || wideButton || noBallButton || byeButton || legByeButton) {
+        window.__JCL_publishFirebaseNow?.().catch(error => console.error("Instant scoring sync failed", error));
       }
     } catch (error) {
       console.error("JCL scoring button error", error);

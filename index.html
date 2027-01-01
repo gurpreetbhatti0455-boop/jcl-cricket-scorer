@@ -2841,23 +2841,24 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 
 
 <script>
-/* JCL: one shared scoring handler for every run value and wicket. */
+/* JCL: one direct click handler shared by all scoring buttons. */
 (function () {
-  if (window.__JCL_UNIFIED_SCORING_HANDLER__) return;
-  window.__JCL_UNIFIED_SCORING_HANDLER__ = true;
+  if (window.__JCL_DIRECT_SCORING_HANDLER__) return;
+  window.__JCL_DIRECT_SCORING_HANDLER__ = true;
 
-  function handleScoringButton(event) {
+  function handleScoringClick(event) {
     const button = event.currentTarget;
     if (!button || button.disabled || !document.body.classList.contains("match-live")) return;
     event.preventDefault();
 
     try {
-      if (button.hasAttribute("data-run")) {
-        const value = Number(button.getAttribute("data-run"));
-        if ([0, 1, 2, 3, 4, 5, 6].includes(value)) {
-          addBatRuns(value);
-          return;
+      const rawRun = button.getAttribute("data-run");
+      if (rawRun !== null) {
+        const runs = Number(rawRun);
+        if (Number.isInteger(runs) && runs >= 0 && runs <= 6) {
+          addBatRuns(runs);
         }
+        return;
       }
 
       if (button.id === "wicketBtn") {
@@ -2878,16 +2879,24 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
         openWicketDialog();
       }
     } catch (error) {
-      console.error("JCL unified scoring handler error", error);
+      console.error("JCL scoring click failed", error);
       if (typeof record === "function") {
-        record("Scoring error: " + (error?.message || "Please try again."));
+        record("Scoring error: " + (error && error.message ? error.message : "Please try again."));
       }
     }
   }
 
-  document.querySelectorAll(".runs button[data-run], #wicketBtn").forEach(button => {
-    button.onclick = handleScoringButton;
-  });
+  function bindScoringButtons() {
+    document.querySelectorAll(".runs button[data-run], #wicketBtn").forEach(button => {
+      button.onclick = handleScoringClick;
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindScoringButtons, { once: true });
+  } else {
+    bindScoringButtons();
+  }
 })();</script>
 
 </body></html>

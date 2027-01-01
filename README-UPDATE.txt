@@ -1,16 +1,12 @@
-CRICKET SCORER BY JCL — ONE SCORING HANDLER
+CRICKET SCORER BY JCL — CLEAN SINGLE SCORING HANDLER
 
-Based on the newly uploaded 658(1).zip.
+Based on the user's uploaded 658(1).zip.
 
-The active scoring controls now share one click handler:
-- 0, 1, 2, 3, 4, 5 and 6 all call addBatRuns(value).
-- WICKET uses the existing wicket dialog and confirmation workflow.
-- This removes the old delegated capture handler that could intercept scoring button events inconsistently.
-- overlay.html and overlay-silver.html are preserved from the supplied ZIP.
+- Replaced only the active appended scoring controller in index.html.
+- Every run button carrying data-run (0 through 6, including 4 and 6) now uses the exact same direct onclick handler and calls addBatRuns(value).
+- WICKET uses the same handler and opens the existing wicket dialog.
+- Removed the capture-phase event listener and stopImmediatePropagation behaviour.
+- Original app functions and both overlay files are otherwise preserved from the supplied ZIP.
 
-Replace these files in the GitHub repository root:
-index.html
-overlay.html
-overlay-silver.html
-
-Validation: the new handler passes Node syntax validation and the ZIP passes integrity validation. A real match/Firebase/PRISM test remains necessary.
+Replace index.html, overlay.html and overlay-silver.html in the repository root.
+Validation: new handler syntax and ZIP integrity checked. Browser/Firebase/PRISM live testing remains necessary.

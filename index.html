@@ -2840,58 +2840,7 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 </style>
 
 
-<script>
-/* JCL: single capture-phase scoring handler for all run and wicket buttons. */
-(function () {
-  if (window.__JCL_FINAL_SCORING_HANDLER__) return;
-  window.__JCL_FINAL_SCORING_HANDLER__ = true;
 
-  document.addEventListener("click", function (event) {
-    const target = event.target instanceof Element
-      ? event.target
-      : event.target && event.target.parentElement;
-    if (!target || !document.body.classList.contains("match-live")) return;
-
-    // Do not depend on the .runs wrapper: the scoring panel can be re-rendered.
-    const runButton = target.closest('button[data-run]');
-    const wicketButton = target.closest("#wicketBtn");
-    const button = runButton || wicketButton;
-    if (!button || button.disabled) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
-    try {
-      if (runButton) {
-        const value = Number(runButton.getAttribute("data-run"));
-        if (Number.isInteger(value) && value >= 0 && value <= 6) addBatRuns(value);
-        return;
-      }
-
-      if (state.status === "innings-complete" || state.status === "completed" ||
-          cur().legalBalls >= state.maxOvers * 6) {
-        if (state.inningsNo === 1) {
-          finishCurrentInnings();
-          openSecondInningsSetup();
-        } else {
-          finishCurrentInnings();
-        }
-        return;
-      }
-      if (widePending) {
-        record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-        return;
-      }
-      openWicketDialog();
-    } catch (error) {
-      console.error("JCL final scoring handler error", error);
-      if (typeof record === "function") {
-        record("Scoring error: " + (error && error.message ? error.message : "Please try again."));
-      }
-    }
-  }, true);
-})();</script>
 
 </body></html>
 
@@ -2932,3 +2881,62 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
 </script>
 
 
+
+<script>
+/* JCL: rebind scoring controls after every scoring-panel render. */
+(function () {
+  if (window.__JCL_RENDER_REBIND_SCORING__) return;
+  window.__JCL_RENDER_REBIND_SCORING__ = true;
+
+  function bindScoringControls() {
+    document.querySelectorAll('button[data-run]').forEach(function (button) {
+      button.onclick = function (event) {
+        event.preventDefault();
+        if (button.disabled) return;
+        var value = Number(button.getAttribute("data-run"));
+        if (Number.isInteger(value) && value >= 0 && value <= 6) {
+          addBatRuns(value);
+        }
+      };
+    });
+
+    var wicketButton = document.getElementById("wicketBtn");
+    if (wicketButton) {
+      wicketButton.onclick = function (event) {
+        event.preventDefault();
+        if (wicketButton.disabled) return;
+        if (state.status === "innings-complete" || state.status === "completed" ||
+            cur().legalBalls >= state.maxOvers * 6) {
+          if (state.inningsNo === 1) {
+            finishCurrentInnings();
+            openSecondInningsSetup();
+          } else {
+            finishCurrentInnings();
+          }
+          return;
+        }
+        if (widePending) {
+          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
+          return;
+        }
+        openWicketDialog();
+      };
+    }
+  }
+
+  if (typeof render === "function") {
+    var originalRender = render;
+    render = function () {
+      var result = originalRender.apply(this, arguments);
+      bindScoringControls();
+      return result;
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindScoringControls, { once: true });
+  } else {
+    bindScoringControls();
+  }
+})();
+</script>

@@ -346,6 +346,38 @@ body{padding-top:0;padding-bottom:10mm}
 /* The narrow legacy ticker is intentionally disabled; the full-size event banner is used instead. */
 .jcl-event-ticker{display:none!important}
 
+
+/* JCL full-width event lower-third: same footprint as the live scoreboard. */
+.boundary-banner{
+ left:.5%!important;right:.5%!important;width:99%!important;bottom:0!important;
+ height:clamp(46px,8.55vh,72px)!important;min-height:clamp(46px,8.55vh,72px)!important;
+ max-height:14vh!important;padding:0!important;margin:0!important;gap:0!important;
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;
+ border:1px solid #aab3bd!important;border-radius:6px 6px 0 0!important;clip-path:none!important;
+ overflow:hidden!important;transform:none!important;box-shadow:0 -2px 16px #0009!important;
+}
+.boundary-banner .boundary-word{font-size:clamp(10px,1.8vw,24px)!important;line-height:1!important;letter-spacing:1px!important;white-space:nowrap!important;text-shadow:0 1px 3px #000!important}
+.boundary-banner.four,.boundary-banner.six{justify-content:center!important;flex-direction:column!important;gap:0!important}
+.boundary-banner.four .boundary-word,.boundary-banner.six .boundary-word{
+ position:relative;z-index:2;width:100%;font-size:clamp(11px,2.05vw,27px)!important;letter-spacing:clamp(.2px,.22vw,3px)!important;
+ word-spacing:clamp(1px,.45vw,7px)!important;white-space:nowrap!important;text-align:center!important;
+}
+.boundary-banner .event-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
+ font-family:'Oswald',Inter,sans-serif;font-size:clamp(18px,3.7vw,48px);font-weight:1000;letter-spacing:clamp(2px,.8vw,10px);
+ color:#fff;opacity:.075;pointer-events:none;z-index:1;transform:scale(1.03)}
+.boundary-banner.four .boundary-word{color:#fff!important}
+.boundary-banner.six .boundary-word{color:#fff!important}
+.boundary-banner.wicket,.boundary-banner.milestone{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex-direction:unset!important;align-items:stretch!important}
+.boundary-banner .event-cell{position:relative;z-index:2;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px 5px;border-right:1px solid #ffffff55;overflow:hidden;font-weight:950;color:#fff;font-size:clamp(10px,1.8vw,22px);line-height:1.05}
+.boundary-banner .event-cell:last-child{border-right:0}
+.boundary-banner .event-cell small{display:block;margin-top:3px;font-size:clamp(6px,.95vw,11px);font-weight:850;line-height:1.1;white-space:normal}
+.boundary-banner.wicket .event-main,.boundary-banner.milestone .event-main{font-family:'Oswald',Inter,sans-serif;font-size:clamp(15px,2.7vw,34px);letter-spacing:1px;color:#fff}
+.boundary-banner.wicket .event-main .event-watermark,.boundary-banner.milestone .event-main .event-watermark{font-size:clamp(16px,2.8vw,34px);opacity:.09}
+.boundary-banner.wicket .event-name,.boundary-banner.milestone .event-name{font-size:clamp(10px,1.8vw,22px);overflow-wrap:anywhere}
+.boundary-banner.wicket .event-runs,.boundary-banner.milestone .event-runs{font-size:clamp(14px,2.5vw,30px)}
+.boundary-banner.wicket .event-rate,.boundary-banner.milestone .event-rate{font-size:clamp(10px,1.8vw,22px)}
+@media(max-width:600px){.boundary-banner .event-cell{padding:2px 2px}.boundary-banner .event-cell small{font-size:clamp(5px,1.15vw,8px)}.boundary-banner.wicket .event-name{font-size:clamp(8px,2vw,13px)}}
+
 </style>
 </head>
 <body>
@@ -406,22 +438,22 @@ function showBoundaryBanner(kind, milestoneRuns=0, batter=null){
   const runs=Number(batter?.runs)||milestoneRuns,balls=Number(batter?.balls)||0;
   const sr=balls?(runs/balls*100).toFixed(2):"0.00";
   word.textContent=String(milestoneRuns);
-  sub.textContent=`${label} IN THIS INNINGS${batter?.name?" · "+batter.name:""}`;
-  detail.textContent=`${runs} RUNS  ·  ${balls} BALLS  ·  SR ${sr}  ·  4s ${Number(batter?.fours)||0}  ·  6s ${Number(batter?.sixes)||0}`;
+  sub.textContent=(batter?.name||"BATTER").toUpperCase();
+  detail.textContent=`${runs} RUNS · ${balls} BALLS · SR ${sr} · 4s ${Number(batter?.fours)||0} · 6s ${Number(batter?.sixes)||0}`;
+  el.innerHTML=`<div class="event-cell event-main"><span class="event-watermark">${label} ${label} ${label}</span><span class="boundary-word">${milestoneRuns}</span><small>${label}</small></div><div class="event-cell event-name">${escHtmlEvent(batter?.name||"BATTER")}</div><div class="event-cell event-runs">${runs}<small>RUNS · ${balls} BALLS</small></div><div class="event-cell event-rate">SR ${sr}<small>6s ${Number(batter?.sixes)||0}　│　4s ${Number(batter?.fours)||0}</small></div>`;
  }else if(kind==="wicket"){
-  word.textContent="WICKET  WICKET";
-  const name=batter?.name||"BATTER";
-  const runs=Number(batter?.runs)||0,balls=Number(batter?.balls)||0;
+  const name=batter?.name||"BATTER",runs=Number(batter?.runs)||0,balls=Number(batter?.balls)||0;
   const sr=balls?(runs/balls*100).toFixed(2):"0.00";
-  sub.textContent=`${name.toUpperCase()} · OUT THIS INNINGS`;
-  detail.textContent=`${runs} RUNS  ·  ${balls} BALLS  ·  SR ${sr}  ·  4s ${Number(batter?.fours)||0}  ·  6s ${Number(batter?.sixes)||0}`;
+  el.innerHTML=`<div class="event-cell event-main"><span class="event-watermark">WICKET WICKET WICKET</span><span class="boundary-word">WICKET</span></div><div class="event-cell event-name">${escHtmlEvent(name)}<small>OUT</small></div><div class="event-cell event-runs">${runs}<small>RUNS · ${balls} BALLS</small></div><div class="event-cell event-rate">SR ${sr}<small>6s ${Number(batter?.sixes)||0}　│　4s ${Number(batter?.fours)||0}</small></div>`;
  }else{
-  word.textContent=kind==="six"?"SIX  SIX  SIX  SIX":"FOUR  FOUR  FOUR  FOUR";
-  sub.textContent=kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";
+  const label=kind==="six"?"SIX":"FOUR",count=14;
+  el.innerHTML=`<span class="event-watermark">${Array(24).fill(label).join(" · ")}</span><span class="boundary-word">${Array(count).fill(label).join("　")}</span>`;
  }
  const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);
- boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="milestone"?4000:kind==="wicket"?4500:2100);
+ boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="wicket"?15000:kind==="milestone"?6000:3000);
 }
+function escHtmlEvent(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 function showOverCard(d){
  const el=$("overCard"),sc=d.LiveScorecard||{};
  const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

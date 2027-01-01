@@ -1,18 +1,17 @@
-Cricket Scorer by JCL - Overlay Event Fix
+Cricket Scorer by JCL - Public Overlay Sync Fix
 
-Files included:
+Replace these three files in your GitHub repository:
 - index.html
 - overlay.html
 - overlay-silver.html
 
-What changed:
-- Updated both overlay themes to process new RecentDeliveries / CurrentOverBalls events independently.
-- A wicket update no longer prevents the same snapshot from being checked for a Four or Six event.
-- Wicket labels W and W+<runs> are recognized directly from delivery records.
-- Removed a redundant previousSnapshot assignment.
+Main change:
+The live overlay's PublicMatches document is now written independently before the private Matches history document. A failure in the private history write can no longer cancel the public overlay update (the previous writeBatch made both writes atomic).
 
-Replace these three files in your existing project/repository. Keep the same Firebase project configuration and Firestore Rules; this package does not change database permissions.
+Validation performed:
+- ZIP integrity test
+- JavaScript syntax checks for all executable script blocks
 
-Validation:
-- ZIP integrity checked.
-- JavaScript syntax checks are required for each script block; this fix has not been tested against a live Firebase project or PRISM session.
+Not verified here:
+- Live Firebase permissions / Firestore Rules
+- Live browser + PRISM overlay behavior

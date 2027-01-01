@@ -2385,10 +2385,16 @@ async function flushLatestFirebaseScore(){
    const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
    const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
    if(comparable===lastJson)continue;
-   const batch=writeBatch(db);
-   batch.set(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
-   batch.set(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
-   await batch.commit();
+   // Publish the public live score independently. The overlay listens only to
+   // PublicMatches; a denied/slow private Matches write must never block it.
+   await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
+   // Keep private match history as a separate best-effort write. A failure here
+   // must not roll back or delay the public overlay update.
+   try{
+    await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
+   }catch(privateWriteError){
+    console.warn("Public overlay score was published, but private match history sync failed:",privateWriteError);
+   }
    lastJson=comparable;
   }
  }catch(e){failure=e;lastJson="";console.error("Immediate Firebase score sync failed",e);}

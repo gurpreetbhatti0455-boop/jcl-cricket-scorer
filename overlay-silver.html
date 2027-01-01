@@ -51,22 +51,22 @@ body.theme-white-silver .oc-section h3{background:#e7edf2;color:#34495a}
 body.theme-white-silver .oc-table th{background:#dfe5eb;color:#263746}
 body.theme-white-silver .oc-partnership strong{color:#52677a}
 /* Large boundary banner overlays the full lower-third scoreboard briefly. */
-.boundary-banner{position:fixed;left:1%;right:1%;bottom:2.2%;height:clamp(112px,24vh,190px);z-index:25;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);background:linear-gradient(105deg,rgba(4,13,25,.94),rgba(12,29,48,.88));border:3px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 0 35px #ffd16655,0 5px 24px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
+.boundary-banner{position:fixed;left:1%;right:1%;bottom:2.2%;height:clamp(150px,34vh,260px);z-index:25;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);background:linear-gradient(105deg,rgba(4,13,25,.94),rgba(12,29,48,.88));border:3px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 0 35px #ffd16655,0 5px 24px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
 .boundary-banner.show{opacity:1;visibility:visible;transform:scale(1)}
 .boundary-banner .boundary-word{font-family:'Oswald',Inter,sans-serif;font-size:clamp(64px,13vw,170px);font-weight:700;line-height:.9;letter-spacing:2px;color:#ffd166;text-shadow:0 3px 0 #8a4a00,0 0 22px #ffd166aa}
 .boundary-banner .boundary-sub{font-size:clamp(12px,2.1vw,24px);font-weight:900;letter-spacing:clamp(2px,.6vw,7px);color:#fff;text-transform:uppercase}
 .boundary-banner.six{border-color:#42c7ff;box-shadow:0 0 40px #42c7ff77,0 5px 24px #000b}
 .boundary-banner.six .boundary-word{color:#7ee1ff;text-shadow:0 3px 0 #07527c,0 0 28px #00aaffcc}
 .boundary-banner.wicket{border-color:#ff3947;box-shadow:0 0 40px #ff243c88,0 5px 24px #000b}.boundary-banner.wicket .boundary-word{color:#ff5965;text-shadow:0 3px 0 #7f1020,0 0 28px #ff243cbb}
-@media(max-width:700px){.boundary-banner{left:1%;right:1%;bottom:2%;height:clamp(86px,24vh,155px)}.boundary-banner .boundary-word{font-size:clamp(52px,14vw,110px)}.boundary-banner .boundary-sub{font-size:clamp(9px,2vw,16px)}}
-@media(max-width:460px){.boundary-banner{left:.5%;right:.5%;bottom:2%;height:clamp(75px,23vh,125px)}.boundary-banner .boundary-word{font-size:clamp(42px,13vw,82px)}}
+@media(max-width:700px){.boundary-banner{left:1%;right:1%;bottom:2%;height:clamp(120px,34vh,220px)}.boundary-banner .boundary-word{font-size:clamp(52px,14vw,110px)}.boundary-banner .boundary-sub{font-size:clamp(9px,2vw,16px)}}
+@media(max-width:460px){.boundary-banner{left:.5%;right:.5%;bottom:2%;height:clamp(105px,32vh,180px)}.boundary-banner .boundary-word{font-size:clamp(42px,13vw,82px)}}
 
 /* Batter milestone celebration: 50, 100, 150 and 200 runs. */
-.boundary-banner.milestone{left:1%;right:1%;height:clamp(112px,24vh,190px);border-color:#ffd166;background:linear-gradient(105deg,rgba(8,28,46,.98),rgba(29,76,111,.96));}
+.boundary-banner.milestone{left:1%;right:1%;height:clamp(150px,34vh,260px);border-color:#ffd166;background:linear-gradient(105deg,rgba(8,28,46,.98),rgba(29,76,111,.96));}
 .boundary-banner.milestone .boundary-word{font-size:clamp(48px,10vw,125px);color:#ffd166;text-shadow:0 3px 0 #805000,0 0 24px #ffd166aa;}
 .boundary-banner.milestone .boundary-sub{font-size:clamp(12px,2.2vw,26px);}
-@media(max-width:700px){.boundary-banner.milestone{left:1%;right:1%;height:clamp(86px,24vh,155px)}}
-@media(max-width:460px){.boundary-banner.milestone{left:.5%;right:.5%;height:clamp(75px,23vh,125px)}}
+@media(max-width:700px){.boundary-banner.milestone{left:1%;right:1%;height:clamp(120px,34vh,220px)}}
+@media(max-width:460px){.boundary-banner.milestone{left:.5%;right:.5%;height:clamp(105px,32vh,180px)}}
 /* Broadcast-style angled panels, inspired by modern sports score tickers. */
 .lower:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,#ff4b55,#a90f24);z-index:3;pointer-events:none}
 .center:after{content:"";position:absolute;right:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,#3997ed,#123d77);clip-path:polygon(35% 0,100% 0,100% 100%,0 100%);pointer-events:none}

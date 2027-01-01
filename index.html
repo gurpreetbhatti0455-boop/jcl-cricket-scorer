@@ -2297,7 +2297,7 @@ import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, quer
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDta_AAwNpU-9OAWtVgYGhB-GmGaZZFLsI",authDomain:"jcl-cricket-scorer.firebaseapp.com",projectId:"jcl-cricket-scorer",storageBucket:"jcl-cricket-scorer.firebasestorage.app",messagingSenderId:"112116011790",appId:"1:112116011790:web:d6d2a4ca7416dce53efd5f",measurementId:"G-DFJ3V8ZCV8"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),provider=new GoogleAuthProvider();
-let currentUser=null,lastJson="",queuedJson="",publishQueue=Promise.resolve();
+let currentUser=null,lastJson="",publishInFlight=false,publishRequested=false,pendingMatchOverride=null,publishWaiters=[];
 const $=id=>document.getElementById(id);
 const waitAuth=new Promise(resolve=>onAuthStateChanged(auth,u=>{currentUser=u;window.__JCL_user=u;if(u){document.body.classList.add("home-mode");$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");$("signedInLabel").textContent="Signed in: "+(u.displayName||u.email||"Google account");}else{document.body.classList.add("home-mode");$("googleSignInArea").classList.remove("hidden");$("homeActions").classList.add("hidden");}resolve(u);}));
 
@@ -2321,30 +2321,46 @@ $("googleSignInBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){alert(e.message)}};
+async function flushLatestFirebaseScore(){
+ if(publishInFlight)return;
+ publishInFlight=true;
+ let failure=null;
+ try{
+  while(publishRequested){
+   publishRequested=false;
+   const matchId=pendingMatchOverride;pendingMatchOverride=null;
+   const p=window.__JCL_getFirebasePayload?.(matchId);
+   if(!p||!p.MatchCode)continue;
+   if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
+   // Re-read the scorer state immediately before writing, so a slow earlier
+   // Firebase request cannot leave a stale score queued behind a newer ball.
+   const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
+   const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
+   const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
+   if(comparable===lastJson)continue;
+   const batch=writeBatch(db);
+   batch.set(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
+   batch.set(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
+   await batch.commit();
+   lastJson=comparable;
+  }
+ }catch(e){failure=e;lastJson="";console.error("Immediate Firebase score sync failed",e);}
+ finally{
+  publishInFlight=false;
+  if(publishRequested){void flushLatestFirebaseScore();return;}
+  const waiters=publishWaiters.splice(0);
+  for(const w of waiters){if(failure)w.reject(failure);else w.resolve(true);}
+ }
+}
 window.__JCL_publishFirebase=async(matchIdOverride)=>{
  await waitAuth;
- const p=window.__JCL_getFirebasePayload?.(matchIdOverride);
- if(!p||!p.MatchCode)return false;
+ if(!window.__JCL_getFirebasePayload?.(matchIdOverride))return false;
  if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
- const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
- const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
- const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
- // Avoid duplicate writes while preserving the newest score when several render events arrive quickly.
- if(comparable===lastJson||comparable===queuedJson)return true;
- queuedJson=comparable;
- const writeTask=publishQueue.then(async()=>{
-  if(comparable===lastJson)return true;
-  // Commit private and public score snapshots atomically so the overlay never sees
-  // a half-updated match. The onSnapshot listener receives this write immediately.
-  const batch=writeBatch(db);
-  batch.set(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
-  batch.set(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
-  await batch.commit();
-  lastJson=comparable;
-  return true;
- }).finally(()=>{if(queuedJson===comparable)queuedJson="";});
- publishQueue=writeTask.catch(e=>{lastJson="";queuedJson="";throw e;});
- return writeTask;
+ pendingMatchOverride=matchIdOverride||pendingMatchOverride;
+ publishRequested=true;
+ const result=new Promise((resolve,reject)=>publishWaiters.push({resolve,reject}));
+ if(!publishInFlight)void flushLatestFirebaseScore();
+ return result;
 };
 // Safety sync: publish the latest in-memory score periodically as well as on render.
 // This covers scoring actions that update parts of the UI without triggering a full render.
@@ -2812,4 +2828,20 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
   }
 })();
 </script>
+
+// JCL instant overlay acknowledgement: trigger a fresh Firebase publish directly
+// after each scoring control interaction, independently of the visual render cycle.
+document.addEventListener("click", (event) => {
+  const control = event.target.closest(
+    '.runbtn, #wideBtn, #noBallBtn, #byeBtn, #legByeBtn, #wicketBtn, [data-score-action]'
+  );
+  if (!control || !document.body.classList.contains("match-live")) return;
+  queueMicrotask(() => {
+    if (typeof window.__JCL_publishFirebase === "function") {
+      window.__JCL_publishFirebase().catch(err =>
+        console.error("Instant overlay publish failed", err)
+      );
+    }
+  });
+}, true);
 

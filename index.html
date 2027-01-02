@@ -48,7 +48,7 @@ footer{text-align:center;padding:4px 12px 22px;color:var(--muted);font-size:10px
 .ball-chip{border:1px solid #cfd8cf;border-radius:9px;min-width:38px;padding:7px 9px;text-align:center;font-size:12px;font-weight:800;background:#fff;color:#222}
 .ball-chip.extra{background:#fff5dc;border-color:#e7ca78}.ball-chip.wicket{background:#ffe8e8;border-color:#e2a3a3}
 body.match-live main>.setup,body.match-live main>.overlay-wrap,body.match-live main>.rightcol,body.match-live main>#playerManager{display:none!important}
-body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #currentBowler,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
+body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #labNewBatter,body.match-live #currentBowler,body.match-live #newBatter,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
 body.match-live .scorecard{grid-column:1/-1}body.match-live main{max-width:760px}
 
 .delivery-head{align-items:center}
@@ -128,7 +128,7 @@ header{background:#456b8a!important;border-bottom-color:#385a76!important}
  #matchResultPanel{display:block!important;box-shadow:none;border:0}
 }
 
-.striker-star{color:inherit;font-size:.72em;vertical-align:super;line-height:0;margin-left:1px;font-weight:900}.live-player-line{align-items:center}\n.multi-results-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}.multi-results-table th,.multi-results-table td{padding:8px 5px;border-bottom:1px solid #dce3e9;text-align:left}.multi-results-table th{background:#eef3f7;color:#526a7d}.multi-results-wrap{overflow-x:auto}.multi-results-title{font-weight:900;font-size:16px;margin:16px 0 6px}
+.striker-star{color:#e0a526;font-size:15px;margin-right:3px}.live-player-line{align-items:center}\n.multi-results-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}.multi-results-table th,.multi-results-table td{padding:8px 5px;border-bottom:1px solid #dce3e9;text-align:left}.multi-results-table th{background:#eef3f7;color:#526a7d}.multi-results-wrap{overflow-x:auto}.multi-results-title{font-weight:900;font-size:16px;margin:16px 0 6px}
 .session-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.session-actions .btn{flex:1;min-width:95px;margin:0}.multi-session-card{padding:14px}.multi-session-card small{line-height:1.45}
 
 /* JCL requested branding and simplified match setup */
@@ -218,7 +218,7 @@ body.match-live main>.scorecard>.grid3 .btn{font-size:12px;min-height:42px;paddi
 .score-menu-content{padding:14px}
 .score-menu-score{font-size:32px;color:#18251d}
 .score-menu-table{font-size:14px;min-width:460px}
-.score-menu-table th,.score-menu-table td{padding:8px 7px;border-bottom:1px solid #dfe5e0;vertical-align:middle}.score-menu-table tbody tr{height:42px}.score-menu-table tbody td{height:42px;box-sizing:border-box}
+.score-menu-table th,.score-menu-table td{padding:11px 7px;border-bottom:1px solid #dfe5e0}
 .score-menu-table th{font-size:13px;background:#edf5ef;color:#4f6554}
 .score-menu-table td:first-child{font-weight:650;color:#167ba9}
 .score-menu-subhead{font-size:16px;color:#26743b;margin:16px 0 8px}
@@ -231,7 +231,7 @@ body.match-live main>.scorecard>.grid3 .btn{font-size:12px;min-height:42px;paddi
 .score-menu-commentary{padding:4px 12px 10px}
 .score-menu-commentary>div{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0ed;font-size:13px}
 .score-menu-commentary>div:last-child{border-bottom:0}.score-menu-commentary>div>b{color:#6c7a70}.score-menu-commentary>div>strong{color:#26743b}
-.score-menu-dismissal{font-size:12px;line-height:14px;color:#58675d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:14px;min-height:14px}
+.score-menu-dismissal{font-size:12px;line-height:1.35;color:#58675d;margin-top:3px;white-space:normal;min-height:16px}
 .score-menu-partnership{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:11px 5px;border-bottom:1px solid #e4eae5;font-size:13px;color:#177eaa}
 .score-menu-partnership>strong{font-size:15px;color:#24362a;text-align:center;white-space:nowrap}
 .score-menu-partnership>span:last-child{text-align:right}
@@ -564,7 +564,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div><label id="labB">Second team name</label><input id="teamB" value="" placeholder="Example: JCL" maxlength="28"></div>
 <div><label id="labOvers">Overs per innings</label><select id="maxOvers"><option value="1">1 over</option><option value="5">5 overs</option><option value="10">10 overs</option><option value="15">15 overs</option><option value="20">20 overs</option><option value="25">25 overs</option><option value="30">30 overs</option><option value="40">40 overs</option><option value="50">50 overs</option><option value="custom">Choose manually</option></select><input id="customOvers" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter overs (1–100)" class="hidden" style="margin-top:8px"></div>
 <div class="bowler-limit-cell"><label for="maxOversPerBowler">Max overs / bowler</label><input id="maxOversPerBowler" type="number" min="1" max="50" value="4" inputmode="numeric"></div>
-<div id="powerplaySetupWrap"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
+<div id="powerplaySetupWrap" class="hidden"><label for="powerplayOvers">Powerplay duration</label><select id="powerplayOvers"><option value="">Select powerplay overs</option></select></div>
  <div><label for="playerCount">Players per team</label><select id="playerCount"><option value="11" selected>11 players (standard)</option><option value="manual">Select manually</option></select><select id="manualPlayerCount" class="hidden" style="margin-top:8px"><option value="1">1 players</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option></select></div>
 <div><label id="labMatch">Match / tournament</label><input id="matchName" value="JCL T20 Match" maxlength="45"></div>
 <div><label for="matchCountry">Match country</label><select id="matchCountry"><option value="India" selected>India</option><option value="Other">Other country</option></select></div>
@@ -611,7 +611,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div class="grid3 scoring-extras-toolbar">
 <button class="btn gold" id="wideBtn">WIDE</button><button class="btn soft" id="noBallBtn">NO BALL</button><button class="btn soft" id="byeBtn">BYE</button><button class="btn soft" id="legByeBtn">LEG BYE</button><button class="btn soft" id="penaltyBtn">PENALTY</button><button class="btn soft" id="retireBtn">RETIRE</button>
 </div>
-<div class="runs"><button type="button" class="btn runbtn" data-run="0">0</button><button type="button" class="btn runbtn" data-run="1">1</button><button type="button" class="btn runbtn" data-run="2">2</button><button type="button" class="btn runbtn" data-run="3">3</button><button type="button" class="btn runbtn" data-run="4">4</button><button type="button" class="btn runbtn" data-run="6">6</button><button type="button" class="btn runbtn custom-run-btn" id="customRunBtn">•••<small>ENTER MANUAL SCORE</small></button><button type="button" class="btn runbtn wicket-run-btn" id="wicketBtn">OUT</button></div>
+<div class="runs"><button type="button" class="btn runbtn" data-run="0">0</button><button type="button" class="btn runbtn" data-run="1">1</button><button type="button" class="btn runbtn" data-run="2">2</button><button type="button" class="btn runbtn" data-run="3">3</button><button type="button" class="btn runbtn" data-run="4">4</button><button type="button" class="btn runbtn" data-run="6">6</button><button type="button" class="btn runbtn custom-run-btn" id="customRunBtn">•••<small>CUSTOM</small></button><button type="button" class="btn runbtn wicket-run-btn" id="wicketBtn">OUT</button></div>
 <div class="rowbtn scoring-bottom-actions" style="margin-top:9px"><button class="btn soft" id="undoBtn">↶ UNDO</button><button class="btn soft" id="moreBtn">MORE OPTIONS</button></div>
 <div id="moreMenu" class="card hidden" style="margin-top:10px;padding:12px">
 <h2 id="moreTitle">More scoring options</h2>
@@ -622,7 +622,7 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
 <div style="height:13px"></div><h2 id="controlHeading">Ball controls</h2>
 <div class="grid2">
 <div><label id="labNextBowler">Next/current bowler</label><input id="currentBowler" value="Bowler 1" maxlength="24"></div>
-
+<div><label id="labNewBatter">New batter after wicket</label><input id="newBatter" value="" maxlength="24" placeholder="Enter next batter name"><button type="button" class="btn soft" id="addPendingBatterBtn" style="margin-top:6px;width:100%">ADD BATTER</button></div>
 </div>
 <div class="rowbtn" style="margin-top:9px"><button class="btn soft" id="changeEnds">Swap striker / ends</button><button class="btn soft" id="endOver">End over / change bowler</button><button class="btn soft" id="nextInnings">Start next innings</button></div>
 <div class="status" id="status">Ready. Set up your match.</div>
@@ -817,15 +817,15 @@ function defaultBowlerLimit(overs){return Math.max(1,Math.ceil((Number(overs)||2
 function defaultPowerplayOvers(overs){return Math.max(1,Math.min(Number(overs)||20,Math.ceil((Number(overs)||20)*0.3)));}
 function syncPowerplayOptions(overs,selected=""){
  const wrap=$("powerplaySetupWrap"),select=$("powerplayOvers"),n=Number(overs)||0;
- if(!n){wrap.classList.remove("hidden");select.innerHTML='<option value="">Select powerplay overs</option>';select.value="";return;}
+ if(!n){wrap.classList.add("hidden");select.innerHTML='<option value="">Select powerplay overs</option>';select.value="";return;}
  const previous=selected||select.value||"";
  select.innerHTML='<option value="">Select powerplay overs</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?"over":"overs"}</option>`).join("");
  wrap.classList.remove("hidden");
  const choice=Number(previous);
- select.value=choice>=1&&choice<=n?String(choice):String(defaultPowerplayOvers(n));
+ select.value=choice>=1&&choice<=n?String(choice):"";
 }
 function freshState(){let a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",max=selectedOvers()||20;
-let bat1=$("strikerName").value.trim(),bat2=$("nonName").value.trim(),bow=$("bowlerName").value.trim();
+let bat1=$("strikerName").value.trim()||"Love",bat2=$("nonName").value.trim()||"Gurpreet",bow=$("bowlerName").value.trim()||"Aditya";
 const pc=$("playerCount")?.value==="manual"?Number($("manualPlayerCount").value)||11:Number($("playerCount")?.value)||11;
 return {version:4,extraOptions:(()=>{try{return JSON.parse(localStorage.getItem("jclExtraOptions")||"null")||{noBall:true,wide:true,legBye:true,bye:true}}catch(e){return {noBall:true,wide:true,legBye:true,bye:true}}})(),playerCount:Math.max(1,Math.min(11,pc)),matchName:$("matchName").value.trim()||"JCL Match",matchCountry:$("matchCountry").value||"India",matchState:$("matchState").value.trim()||"",matchCity:$("matchCity").value.trim()||"",toss:"",teams:[a,b],maxOvers:max,bowlerOverLimit:Math.max(1,Number($("maxOversPerBowler")?.value)||defaultBowlerLimit(max)),powerplayOvers:Math.max(1,Math.min(max,Number($("powerplayOvers")?.value)||defaultPowerplayOvers(max))),inningsNo:1,innings:[],current:{batting:0,runs:0,wickets:0,legalBalls:0,ballsFaced:0,extras:{wides:0,noBalls:0,byes:0,legByes:0,penalty:0},batters:[{name:bat1,runs:0,balls:0,fours:0,sixes:0,out:false},{name:bat2,runs:0,balls:0,fours:0,sixes:0,out:false}],striker:0,nonStriker:1,bowler:bow,bowlers:{},partnership:0,partnershipBalls:0,partnershipStartStats:{},partnerships:[],fallOfWickets:[],overEvents:[],deliveryLog:[]},status:"live"}}
 let state=freshState();
@@ -894,7 +894,7 @@ function addNoBall(batRuns=0){if(state.status==="innings-complete"||cur().legalB
 function addBye(kind){
  if(!enforceBowlerLimit())return;if(pendingBowlerSelection){record("Select the next bowler before scoring the next over.");return}pushUndo();let c=cur(),before=c.legalBalls;c.runs++;c.extras[kind]++;c.ballsFaced++;legalDelivery();swapStrikers();logDelivery(kind==="byes"?"B1":"LB1",1,before,c.batters[c.striker]?.name,c.bowler);record(`${kind==="byes"?"Bye":"Leg-bye"} +1 recorded.`);render()}
 function wicket(){
- if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Use the OUT dialog to enter the next batter.`);render()}
+ if(!enforceBowlerLimit())return;let c=cur();if(c.wickets>=(state.isSuperOver?2:Math.max(1,(Number(state.playerCount)||11)-1))){record(state.isSuperOver?"Two wickets have fallen. Super Over innings complete.":"All available wickets have fallen.");return}pushUndo();let before=c.legalBalls,outIndex=c.striker;let outBatter=c.batters[outIndex];outBatter.out=true;outBatter.dismissal="Wicket";c.partnerships=c.partnerships||[];c.fallOfWickets=c.fallOfWickets||[];c.partnerships.push({wicket:c.wickets+1,runs:c.partnership,balls:Number(c.partnershipBalls)||0,batters:c.batters.filter(b=>!b.out).slice(-2).map(b=>b.name).join(" & "),batterScores:partnershipPlayerFigures(c)});c.wickets++;bowl().wickets++;outBatter.balls=(Number(outBatter.balls)||0)+1;legalDelivery();c.fallOfWickets.push({wicket:c.wickets,score:c.runs,overs:`${Math.floor(c.legalBalls/6)}.${c.legalBalls%6}`,batter:outBatter.name,dismissal:"Wicket"});logDelivery("W",0,before,outBatter.name,c.bowler);c.partnership=0;record(`${outBatter.name} dismissed. Enter a new batter name and tap the wicket button again only for another wicket.`);$("newBatter").focus();render()}
 function retireBatter(){
  const c=cur(),b=c.batters[c.striker];
  if(!b||b.out){record("No active striker to retire.");return}
@@ -945,7 +945,7 @@ function nextInnings(){if(state.inningsNo===1){finishCurrentInnings();openSecond
 function updateSetup(){
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",ov=selectedOvers();
  if(!ov){alert("Please enter a valid number of overs.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
-
+ if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
  if(!document.body.classList.contains("match-live")){record("Setup details saved. Tap Start new match when ready.");return;}
  state.teams=[a,b];state.matchName=$("matchName").value.trim()||"JCL Match";state.matchCountry=$("matchCountry").value||"India";state.matchState=$("matchState").value.trim()||"";state.matchCity=$("matchCity").value.trim()||"";state.maxOvers=ov;state.bowlerOverLimit=Math.max(1,Math.min(ov,Number($("maxOversPerBowler").value)||defaultBowlerLimit(ov)));state.powerplayOvers=Math.max(1,Math.min(ov,Number($("powerplayOvers").value)||defaultPowerplayOvers(ov)));cur().bowler=$("currentBowler").value.trim()||cur().bowler;record("Match details updated.");render()
 }
@@ -1061,19 +1061,19 @@ function buildPrintableScorecard(themeOverride){
     </section>`;
   }).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JCL Scorecard</title><style>
-  @page{size:A4 portrait;margin:9mm}
+  @page{size:A4 portrait;margin:8mm}
   *{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:${pdfPalette.text};background:${pdfPalette.body}}
-  body{padding:8px;font-size:12px}.top{background:${pdfPalette.head};color:#fff;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);justify-content:space-between;align-items:center;gap:12px;min-height:78px}
-  .brand{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0;white-space:normal}.brand-logo{width:58px;height:58px;object-fit:cover;border-radius:15px;border:1px solid rgba(255,255,255,.45);flex:0 0 58px}.brand-title{font-size:22px;font-weight:900;letter-spacing:.1px;line-height:1.12}.toss-line{font-size:10px;font-weight:700;letter-spacing:0;margin:0;padding:7px 11px;background:${pdfPalette.head};color:#fff;line-height:1.35;text-align:center;border-top:1px solid rgba(255,255,255,.2)}.match{font-size:11px;text-align:right;line-height:1.5}.match b{font-size:13px}.match .winner{font-size:12px;font-weight:800;margin-top:2px}
-  .result{padding:9px 11px;background:#f3f5f7;color:#e31d45;font-size:14px;font-weight:800;margin:6px 0}
-  .team-results{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.team-results div{background:#f6f7f8;padding:9px 10px;font-size:12px;font-weight:800;border-bottom:1px solid #dfe3e6}
-  .innings-grid{display:block}.innings-card{border:1px solid #d9dfe3;margin:0 0 10px;min-width:0}.innings-card+.innings-card{break-before:page;page-break-before:always}
-  .innings-head{background:${pdfPalette.head};color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}.innings-head strong{font-size:18px}.innings-head small{font-size:11px;font-weight:500}
-  .score-section{padding:0 8px 3px;break-inside:avoid;page-break-inside:avoid}h3{font-size:14px;margin:10px 0 6px;color:${pdfPalette.text};border-bottom:1px solid ${pdfPalette.line};padding-bottom:3px}
-  table{width:100%;border-collapse:collapse;font-size:11.5px}th,td{padding:6px 7px;border-bottom:1px solid ${pdfPalette.line};text-align:center;vertical-align:top}th{background:${pdfPalette.th};color:${pdfPalette.text};font-weight:800}td:first-child,th:first-child{text-align:left}
-  .name-cell{font-weight:700;color:${pdfPalette.accent}}.partnership-table td{width:33.33%;font-size:11px}.partnership-table .left{text-align:left}.partnership-table .center{text-align:center}.partnership-table .right{text-align:right}.part-player{color:${pdfPalette.accent};font-weight:700;white-space:normal}.name-cell{font-weight:700;color:${pdfPalette.accent}}.part-player b{color:${pdfPalette.text};white-space:nowrap}.part-total{font-size:13px;text-align:center;font-weight:800;color:${pdfPalette.text}}.part-total small{font-size:10px;font-weight:500;margin-left:2px}.dismissal{display:block;min-height:14px;font-size:10px;font-weight:400;color:${pdfPalette.muted};white-space:normal;line-height:12px;margin-top:2px}.batting-row td{height:34px;vertical-align:middle;padding-top:3px;padding-bottom:3px}.batting-row .dismissal{min-height:10px;line-height:10px;margin-top:1px}
-  .extras{margin:7px 8px;padding:8px;background:${pdfPalette.extra};font-size:11px;line-height:1.35}
-  .foot{text-align:center;color:#7a858b;font-size:9px;margin-top:6px;letter-spacing:.1px}
+  body{padding:8px;font-size:10px}.top{background:${pdfPalette.head};color:#fff;padding:10px 13px;display:grid;grid-template-columns:1.25fr 1fr .78fr;justify-content:space-between;align-items:center;gap:10px}
+  .brand{font-size:16px;font-weight:900;letter-spacing:.2px;line-height:1.2;display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap;min-width:0}.toss-line{font-size:10px;font-weight:700;letter-spacing:0;margin:0;line-height:1.35;text-align:center}.match{font-size:9px;text-align:right;line-height:1.5}
+  .result{padding:6px 9px;background:#f3f5f7;color:#e31d45;font-size:12px;font-weight:800;margin:6px 0}
+  .team-results{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.team-results div{background:#f6f7f8;padding:6px 8px;font-size:10px;font-weight:800;border-bottom:1px solid #dfe3e6}
+  .innings-grid{display:block}.innings-card{border:1px solid #d9dfe3;margin:0 0 10px;min-width:0}
+  .innings-head{background:${pdfPalette.head};color:#fff;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}.innings-head strong{font-size:15px}.innings-head small{font-size:9px;font-weight:500}
+  .score-section{padding:0 8px 3px;break-inside:avoid;page-break-inside:avoid}h3{font-size:11px;margin:7px 0 4px;color:${pdfPalette.text};border-bottom:1px solid ${pdfPalette.line};padding-bottom:3px}
+  table{width:100%;border-collapse:collapse;font-size:9px}th,td{padding:4px 5px;border-bottom:1px solid ${pdfPalette.line};text-align:center;vertical-align:top}th{background:${pdfPalette.th};color:${pdfPalette.text};font-weight:800}td:first-child,th:first-child{text-align:left}
+  .name-cell{font-weight:700;color:${pdfPalette.accent}}.partnership-table td{width:33.33%;font-size:9px}.partnership-table .left{text-align:left}.partnership-table .center{text-align:center}.partnership-table .right{text-align:right}.part-player{color:${pdfPalette.accent};font-weight:700;white-space:normal}.name-cell{font-weight:700;color:${pdfPalette.accent}}.part-player b{color:${pdfPalette.text};white-space:nowrap}.part-total{font-size:11px;text-align:center;font-weight:800;color:${pdfPalette.text}}.part-total small{font-size:8px;font-weight:500;margin-left:2px}.dismissal{display:block;min-height:12px;font-size:8px;font-weight:400;color:${pdfPalette.muted};white-space:normal;line-height:12px;margin-top:2px}.batting-row td{height:27px;vertical-align:middle;padding-top:3px;padding-bottom:3px}.batting-row .dismissal{min-height:10px;line-height:10px;margin-top:1px}
+  .extras{margin:5px 8px;padding:6px;background:${pdfPalette.extra};font-size:9px;line-height:1.35}
+  .foot{text-align:center;color:#7a858b;font-size:8px;margin-top:7px}
   @media print{@page{size:A4 portrait;margin:8mm}html,body{width:auto;height:auto;min-height:0;overflow:visible}body{padding:0}.top,.innings-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.innings-card{break-inside:auto;page-break-inside:auto}.score-section{break-inside:avoid;page-break-inside:avoid}}
   </style>
 <style>
@@ -1129,7 +1129,8 @@ body.theme-grey-black .home-resume-btn{background:#303030!important;color:#fff!i
 body.theme-grey-black #signOutBtn:hover,
 body.theme-grey-black .home-resume-btn:hover{background:#454545!important}
 </style>
-</head><body><header class="top"><div class="brand"><img class="brand-logo" src="data:image/png;base64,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" alt="JCL Cricket Scorer logo"><div class="brand-title">Cricket Scorer<br>by JCL</div></div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${state.maxOvers} overs<br>${escHtml([state.matchCountry||"India",state.matchState||"",state.matchCity||""].filter(Boolean).join(" · "))}<div class="winner">🏆 ${escHtml(result)}</div></div></header><div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
+</head><body><header class="top"><div class="brand"><span>CRICKET SCORER</span><span>BY JCL</span></div><div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
+  <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script>
 <style>
 
@@ -1514,67 +1515,6 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
  vertical-align:super!important;line-height:0!important;margin-left:2px!important;
 }
 </style>
-
-
-
-
-<script>
-/* JCL: single delegated scoring controller for every run and wicket button. */
-(function () {
-  if (window.__JCL_ONE_SCORING_CONTROLLER__) return;
-  window.__JCL_ONE_SCORING_CONTROLLER__ = true;
-
-  document.addEventListener("click", function (event) {
-    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    if (!target || !document.body.classList.contains("match-live")) return;
-
-    const runButton = target.closest(".runs button[data-run]");
-    const wicketButton = target.closest("#wicketBtn");
-    const wideButton = target.closest("#wideBtn");
-    const noBallButton = target.closest("#noBallBtn");
-    const byeButton = target.closest("#byeBtn");
-    const legByeButton = target.closest("#legByeBtn");
-    const control = runButton || wicketButton || wideButton || noBallButton || byeButton || legByeButton;
-    if (!control || control.disabled) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
-    try {
-      if (runButton) {
-        const value = Number(runButton.getAttribute("data-run"));
-        if (Number.isInteger(value) && value >= 0 && value <= 6) addBatRuns(value);
-      } else if (wicketButton) {
-        if (state.status === "innings-complete" || state.status === "completed" ||
-            cur().legalBalls >= state.maxOvers * 6) {
-          if (state.inningsNo === 1) { finishCurrentInnings(); openSecondInningsSetup(); }
-          else finishCurrentInnings();
-        } else if (widePending) {
-          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-        } else {
-          openWicketDialog();
-        }
-      } else if (wideButton) {
-        widePending = !widePending;
-        record(widePending ? "Wide selected. Now tap 0–6 for completed runs." : "Wide selection cancelled.");
-        wideButton.textContent = widePending ? "WIDE ✓" : "WIDE";
-        render();
-      } else if (noBallButton) {
-        addNoBall(0);
-      } else if (byeButton) {
-        addBye("byes");
-      } else if (legByeButton) {
-        addBye("legByes");
-      }
-    } catch (error) {
-      console.error("JCL scoring button error", error);
-      if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
-    }
-  }, true);
-})();
-<\/script>
-
 </body></html>`;
 }
 function downloadScorecardPDF(themeOverride){
@@ -1707,7 +1647,6 @@ function bowlerMaidenCount(name){
 }
 function render(){
 let c=cur();
-
 if(state.inningsNo===1&&(state.status==="innings-complete"||c.legalBalls>=state.maxOvers*6||c.wickets>=Math.max(1,(Number(state.playerCount)||11)-1))){
  const last=state.innings[state.innings.length-1];
  if(!(last&&last.summary&&last.summary.team===state.teams[c.batting]&&last.summary.runs===c.runs&&last.summary.legalBalls===c.legalBalls)){
@@ -1739,10 +1678,10 @@ const requiredRate=ballsRemaining>0?(runsNeeded/(ballsRemaining/6)).toFixed(2):"
 const chaseText=target?`${tr("target")} ${target} • Need ${runsNeeded} off ${ballsRemaining} balls${ballsRemaining>0?` • Req RR ${requiredRate}`:""}`:`${tr("target")} —`;
 $("score").textContent=`${c.runs}/${c.wickets}`;$("liveTeamName").textContent=`${batTeam.toUpperCase()} ${state.inningsNo===1?"1st inn.":"2nd inn."}`;$("oversText").textContent=`${overs(c)} ${tr("overs")} • ${c.legalBalls} ${tr("legal")}`;$("rr").textContent=`CRR ${rr(c).toFixed(2)}`;$("target").textContent=chaseText;
 $("oTeam").textContent=batTeam.toUpperCase();$("oOther").textContent=bowlTeam.toUpperCase();$("oScore").textContent=`${c.runs}/${c.wickets}`;$("oOvers").textContent=`${overs(c)} ${tr("overs")}`;$("oMatch").textContent=state.matchName;$("oRR").textContent=`${tr("rr")} ${rr(c).toFixed(2)}`;$("oTarget").textContent=target?`${tr("target")} ${target}`:"";if($("targetNote"))$("targetNote").textContent=target?`${tr("target")}: ${target}`:`${tr("target")}: not set`;
-$("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?'<sup class="striker-star">*</sup>':""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
+$("batterRows").innerHTML=c.batters.map((b,i)=>`<tr><td>${esc(b.name)}${i===c.striker?" *":""}${b.out?`<br><span class="tiny">${esc(b.dismissal||"Out")}</span>`:""}</td><td>${b.runs}</td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("");
 const striker=(Array.isArray(c.batters)&&c.batters[c.striker])||{name:"Select striker",runs:0,balls:0,fours:0,sixes:0},nonStriker=(Array.isArray(c.batters)&&c.batters[c.nonStriker])||{name:"Select non-striker",runs:0,balls:0,fours:0,sixes:0},currentBowl=c.bowlers[c.bowler]||{name:c.bowler||"Select bowler",legal:0,runs:0,wickets:0,wides:0,noBalls:0};
 if($("livePlayerStats"))$("livePlayerStats").style.opacity=pendingBowlerSelection?"0.55":"1";
-if($("liveBatterStats"))$("liveBatterStats").innerHTML=`<table class="live-stats-table live-batter-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<tr class="${x.active?"active-batter":""}"><td>${esc(x.b.name||"—")}${x.active?'<sup class="striker-star">*</sup>':""}${x.b.out?`<div class="live-dismissal">${esc(x.b.dismissalDetail||x.b.dismissal||"Out")}</div>`:""}</td><td>${Number(x.b.runs)||0}</td><td>${Number(x.b.balls)||0}</td><td>${Number(x.b.fours)||0}</td><td>${Number(x.b.sixes)||0}</td><td>${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</td></tr>`).join("")}</tbody></table>`;
+if($("liveBatterStats"))$("liveBatterStats").innerHTML=`<table class="live-stats-table live-batter-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${[{b:striker,active:true},{b:nonStriker,active:false}].map(x=>`<tr class="${x.active?"active-batter":""}"><td>${esc(x.b.name||"—")}${x.active?'<sup class="active-batter-mark">✳</sup>':""}${x.b.out?`<div class="live-dismissal">${esc(x.b.dismissalDetail||x.b.dismissal||"Out")}</div>`:""}</td><td>${Number(x.b.runs)||0}</td><td>${Number(x.b.balls)||0}</td><td>${Number(x.b.fours)||0}</td><td>${Number(x.b.sixes)||0}</td><td>${x.b.balls?((Number(x.b.runs)||0)/Number(x.b.balls)*100).toFixed(2):"0.00"}</td></tr>`).join("")}</tbody></table>`;
 const bo=Math.floor((currentBowl.legal||0)/6)+'.'+((currentBowl.legal||0)%6), oversBowled=(currentBowl.legal||0)/6, economy=oversBowled>0?((currentBowl.runs||0)/oversBowled).toFixed(2):"0.00";
 if($("liveBowlerStats"))$("liveBowlerStats").innerHTML=`<table class="live-stats-table live-bowler-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>ECO</th><th>M</th></tr></thead><tbody><tr><td>${esc(currentBowl.name||c.bowler||"—")}</td><td>${bo}</td><td>${Number(currentBowl.runs)||0}</td><td>${Number(currentBowl.wickets)||0}</td><td>${economy}</td><td>${bowlerMaidenCount(currentBowl.name||c.bowler||"")}</td></tr></tbody></table><div class="tiny">Wd ${currentBowl.wides||0} · Nb ${currentBowl.noBalls||0}</div>`;
 
@@ -1836,12 +1775,13 @@ $("customOvers").addEventListener("change",()=>{
   syncPowerplayOptions(n,"");
  }else syncPowerplayOptions(0);
 });
-syncPowerplayOptions(selectedOvers());
+// Initialise Powerplay options on first page load, using the default duration.
+syncPowerplayOptions(selectedOvers(),String(defaultPowerplayOvers(selectedOvers())));
 let jclUseOverlayForMatch=true;let jclSelectedOverlayTheme="classic";
 $("startBtn").onclick=()=>{
  const oversLimit=selectedOvers();
  if(!oversLimit){alert("Please select an overs option or enter a valid number in Choose manually.");$("customOvers").classList.remove("hidden");$("customOvers").focus();return;}
-
+ if(!$("powerplayOvers").value){alert("Please select the powerplay overs.");$("powerplayOvers").focus();return;}
  const a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2";
  $("tossWinner").innerHTML=`<option value="0">${esc(a)}</option><option value="1">${esc(b)}</option>`;
  jclUseOverlayForMatch=true;jclSelectedOverlayTheme="classic";$("overlayThemeSelect").value="classic";
@@ -1881,60 +1821,17 @@ $("cancelOverlayChoice").onclick=()=>{jclUseOverlayForMatch=false;$("overlayChoi
 $("confirmOverlayTheme").onclick=()=>{jclUseOverlayForMatch=true;jclSelectedOverlayTheme=$("overlayThemeSelect").value==="white-silver"?"white-silver":"classic";$("overlayThemeBackdrop").classList.add("hidden");$("tossBackdrop").classList.remove("hidden");};
 $("cancelOverlayTheme").onclick=()=>{$("overlayThemeBackdrop").classList.add("hidden");jclUseOverlayForMatch=false;$("tossBackdrop").classList.remove("hidden");};
 $("confirmTossBtn").onclick=confirmTossAndStart;
-$("confirmOpeningPlayers").onclick=async()=>{
+$("confirmOpeningPlayers").onclick=()=>{
  const a=$("openingStriker").value.trim(),b=$("openingNonStriker").value.trim(),bow=$("openingBowler").value.trim();
- if(!a||!b||!bow){alert("Please enter striker, non-striker, and opening bowler names.");return;}
- if(a.toLowerCase()===b.toLowerCase()){alert("Please enter two different batter names.");return;}
- const confirmBtn=$("confirmOpeningPlayers");
- if(confirmBtn.dataset.starting==="1")return;
- confirmBtn.dataset.starting="1";confirmBtn.disabled=true;const oldLabel=confirmBtn.textContent;confirmBtn.textContent="Starting scoring…";
- try{
-  // Commit the opening lineup locally first so scoring starts immediately and never waits on Firebase.
-  const c=state.current||(state.current={});
-  if(!Array.isArray(c.batters))c.batters=[];
-  while(c.batters.length<2)c.batters.push({name:"",runs:0,balls:0,fours:0,sixes:0,out:false});
-  c.striker=0;c.nonStriker=1;
-  c.batters[0]={...c.batters[0],name:a};c.batters[1]={...c.batters[1],name:b};
-  c.bowler=bow;
-  if(!c.bowlers||typeof c.bowlers!=="object")c.bowlers={};
-  if(!c.bowlers[bow])c.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
-  else c.bowlers[bow]={...c.bowlers[bow],name:bow};
-  c.pendingBatter=false;c.pendingBatterOutIndex=null;
-  pendingBowlerSelection=false;
-  document.body.classList.add("match-live");$("openingPlayersBackdrop").classList.add("hidden");
-  record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);
-  render();
-  // Publish the exact opening-player state after the scoring UI is already active.
-  // A Firebase failure must not block local scoring; render() will retry on later updates.
-  try{
-   if(window.__JCL_publishFirebase)await window.__JCL_publishFirebase(jclMatchId);
-   if(window.__JCL_verifyPublicMatch)await window.__JCL_verifyPublicMatch(jclMatchId);
-  }catch(syncError){
-   console.error("Opening-player Firebase sync failed",syncError);
-   record("Live overlay sync pending. Scoring can continue; check Google sign-in and Firestore permissions.");
-  }
- }catch(e){
-  console.error("Could not start first-innings scoring",e);
-  alert("Could not start scoring: "+(e?.message||String(e)));
- }finally{
-  confirmBtn.disabled=false;confirmBtn.dataset.starting="0";confirmBtn.textContent=oldLabel;
- }
+ if(!a||!b||!bow){alert("Please enter striker, non-striker, and opening bowler names.");return}
+ state.current.batters[0].name=a;state.current.batters[1].name=b;state.current.bowler=bow;pendingBowlerSelection=false;
+ state.current.bowlers[bow]={name:bow,legal:0,runs:0,wickets:0,wides:0,noBalls:0};
+ document.body.classList.add("match-live");$("openingPlayersBackdrop").classList.add("hidden");
+ record(`${state.toss}. ${state.teams[state.current.batting]} will bat first.`);render();
 };
 $("copyOverlayLinkBtn").onclick=async()=>{
- const btn=$("copyOverlayLinkBtn");
- try{
-  btn.disabled=true;btn.textContent="Preparing live link…";
-  if(!jclMatchId||!jclOverlayUrl)throw new Error("Match link is missing. Please start the match again.");
-  // The Firebase module verifies that the public match document exists before copying.
-  if(!window.__JCL_verifyPublicMatch)throw new Error("Live connection is still starting. Please wait a moment and try again.");
-  await window.__JCL_verifyPublicMatch(jclMatchId);
-  await navigator.clipboard.writeText(jclOverlayUrl);btn.textContent="Copied!";
- }catch(e){
-  console.error("Overlay link publish/verify failed",e);alert(e.message||"Could not prepare the live overlay link.");
-  $("overlayLinkValue").value=jclOverlayUrl;$("overlayLinkValue").focus();$("overlayLinkValue").select();
-  try{document.execCommand("copy");}catch(_){}
-  btn.textContent="Copy Overlay Link";
- }finally{btn.disabled=false;}
+ try{await navigator.clipboard.writeText(jclOverlayUrl);$("copyOverlayLinkBtn").textContent="Copied!";}
+ catch(e){$("overlayLinkValue").focus();$("overlayLinkValue").select();try{document.execCommand("copy");$("copyOverlayLinkBtn").textContent="Copied!";}catch(_){alert("Please copy the link manually.");}}
 };
 $("continueToPlayersBtn").onclick=()=>{$("overlayLinkBackdrop").classList.add("hidden");$("openingPlayersBackdrop").classList.remove("hidden");};
 $("cancelOpeningPlayers").onclick=()=>$("openingPlayersBackdrop").classList.add("hidden");
@@ -1947,16 +1844,29 @@ $("extraSetupBtn").onclick=()=>{const o=state.extraOptions||{noBall:true,wide:tr
 $("saveExtraOptions").onclick=()=>{state.extraOptions={noBall:$("optNoBall").checked,wide:$("optWide").checked,legBye:$("optLegBye").checked,bye:$("optBye").checked};localStorage.setItem("jclExtraOptions",JSON.stringify(state.extraOptions));$("extraSetupBackdrop").classList.add("hidden");render()};
 $("cancelExtraOptions").onclick=()=>$("extraSetupBackdrop").classList.add("hidden");
 
-// Duplicate legacy run-button handlers removed; the capture-phase JCL scoring master handler above owns scoring clicks.
-
-
-$("customRunBtn").onclick=()=>{const value=prompt("Enter Manual Score — how many runs would you like to add?","");if(value===null||String(value).trim()==="")return;const n=Number(value);if(!Number.isInteger(n)||n<0){alert("Please enter a valid whole number of runs.");return;}addBatRuns(n);};
+// JCL scoring reliability: delegated handler keeps run buttons responsive even after UI updates.
+const runButtonContainer=document.querySelector(".runs");
+if(runButtonContainer){
+ runButtonContainer.addEventListener("click",event=>{
+  const button=event.target.closest("[data-run]");
+  if(!button || !runButtonContainer.contains(button))return;
+  event.preventDefault();
+  if(button.disabled)return;
+  const value=Number(button.dataset.run);
+  if(!Number.isInteger(value)||value<0||value>6)return;
+  try{addBatRuns(value);}
+  catch(error){console.error("JCL scoring button error",error);record("Scoring error: "+(error?.message||"Please refresh and try again."));}
+ });
+}
+$("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
+$("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
+$("customRunBtn").onclick=()=>{const value=prompt("Enter runs scored off the bat (0–6):","5");if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<0||n>6){alert("Enter a whole number from 0 to 6.");return;}addBatRuns(n);};
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
 $("moreClose").onclick=()=>$("moreMenu").classList.add("hidden");
 $("moreEndMatch").onclick=()=>{$("moreMenu").classList.add("hidden");$("endFirstInningsBtn").textContent=state.inningsNo===1?"End First Innings / Start Second Innings":"End Current Match";$("endMatchBackdrop").classList.remove("hidden")};
 $("moreTarget").onclick=()=>{let v=prompt("Enter target runs (number):",manualTarget||state.manualTarget||"");if(v!==null&&v.trim()!==""&&Number(v)>0){manualTarget=Number(v);state.manualTarget=manualTarget;record("Target set to "+manualTarget);render()}};
 $("moreOverthrow").onclick=()=>{let v=prompt("Total runs completed on this delivery, including runs off the bat:", "1");if(v!==null&&Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=6){addBatRuns(Number(v));record("Overthrow / completed runs recorded: "+v)}};
-$("penaltyBtn").onclick=addPenalty;$("retireBtn").onclick=retireBatter;$("liveSwapBtn").onclick=swapEnds;$("changeEnds").onclick=swapEnds;$("endOver").onclick=endOver;$("nextInnings").onclick=nextInnings;
+$("wideBtn").onclick=()=>addWide(1);$("noBallBtn").onclick=()=>addNoBall(0);$("byeBtn").onclick=()=>addBye("byes");$("legByeBtn").onclick=()=>addBye("legByes");$("penaltyBtn").onclick=addPenalty;$("retireBtn").onclick=retireBatter;$("liveSwapBtn").onclick=swapEnds;$("changeEnds").onclick=swapEnds;$("endOver").onclick=endOver;$("nextInnings").onclick=nextInnings;
 $("undoBtn").onclick=()=>{if(!undoStack.length){record("Nothing to undo.");return}state=undoStack.pop();record("Last action undone.");render()};
 $("anytimePdfBtn").onclick=downloadScorecardPDF;
 if($("overlayMode"))$("overlayMode").onclick=()=>{
@@ -2056,7 +1966,7 @@ document.addEventListener("keydown", e => {
 function openWicketDialog(){
  const c=cur(),sel=$("outBatterSelect");
  sel.innerHTML=c.batters.map((b,i)=>!b.out?`<option value="${i}" ${i===c.striker?"selected":""}>${esc(b.name)}${i===c.striker?" (striker)":" (non-striker)"}</option>`:"").join("");
- $("nextBatterName").value="";
+ $("nextBatterName").value=$("newBatter").value.trim();
  $("fielderName").value="";
  $("runOutCompletedRuns").value="0";
  $("runOutRunsField").classList.toggle("hidden",$("dismissalType").value!=="Run out");
@@ -2073,8 +1983,8 @@ function confirmWicket(){
  const maxWickets=Math.max(1,(Number(state.playerCount)||11)-1);
  const needsNextBatter=(c.wickets+1)<maxWickets;
  const isSuggestion=/^Batter\s+\d+$/i.test(nextName);
- if(needsNextBatter&&(!nextName||isSuggestion)){
-  alert("Please enter the next batter's name here before confirming the wicket.");
+ if(needsNextBatter&&isSuggestion){
+  alert("Please enter the next batter's actual name, or leave it blank and add the batter later.");
   $("nextBatterName").focus();$("nextBatterName").select();return;
  }
  const completedRuns=type==="Run out"?Math.max(0,Math.min(6,Number($("runOutCompletedRuns").value)||0)):0;
@@ -2100,7 +2010,11 @@ function confirmWicket(){
   const nextIndex=c.batters.length-1;
   if(wasStriker)c.striker=nextIndex;else c.nonStriker=nextIndex;
   c.pendingBatter=false;c.pendingBatterOutIndex=null;
+  $("newBatter").value="";
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}. ${nextName} comes in.`);
+ }else if(needsNextBatter){
+  c.pendingBatter=true;c.pendingBatterOutIndex=outIndex;
+  record(`${outBatter.name} OUT. Waiting for next batter. Enter the name below and tap ADD BATTER.`);
  }else{
   c.pendingBatter=false;c.pendingBatterOutIndex=null;
   record(`${outBatter.name} out: ${type}${fielder?`, fielder ${fielder}`:""}.`);
@@ -2108,6 +2022,24 @@ function confirmWicket(){
  closeWicketDialog();render();
  if(c.legalBalls>0&&c.legalBalls%6===0)openBowlerDialog();
 }
+function addPendingBatter(){
+ const c=cur(),name=$("newBatter").value.trim();
+ if(!c.pendingBatter){record("No pending wicket. Record a wicket first.");return;}
+ if(!name){record("Enter the next batter name first.");$("newBatter").focus();return;}
+ const outIndex=Number(c.pendingBatterOutIndex);
+ const outBatter=c.batters[outIndex];
+ if(!outBatter||!outBatter.out){record("Could not identify the dismissed batter. Please check the scorecard.");return;}
+ pushUndo();
+ const next={name,runs:0,balls:0,fours:0,sixes:0,out:false};
+ c.batters.push(next);resetPartnershipStart(c);
+ const nextIndex=c.batters.length-1;
+ if(outIndex===c.striker)c.striker=nextIndex;else if(outIndex===c.nonStriker)c.nonStriker=nextIndex;else c.striker=nextIndex;
+ c.pendingBatter=false;c.pendingBatterOutIndex=null;
+ $("newBatter").value="";
+ record(`${name} is now batting.`);
+ render();
+}
+$("addPendingBatterBtn").onclick=addPendingBatter;
 function openBowlerDialog(){
  const c=cur();
  if(state.status==="completed"||state.status==="innings-complete"||c.legalBalls>=state.maxOvers*6||c.wickets>=Math.max(1,(Number(state.playerCount)||11)-1)){
@@ -2155,7 +2087,7 @@ $("confirmRetireBtn").onclick=confirmRetireBatter;
 $("cancelRetireBtn").onclick=()=>$("retireBackdrop").classList.add("hidden");
 $("retireNextBatterName").addEventListener("keydown",e=>{if(e.key==="Enter")confirmRetireBatter();});
 $("retireBackdrop").addEventListener("click",e=>{if(e.target.id==="retireBackdrop")e.target.classList.add("hidden")});
-
+$("wicketBtn").onclick=openWicketDialog;
 $("dismissalType").addEventListener("change",()=>{
  $("runOutRunsField").classList.toggle("hidden",$("dismissalType").value!=="Run out");
  if($("dismissalType").value!=="Run out")$("runOutCompletedRuns").value="0";
@@ -2304,7 +2236,7 @@ $("tabRunRate").onclick=()=>{window.__jclAnalysisMode="runrate";renderAnalysisCh
 $("matchMenuBackdrop").addEventListener("click",e=>{if(e.target.id==="matchMenuBackdrop")e.target.classList.add("hidden")});
 
 // Firebase publisher hook: the separate module script below connects this local scoring state.
-window.__JCL_getFirebasePayload=(matchIdOverride)=>{
+window.__JCL_getFirebasePayload=()=>{
  const c=state.current||{}, battingIndex=Number(c.batting)||0, batting=state.teams[battingIndex]||"Team A", bowling=state.teams[1-battingIndex]||"Team B";
  const legal=Number(c.legalBalls)||0, runs=Number(c.runs)||0, inn=state.inningsNo||1;
  const striker=(c.batters||[])[c.striker]||{}, non=(c.batters||[])[c.nonStriker]||{};
@@ -2316,10 +2248,10 @@ window.__JCL_getFirebasePayload=(matchIdOverride)=>{
  const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
  const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
  const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
- if(activePair.length===2&&activePair.every(b=>b&&String(b.name||"").trim())){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
+ if(activePair.length===2&&(Number(c.partnership)||0)>0){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
  const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
- const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(b=>b&&String(b.name||"").trim());if(pair.length===2){const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
- return {MatchCode:(matchIdOverride||jclMatchId),AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,DeliveryCount:(c.deliveryLog||[]).length,RecentDeliveries:(c.deliveryLog||[]).slice(-24).map((d,i)=>({...d,seq:(c.deliveryLog||[]).length- Math.min(24,(c.deliveryLog||[]).length)+i+1})),Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
+ const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;if(activeRuns>0||activeBalls>0){const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(Boolean);const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
+ return {MatchCode:jclMatchId,AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
 };
 window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
  if(!saved||typeof saved!=="object"||!saved.current||typeof saved.current!=="object")throw new Error("This match does not contain a restorable saved state. Open Match History and check whether the match has synced to Firebase.");
@@ -2333,21 +2265,20 @@ window.__JCL_restoreState=(saved,docId,savedUndoStack=[])=>{
  document.body.classList.remove("home-mode");document.body.classList.add("match-live"); render(); record("Match restored. Continue scoring.");
 };
 const __jclOriginalRender=render;
-render=function(){__jclOriginalRender();if(window.__JCL_publishFirebase)window.__JCL_publishFirebase().catch(e=>console.error("Background Firebase sync failed",e));};
+render=function(){__jclOriginalRender();if(window.__JCL_publishFirebase)window.__JCL_publishFirebase();};
 
 render();
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, limit, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDta_AAwNpU-9OAWtVgYGhB-GmGaZZFLsI",authDomain:"jcl-cricket-scorer.firebaseapp.com",projectId:"jcl-cricket-scorer",storageBucket:"jcl-cricket-scorer.firebasestorage.app",messagingSenderId:"112116011790",appId:"1:112116011790:web:d6d2a4ca7416dce53efd5f",measurementId:"G-DFJ3V8ZCV8"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),provider=new GoogleAuthProvider();
-let currentUser=null,lastJson="",publishInFlight=false,publishRequested=false,pendingMatchOverride=null,publishWaiters=[];
+let currentUser=null,lastJson="",busy=false,queued=false;
 const $=id=>document.getElementById(id);
 const waitAuth=new Promise(resolve=>onAuthStateChanged(auth,u=>{currentUser=u;window.__JCL_user=u;if(u){document.body.classList.add("home-mode");$("googleSignInArea").classList.add("hidden");$("homeActions").classList.remove("hidden");$("signedInLabel").textContent="Signed in: "+(u.displayName||u.email||"Google account");}else{document.body.classList.add("home-mode");$("googleSignInArea").classList.remove("hidden");$("homeActions").classList.add("hidden");}resolve(u);}));
-
 // Use popup sign-in on GitHub Pages to avoid redirect-storage issues on mobile browsers.
 $("googleSignInBtn").onclick=async()=>{
   const btn=$("googleSignInBtn");
@@ -2368,79 +2299,14 @@ $("googleSignInBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){alert(e.message)}};
-async function flushLatestFirebaseScore(){
- if(publishInFlight)return;
- publishInFlight=true;
- let failure=null;
- try{
-  while(publishRequested){
-   publishRequested=false;
-   const matchId=pendingMatchOverride;pendingMatchOverride=null;
-   const p=window.__JCL_getFirebasePayload?.(matchId);
-   if(!p||!p.MatchCode)continue;
-   if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
-   // Re-read the scorer state immediately before writing, so a slow earlier
-   // Firebase request cannot leave a stale score queued behind a newer ball.
-   const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
-   const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
-   const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
-   if(comparable===lastJson)continue;
-   // Publish the public live score independently. The overlay listens only to
-   // PublicMatches; a denied/slow private Matches write must never block it.
-   await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
-   // Keep private match history as a separate best-effort write. A failure here
-   // must not roll back or delay the public overlay update.
-   try{
-    await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
-   }catch(privateWriteError){
-    console.warn("Public overlay score was published, but private match history sync failed:",privateWriteError);
-   }
-   lastJson=comparable;
-  }
- }catch(e){failure=e;lastJson="";console.error("Immediate Firebase score sync failed",e);}
- finally{
-  publishInFlight=false;
-  if(publishRequested){void flushLatestFirebaseScore();return;}
-  const waiters=publishWaiters.splice(0);
-  for(const w of waiters){if(failure)w.reject(failure);else w.resolve(true);}
- }
-}
-window.__JCL_publishFirebase=async(matchIdOverride)=>{
- await waitAuth;
- if(!window.__JCL_getFirebasePayload?.(matchIdOverride))return false;
- if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
- pendingMatchOverride=matchIdOverride||pendingMatchOverride;
- publishRequested=true;
- const result=new Promise((resolve,reject)=>publishWaiters.push({resolve,reject}));
- if(!publishInFlight)void flushLatestFirebaseScore();
- return result;
-};
-// Safety sync: publish the latest in-memory score periodically as well as on render.
-// This covers scoring actions that update parts of the UI without triggering a full render.
-setInterval(()=>{
- if(!document.body.classList.contains("match-live")||!currentUser||!jclMatchId)return;
- if(typeof window.__JCL_getFirebasePayload!=="function")return;
- window.__JCL_publishFirebase().catch(e=>console.error("Periodic live-score sync failed",e));
-},1000);
-window.__JCL_verifyPublicMatch=async(matchId)=>{
- await waitAuth;
- if(!currentUser)throw new Error("Please sign in with Google first. Live overlay cannot receive scores until the scorer is signed in.");
- if(!matchId)throw new Error("Match link is missing. Please start the match again.");
- lastJson="";
- try{
-  const payload=window.__JCL_getFirebasePayload?.(matchId);
-  if(!payload||!payload.MatchCode)throw new Error("The scorer has not created a Firebase match record yet. Close this window, continue to the players screen, and try again.");
-  if(String(payload.MatchCode)!==String(matchId))throw new Error(`Match ID mismatch. Overlay URL: ${matchId}; scorer data: ${payload.MatchCode}. Start a fresh match and copy its new overlay link.`);
-  const published=await window.__JCL_publishFirebase(matchId);
-  if(published!==true)throw new Error("Firebase publish did not run because the scorer returned no match data. Please start a fresh match and try again.");
-  const snap=await getDoc(doc(db,"PublicMatches",payload.MatchCode));
-  if(snap.exists())return true;
-  throw new Error(`Firebase write finished, but PublicMatches/${payload.MatchCode} could not be read back. Check Firestore Rules and the signed-in account.`);
- }catch(e){
-  console.error("Firebase overlay publish/verify error",e);
-  const code=e?.code?` (${e.code})`:"";
-  throw new Error(`Could not publish the live match to Firebase${code}: ${e?.message||String(e)}`);
- }
+window.__JCL_publishFirebase=async()=>{
+ await waitAuth;const p=window.__JCL_getFirebasePayload?.();if(!p||!p.MatchCode||!currentUser)return;
+ const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
+ const publicPayload={MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
+ const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});if(comparable===lastJson||busy){if(busy)queued=true;return;}lastJson=comparable;busy=true;
+ try{await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});}
+ catch(e){lastJson="";console.error("Firebase score sync failed",e);const st=$("status");if(st)st.textContent="Firebase sync error: "+e.message;}
+ finally{busy=false;if(queued){queued=false;window.__JCL_publishFirebase();}}
 };
 window.__JCL_listMatches=async(mode)=>{
  await waitAuth;if(!currentUser)throw new Error("Please sign in with Google.");
@@ -2844,101 +2710,4 @@ body.match-live .live-stats-table tr.active-batter td:first-child .active-batter
  vertical-align:super!important;line-height:0!important;margin-left:2px!important;
 }
 </style>
-
-
-<script>
-/* JCL: single delegated scoring controller for every run and wicket button. */
-(function () {
-  if (window.__JCL_ONE_SCORING_CONTROLLER__) return;
-  window.__JCL_ONE_SCORING_CONTROLLER__ = true;
-
-  document.addEventListener("click", function (event) {
-    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    if (!target || !document.body.classList.contains("match-live")) return;
-
-    const runButton = target.closest('button[data-run]');
-    const wicketButton = target.closest("#wicketBtn");
-    const wideButton = target.closest("#wideBtn");
-    const noBallButton = target.closest("#noBallBtn");
-    const byeButton = target.closest("#byeBtn");
-    const legByeButton = target.closest("#legByeBtn");
-    const control = runButton || wicketButton || wideButton || noBallButton || byeButton || legByeButton;
-    if (!control || control.disabled) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
-    try {
-      if (runButton) {
-        const value = Number(runButton.getAttribute("data-run"));
-        if (Number.isInteger(value) && value >= 0 && value <= 6) addBatRuns(value);
-      } else if (wicketButton) {
-        if (state.status === "innings-complete" || state.status === "completed" ||
-            cur().legalBalls >= state.maxOvers * 6) {
-          if (state.inningsNo === 1) { finishCurrentInnings(); openSecondInningsSetup(); }
-          else finishCurrentInnings();
-        } else if (widePending) {
-          record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");
-        } else {
-          openWicketDialog();
-        }
-      } else if (wideButton) {
-        widePending = !widePending;
-        record(widePending ? "Wide selected. Now tap 0–6 for completed runs." : "Wide selection cancelled.");
-        wideButton.textContent = widePending ? "WIDE ✓" : "WIDE";
-        render();
-      } else if (noBallButton) {
-        addNoBall(0);
-      } else if (byeButton) {
-        addBye("byes");
-      } else if (legByeButton) {
-        addBye("legByes");
-      }
-    } catch (error) {
-      console.error("JCL scoring button error", error);
-      if (typeof record === "function") record("Scoring error: " + (error?.message || "Please try again."));
-    }
-  }, true);
-})();
-</script>
-
 </body></html>
-
-
-<!-- JCL Firebase bridge fallback: define the scoring-to-Firebase payload hook
-     after the main page scripts, so an earlier script error cannot leave it undefined. -->
-<script>
-(function(){
-  if (typeof window.__JCL_getFirebasePayload === "function") return;
-  try {
-    if (typeof state === "undefined" || typeof jclMatchId === "undefined") {
-      window.__JCL_bridgeError = "Scoring state is not initialized; reload the scorer page.";
-      return;
-    }
-    window.__JCL_getFirebasePayload=(matchIdOverride)=>{
- const c=state.current||{}, battingIndex=Number(c.batting)||0, batting=state.teams[battingIndex]||"Team A", bowling=state.teams[1-battingIndex]||"Team B";
- const legal=Number(c.legalBalls)||0, runs=Number(c.runs)||0, inn=state.inningsNo||1;
- const striker=(c.batters||[])[c.striker]||{}, non=(c.batters||[])[c.nonStriker]||{};
- const target=state.isSuperOver?(state.inningsNo%2===0&&state.innings.length?Number(state.innings[state.innings.length-1].runs)+1:null):(Number(state.manualTarget)>0?Number(state.manualTarget):(inn>1&&state.innings?.[0]?Number(state.innings[0].runs)+1:null));
- const bowlerStats=(c.bowlers||{})[c.bowler]||{};
- const currentOverNo=Math.max(1,Math.ceil(legal/6));
- const currentOverBalls=(c.deliveryLog||[]).filter(d=>Number(d.over)===currentOverNo).map(d=>({ball:d.ball,label:d.label,runs:d.runs}));
- const currentBatters=(c.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out,dismissal:b.dismissalDetail||b.dismissal||""}));
- const currentBowlers=Object.entries(c.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));
- const currentPartnerships=(c.partnerships||[]).map(p=>({...p}));
- const activePair=[c.batters?.[c.striker],c.batters?.[c.nonStriker]].filter(Boolean);
- if(activePair.length===2&&activePair.every(b=>b&&String(b.name||"").trim())){currentPartnerships.push({runs:Number(c.partnership)||0,balls:Number(c.partnershipBalls)||0,batters:activePair.map(b=>`${b.name||"Batter"}${b.out?"":"*"}`).join(" & "),active:true,batterScores:partnershipPlayerFigures(c)});}
- const liveScorecard={team:batting,runs,wickets:Number(c.wickets)||0,legalBalls:legal,batters:currentBatters,bowlers:currentBowlers,fallOfWickets:(c.fallOfWickets||[]).map(w=>({...w})),partnerships:currentPartnerships,extras:{...(c.extras||{})},inningsNo:inn};
- const inningsScorecards=state.status==="completed"?(state.innings||[]).map((innState,i)=>{const summary=innState.summary||{};const innBatters=(innState.batters||[]).map(b=>({name:b.name||"Batter",runs:Number(b.runs)||0,balls:Number(b.balls)||0,fours:Number(b.fours)||0,sixes:Number(b.sixes)||0,out:!!b.out}));const innBowlers=Object.entries(innState.bowlers||{}).map(([name,b])=>({name,runs:Number(b.runs)||0,wickets:Number(b.wickets)||0,legal:Number(b.legal)||0,wides:Number(b.wides)||0,noBalls:Number(b.noBalls)||0}));const fallOfWickets=(innState.fallOfWickets||[]).map(w=>({wicket:Number(w.wicket)||0,score:Number(w.score)||0,overs:w.overs||"",batter:w.batter||"Batter",dismissal:w.dismissal||"Wicket",fielder:w.fielder||""}));const partnerships=(innState.partnerships||[]).map(p=>({wicket:Number(p.wicket)||0,runs:Number(p.runs)||0,balls:Number(p.balls)||0,batters:p.batters||"Batting pair"}));const cleanInnBowlers=innBowlers;if(i===state.innings.length-1){const activeRuns=Number(innState.partnership)||0,activeBalls=Number(innState.partnershipBalls)||0;const pair=[innState.batters?.[innState.striker],innState.batters?.[innState.nonStriker]].filter(b=>b&&String(b.name||"").trim());if(pair.length===2){const activeNames=pair.map(b=>`${b.name||"Batter"}*`).join(" & ");partnerships.push({wicket:0,runs:activeRuns,balls:activeBalls,batters:activeNames||"Not-out batters",active:true});}}return {team:summary.team||state.teams[innState.batting]||`Team ${i+1}`,runs:Number(innState.runs)||0,wickets:Number(innState.wickets)||0,legalBalls:Number(innState.legalBalls)||0,batters:innBatters,bowlers:cleanInnBowlers,fallOfWickets,partnerships};}):[];
- return {MatchCode:(matchIdOverride||jclMatchId),AppMode:(localStorage.getItem("jclTournamentMode")==="1"?"tournament":(localStorage.getItem("jclMultipleMatchMode")==="1"?"multiple":"normal")),Title:state.matchName||"JCL Match",MatchCountry:state.matchCountry||"India",MatchState:state.matchState||"",MatchCity:state.matchCity||"",Status:state.status||"live",ResultText:state.status==="completed"?getMatchResult():"",InningsScorecards:inningsScorecards,CreatedAtMs:window.__JCL_createdAtMs||Date.now(),FullState:state,UndoStack:undoStack,TeamA:state.teams[0]||"Team A",TeamB:state.teams[1]||"Team B",Runs:runs,Wickets:Number(c.wickets)||0,LegalBalls:legal,BattingTeam:batting,BowlingTeam:bowling,Overs:`${Math.floor(legal/6)}.${legal%6}`,RunRate:legal?Number((runs/(legal/6)).toFixed(2)):0,Target:target,InningsNo:inn,Striker:c.pendingBatter&&c.pendingBatterOutIndex===c.striker?"WAITING FOR NEXT BATTER":(striker.name||""),PendingBatter:!!c.pendingBatter,StrikerRuns:Number(striker.runs)||0,StrikerBalls:Number(striker.balls)||0,StrikerFours:Number(striker.fours)||0,StrikerSixes:Number(striker.sixes)||0,NonStriker:c.pendingBatter&&c.pendingBatterOutIndex===c.nonStriker?"WAITING FOR NEXT BATTER":(non.name||""),PendingBatter:!!c.pendingBatter,NonStrikerRuns:Number(non.runs)||0,NonStrikerBalls:Number(non.balls)||0,NonStrikerFours:Number(non.fours)||0,NonStrikerSixes:Number(non.sixes)||0,Bowler:c.bowler||"",BowlerRuns:Number(bowlerStats.runs)||0,BowlerWickets:Number(bowlerStats.wickets)||0,BowlerLegal:Number(bowlerStats.legal)||0,BowlerWides:Number(bowlerStats.wides)||0,BowlerNoBalls:Number(bowlerStats.noBalls)||0,CurrentOverNo:currentOverNo,CurrentOverBalls:currentOverBalls,Toss:state.toss||"",MaxOvers:state.maxOvers||20,BowlerOverLimit:state.bowlerOverLimit||defaultBowlerLimit(state.maxOvers),PowerplayOvers:state.powerplayOvers||defaultPowerplayOvers(state.maxOvers),LiveScorecard:liveScorecard};
-};
-    window.__JCL_bridgeReady = true;
-  } catch (e) {
-    window.__JCL_bridgeError = e && e.message ? e.message : String(e);
-    console.error("JCL Firebase bridge fallback failed", e);
-  }
-})();
-</script>
-
-

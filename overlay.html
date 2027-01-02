@@ -273,6 +273,46 @@ body.theme-emerald .team.left,body.theme-emerald .team.batting-team{background:l
 body.theme-crimson .team.left,body.theme-crimson .team.batting-team{background:linear-gradient(135deg,#b52a4b,#70152d)!important}
 body.theme-purple .team.left,body.theme-purple .team.batting-team{background:linear-gradient(135deg,#8653c7,#49277a)!important}
 
+
+/* JCL overlay spacing correction: compact the centre score block and hide connection status text. */
+.state{display:none!important;visibility:hidden!important}
+.center{
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+  padding-left:8px!important;
+  padding-right:8px!important;
+  gap:3px!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+.teams{
+  transform:translateY(3px)!important;
+  min-height:0!important;
+  margin-top:1px!important;
+  margin-bottom:0!important;
+  gap:3px!important;
+}
+.team{
+  padding:3px 5px!important;
+  line-height:1.05!important;
+  font-size:clamp(7px,1.55vw,9px)!important;
+}
+.scoreline{
+  transform:translateY(-2px)!important;
+  margin:0!important;
+  gap:3px!important;
+  line-height:1!important;
+  align-items:center!important;
+}
+.score{
+  font-size:clamp(15px,3.8vw,25px)!important;
+  line-height:1!important;
+}
+.overs{
+  font-size:clamp(7px,1.45vw,9px)!important;
+  line-height:1!important;
+}
+
 </style>
 </head>
 <body>

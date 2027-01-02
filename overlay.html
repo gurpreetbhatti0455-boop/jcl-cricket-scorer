@@ -381,6 +381,8 @@ body{padding-top:0;padding-bottom:10mm}
 .boundary-banner.wicket .event-rate,.boundary-banner.milestone .event-rate{font-size:clamp(10px,1.8vw,22px)}
 @media(max-width:600px){.boundary-banner .event-cell{padding:2px 2px}.boundary-banner .event-cell small{font-size:clamp(5px,1.15vw,8px)}.boundary-banner.wicket .event-name{font-size:clamp(8px,2vw,13px)}}
 
+
+#preMatchBanner{display:none!important;visibility:hidden!important;}
 </style>
 </head>
 <body>
@@ -388,10 +390,12 @@ body{padding-top:0;padding-bottom:10mm}
  <div class="brandmark"><img class="brandicon-img" src="./jcl-logo-icon-new.png" alt="Cricket Scorer by JCL"><div><div class="brandname">CRICKET SCORER</div><div class="brandapp">BY JCL</div></div></div>
  <div class="venueclock"><div id="venue">INDIA · PUNJAB</div><div id="localDateTime">10 OCT 2026 · 3:30 PM</div></div>
 </div>
-<div class="pre-match-title"></div>
+<div class="pre-match-banner" id="preMatchBanner" aria-live="polite" hidden>
+ <div class="pre-match-kicker">CRICKET SCORER BY JCL</div>
+ <div class="pre-match-title">COMING SOON</div>
  <div class="pre-match-teams"><span id="preMatchTeamA">TEAM A</span><b>VS</b><span id="preMatchTeamB">TEAM B</span></div>
  <div class="pre-match-toss" id="preMatchToss">TOSS DETAILS</div>
- <div class="pre-match-note" id="preMatchOvers">MATCH STARTING SHORTLY</div>
+ <div class="pre-match-note" id="preMatchOvers"></div>
 </div>
 <div class="jcl-event-ticker" id="jclEventTicker" aria-label="Recent scoring events">
  <div class="ticker-balls" id="jclTickerBalls"></div>
@@ -592,10 +596,35 @@ function render(d){
  }
 
  const batting=safe(d.BattingTeam,d.TeamA||"Batting"),bowling=safe(d.BowlingTeam,d.TeamB||"Bowling");
- const eventTicker=$("jclEventTicker");
- if(eventTicker){const showTicker=tickerEvents.length>0;eventTicker.hidden=!showTicker;eventTicker.style.display=showTicker?"flex":"none";}
- // The live scoreboard is visible from the first snapshot. No pre-match/Coming Soon gate.
- $("lowerScoreboard").style.display="";
+ const cleanPlayerName=value=>String(value??"").trim().replace(/\s+/g," ");
+ const isPlaceholderPlayer=value=>{
+  const name=cleanPlayerName(value).toLowerCase();
+  return !name||/^(batter|player|bowler|select|waiting)(\s+\d+)?$/.test(name)||["—","-","n/a","na"].includes(name);
+ };
+ const scorecard=d.LiveScorecard&&typeof d.LiveScorecard==="object"?d.LiveScorecard:{};
+ const scoreBatters=Array.isArray(scorecard.batters)?scorecard.batters:[];
+ const openingStrikerForReady=cleanPlayerName(d.Striker)||cleanPlayerName(scoreBatters.find(b=>!b.out)?.name);
+ const openingNonStrikerForReady=cleanPlayerName(d.NonStriker)||cleanPlayerName(scoreBatters.filter(b=>!b.out&&cleanPlayerName(b.name)!==openingStrikerForReady)[0]?.name);
+ const openingBowlerForReady=cleanPlayerName(d.Bowler)||cleanPlayerName(scorecard.currentBowler)||cleanPlayerName(scorecard.bowler);
+ const openingPlayersReady=!isPlaceholderPlayer(openingStrikerForReady)&&!isPlaceholderPlayer(openingNonStrikerForReady)&&!isPlaceholderPlayer(openingBowlerForReady);
+ const preMatchBanner=$("preMatchBanner"),liveLower=$("lowerScoreboard"),eventTicker=$("jclEventTicker");
+ const eventHistory=$("eventHistoryStrip");
+ if(preMatchBanner&&liveLower){
+  const matchFinished=["completed","innings-complete"].includes(String(d.Status||"").toLowerCase());
+  const showPreMatch=!openingPlayersReady&&!matchFinished;
+  preMatchBanner.hidden=!showPreMatch;
+  preMatchBanner.style.display=showPreMatch?"flex":"none";
+  liveLower.style.display=showPreMatch?"none":"";
+  if(eventTicker){const showTicker=!showPreMatch&&tickerEvents.length>0;eventTicker.hidden=!showTicker;eventTicker.style.display=showTicker?"flex":"none";}
+  if(eventHistory){eventHistory.hidden=showPreMatch;eventHistory.style.display=showPreMatch?"none":"";}
+  if(showPreMatch){
+   $("preMatchTeamA").textContent=String(d.TeamA||"TEAM A").toUpperCase();
+   $("preMatchTeamB").textContent=String(d.TeamB||"TEAM B").toUpperCase();
+   const toss=String(d.Toss||"").trim();
+   $("preMatchToss").textContent=toss?toss.toUpperCase():"TOSS COMPLETED";
+   $("preMatchOvers").textContent=`${Number(d.MaxOvers)||20} OVERS MATCH`;
+  }
+ }
  // Broadcast layout: active batting team is always blue on the left; bowling team is red on the right.
  $("leftTeam").innerHTML=`${safe(batting,"BATTING").toUpperCase()} <span class="team-role">BATTING</span>`;$("rightTeam").innerHTML=`${safe(bowling,"BOWLING").toUpperCase()} <span class="team-role">BOWLING</span>`;$("leftTeam").classList.add("batting-team");$("leftTeam").classList.remove("opposition-team");$("rightTeam").classList.add("opposition-team");$("rightTeam").classList.remove("batting-team");$("score").classList.add("batting-score");
  $("score").textContent=`${d.Runs??0}/${d.Wickets??0}`;$("overs").textContent=`${safe(d.Overs,"0.0")} OV`;
@@ -661,7 +690,7 @@ function render(d){
  else if(!$("bowler").classList.contains("bowler-announcement"))$("bowler").textContent=bowlerName;
  const legal=Number(d.BowlerLegal)||0;
  const bowlerOvers=`${Math.floor(legal/6)}.${legal%6}`;
- const bowlerRows=Array.isArray(scorecard.bowlers)?scorecard.bowlers:[];
+ const bowlerRows=Array.isArray(d.LiveScorecard?.bowlers)?d.LiveScorecard.bowlers:[];
  const currentBowlerRow=bowlerRows.find(b=>cleanPlayerName(b?.name).toLowerCase()===bowlerName.toLowerCase());
  const bowlerWickets=Number(currentBowlerRow?.wickets??d.BowlerWickets)||0;
  const bowlerRuns=Number(currentBowlerRow?.runs??d.BowlerRuns)||0;
@@ -695,9 +724,10 @@ function render(d){
 function updateClock(){const now=new Date();const date=now.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();const time=now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});$("localDateTime").textContent=`${date} · ${time}`;}
 updateClock();setInterval(updateClock,30000);
 function showWaitingPreMatch(message){
- const ticker=$("jclEventTicker");
+ const banner=$("preMatchBanner"),lower=$("lowerScoreboard"),ticker=$("jclEventTicker");
+ if(banner){banner.hidden=false;banner.style.display="flex";$("preMatchTeamA").textContent="TEAM A";$("preMatchTeamB").textContent="TEAM B";$("preMatchToss").textContent="MATCH STARTING SOON";$("preMatchOvers").textContent="WAITING FOR LIVE MATCH DATA";}
+ if(lower)lower.style.display="none";
  if(ticker){ticker.hidden=true;ticker.style.display="none";}
- $("lowerScoreboard").style.display="";
  $("state").textContent=message;
 }
 if(!matchId){showWaitingPreMatch("Open the complete overlay link copied from JCL Scorer.");}else{try{const app=initializeApp(firebaseConfig);const db=getFirestore(app);onSnapshot(doc(db,"PublicMatches",matchId),snap=>{if(!snap.exists()){showWaitingPreMatch("Waiting for the scorer to publish this match…");return;}render(snap.data());},err=>{showWaitingPreMatch(`Score connection error: ${err.code||err.message}`);console.error(err);});}catch(e){showWaitingPreMatch(`Connection error: ${e.code||e.message}`);console.error(e);}}

@@ -15,21 +15,21 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:transparent;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif}body{overflow:hidden}
 /* Compact lower third. The right-bottom corner is deliberately kept clear for the PRISM watermark. */
 .lower{position:fixed;left:3.5%;right:3.5%;bottom:2.2%;display:grid;grid-template-columns:minmax(175px,1.02fr) minmax(300px,1.62fr) minmax(170px,1fr);min-height:112px;max-height:24vh;background:linear-gradient(110deg,rgba(5,15,28,.97),rgba(13,30,49,.97));border:1px solid #ffffff35;border-top:3px solid var(--gold);border-radius:0;overflow:hidden;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 4px 18px #0008;text-shadow:0 1px 2px #0009}
-.batters,.center,.bowling{min-width:0;padding:9px 12px}.batters{background:linear-gradient(135deg,#13283d,#0c1b2b);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}.section-label{font-size:clamp(8px,1vw,11px);font-weight:900;letter-spacing:1.1px;color:var(--gold);text-transform:uppercase;margin-bottom:1px}.player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;min-width:0}.player-name{font-size:clamp(12px,1.55vw,18px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-name.active:before{content:'▶ ';color:var(--gold);font-size:.7em}.player-stat{text-align:right;white-space:nowrap;font-weight:900;font-size:clamp(12px,1.5vw,17px)}.player-sub{grid-column:1/-1;font-size:clamp(9px,1vw,11px);color:#f1d58a;margin-top:-4px;letter-spacing:.2px;font-weight:800}
+.batters,.center,.bowling{min-width:0;padding:9px 12px}.batters{background:linear-gradient(135deg,#13283d,#0c1b2b);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}.section-label{font-size:clamp(8px,1vw,11px);font-weight:900;letter-spacing:1.1px;color:var(--gold);text-transform:uppercase;margin-bottom:1px}.player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;min-width:0}.player-name{font-size:clamp(12px,1.55vw,18px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-name.active:before{content:none}.player-name.active:after{content:'*';color:inherit;font-size:1em;margin-left:1px}.player-stat{text-align:right;white-space:nowrap;font-weight:900;font-size:clamp(12px,1.5vw,17px)}.player-sub{grid-column:1/-1;font-size:clamp(9px,1vw,11px);color:#f1d58a;margin-top:-4px;letter-spacing:.2px;font-weight:800}
 .center{display:flex;flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(120deg,#152c43,#0d1b2c 70%);position:relative}.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.team{font-family:'Oswald',Inter,sans-serif;font-size:clamp(11px,1.45vw,17px);font-weight:900;letter-spacing:.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 12px;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);color:#fff!important;text-shadow:0 1px 2px #0006;border:1px solid #ffffff2b;box-shadow:inset 0 1px 0 #ffffff35,0 2px 6px #0004;text-transform:uppercase}.team.left{text-align:left;background:linear-gradient(135deg,#155da8,#0d3d75)}.team.right{text-align:right;background:linear-gradient(135deg,#ff525a,#bd1728)}.team.batting-team{background:linear-gradient(135deg,#237bc7,#124a87)!important;border-color:#6ab8ff}.team.opposition-team{background:linear-gradient(135deg,#ff525a,#bd1728)!important;border-color:#ff8a90}.team-role{display:inline-block;margin-left:5px;padding:2px 4px;border-radius:3px;background:#ffffff20;border:1px solid #ffffff55;font:900 clamp(7px,.75vw,9px) Inter,Arial,sans-serif;letter-spacing:.5px;vertical-align:middle}.score.batting-score{color:#4aa8ff;text-shadow:0 2px 0 #103d68,0 0 15px #2d7ec155}.vs{font-size:9px;font-weight:900;color:#fff;background:#0b1522;border:1px solid #ffffff38;padding:4px 6px;border-radius:4px;letter-spacing:.5px}.scoreline{display:flex;align-items:baseline;justify-content:center;gap:12px;white-space:nowrap}.score{font-family:'Oswald',Inter,sans-serif;font-size:clamp(34px,4.6vw,54px);font-weight:900;line-height:.9;letter-spacing:-.8px;color:#ff3947;text-shadow:0 2px 0 #640d17,0 0 15px #f52b4230}.overs{font-family:'Oswald',Inter,sans-serif;font-size:clamp(12px,1.5vw,18px);font-weight:900;color:#fff}.target{font-size:clamp(8px,1vw,11px);font-weight:800;color:#dbe7f5;white-space:nowrap}.target strong{color:var(--gold)}#chaseInfo{color:#fff;background:#ffffff0d;border-left:2px solid var(--gold);padding:3px 5px;border-radius:3px}#chaseInfo strong{color:var(--gold)}.center-bottom{display:flex;justify-content:space-between;gap:8px;font-size:clamp(8px,.9vw,10px);font-weight:800;color:var(--muted);white-space:nowrap}.center-bottom span{overflow:hidden;text-overflow:ellipsis}
 .bowling{background:linear-gradient(135deg,#0c1b2b,#172a40);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:5px}.bowler-name{font-size:clamp(13px,1.65vw,19px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bowler-figures{font-size:clamp(9px,1.05vw,12px);font-weight:900;line-height:1.35;white-space:normal}.bowler-figures span{color:var(--gold)}.ball-row{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:nowrap}.ball{display:grid;place-items:center;min-width:clamp(17px,2vw,24px);height:clamp(17px,2vw,24px);padding:0 3px;border-radius:50%;background:#e9eef5;color:#142236;font-size:clamp(8px,.95vw,11px);font-weight:1000}.ball.wicket{background:var(--red);color:#fff}.ball.boundary{background:var(--gold);color:#111}.ball.extra{background:#2d7ec1;color:#fff}.ball-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.over-label{font-size:clamp(8px,.9vw,10px);font-weight:900;color:var(--gold);text-transform:uppercase;white-space:nowrap;transform:translateY(5px)}.state{position:fixed;left:2%;bottom:0;font-size:9px;color:#fff;background:#0008;padding:2px 5px;border-radius:3px;max-width:60%;opacity:.75}
 .over-card{position:fixed;left:1%;right:1%;bottom:2.2%;z-index:24;padding:10px 14px;background:linear-gradient(115deg,rgba(5,15,28,.98),rgba(13,30,49,.98));border:2px solid #ffd166;clip-path:polygon(1.2% 0,100% 0,98.7% 100%,0 100%);box-shadow:0 8px 30px #000b;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}.over-card.show{opacity:1;visibility:visible}.over-card .oc-title{font-size:clamp(10px,1.2vw,14px);font-weight:900;letter-spacing:2px;color:#ffd166}.over-card .oc-score{font-family:'Oswald',Inter,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.05;color:#fff}.over-card .oc-meta{font-size:clamp(10px,1.1vw,13px);font-weight:800;color:#dbe7f5}.oc-table{width:100%;border-collapse:collapse;margin-top:5px;font-size:clamp(9px,1.1vw,13px);text-align:left}.oc-table th,.oc-table td{padding:4px 7px;border-bottom:1px solid #ffffff25}.oc-table th{color:#ffd166;font-size:.9em}.oc-table td:not(:first-child),.oc-table th:not(:first-child){text-align:center}.oc-table .oc-section td{background:#ffffff12;color:#ffd166;font-weight:900;letter-spacing:.7px}.oc-foot{margin-top:5px;font-size:clamp(9px,1vw,12px);color:#dbe7f5;font-weight:800}@media(max-width:700px){.over-card{left:1%;right:1%;bottom:2%;padding:6px 5px}.oc-table th,.oc-table td{padding:3px 2px;font-size:8px}}@media(max-width:460px){.over-card{left:.5%;right:.5%;bottom:2%;padding:4px 3px}.oc-table th,.oc-table td{padding:2px 1px;font-size:6.5px}}
 
 /* Full scorecard shown at innings checkpoints and powerplay completion. */
-.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#f7f8fa;color:#17232d;border:3px solid #00ad84;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
+.over-card{position:fixed;inset:2.2%;z-index:40;display:flex;flex-direction:column;gap:clamp(5px,.8vh,10px);padding:clamp(10px,1.4vw,22px);background:#f7f8fa;color:#17232d;border:3px solid #e84950;border-radius:12px;box-shadow:0 12px 50px #000b;opacity:0;visibility:hidden;pointer-events:none;overflow:auto;clip-path:none;text-align:left;transition:opacity .15s ease}
 .over-card.show{opacity:1;visibility:visible;pointer-events:auto}
-.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#00ad84;color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(105deg,#e84950,#2d7ec1);color:#fff;padding:clamp(8px,1vw,14px);border-radius:7px}
 .oc-brand{font-size:clamp(12px,1.5vw,21px);font-weight:900;letter-spacing:.4px}
 .oc-meta{font-size:clamp(10px,1.1vw,15px);font-weight:700;text-align:right}
 .oc-score{font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.05}
-.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#147d67;margin:0 2px}
+.oc-target{font-size:clamp(10px,1.15vw,15px);font-weight:800;color:#2d7ec1;margin:0 2px}
 .oc-section{background:#fff;border:1px solid #dce3e8;border-radius:6px;overflow:hidden}
-.oc-section h3{margin:0;padding:5px 9px;background:#e8f2ef;color:#1d3b3b;font-size:clamp(11px,1.15vw,16px);font-weight:900}
+.oc-section h3{margin:0;padding:5px 9px;background:#eaf1f8;color:#244c70;border-left:3px solid #e84950;font-size:clamp(11px,1.15vw,16px);font-weight:900}
 .oc-table{width:100%;border-collapse:collapse;font-size:clamp(9px,1vw,14px);text-align:left;margin:0}
 .oc-table th,.oc-table td{padding:clamp(3px,.45vh,6px) clamp(4px,.55vw,9px);border-bottom:1px solid #e0e5e8}
 .oc-table th{background:#f0f3f5;color:#273944;font-weight:900}
@@ -38,7 +38,7 @@
 .oc-table .oc-notout{color:#1682b4;font-weight:900}
 .oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.7vw,10px)}
 .oc-partnership{display:flex;justify-content:space-between;gap:5px;padding:4px 8px;border-bottom:1px solid #e0e5e8;font-size:clamp(8px,.9vw,12px)}
-.oc-partnership strong{color:#147d67;white-space:nowrap}
+.oc-partnership strong{color:#2d7ec1;white-space:nowrap}
 .oc-foot{font-size:clamp(8px,.85vw,12px);color:#586873;font-weight:700;padding:3px 5px}
 @media(max-width:700px){.over-card{inset:1%;padding:7px;gap:5px}.oc-grid{grid-template-columns:1fr}.oc-table th,.oc-table td{padding:3px 4px;font-size:10px}.oc-brand{font-size:13px}.oc-meta{font-size:10px}}
 
@@ -56,7 +56,7 @@
 /* Batter milestone celebration: 50, 100, 150 and 200 runs. */
 .boundary-banner.milestone{left:1%;right:1%;height:clamp(112px,24vh,190px);border-color:#ffd166;background:linear-gradient(105deg,rgba(8,28,46,.98),rgba(29,76,111,.96));}
 .boundary-banner.milestone .boundary-word{font-size:clamp(48px,10vw,125px);color:#ffd166;text-shadow:0 3px 0 #805000,0 0 24px #ffd166aa;}
-.boundary-banner.milestone .boundary-sub{font-size:clamp(12px,2.2vw,26px);}
+.boundary-banner.milestone .boundary-sub{font-size:clamp(12px,2.2vw,26px);}\n.boundary-banner .event-detail{display:none;font-size:clamp(10px,1.45vw,18px);font-weight:900;line-height:1.35;color:#fff;letter-spacing:.2px;padding:0 10px}\n.boundary-banner.milestone .event-detail,.boundary-banner.wicket .event-detail{display:block}\n@media(max-width:700px){.boundary-banner .event-detail{font-size:clamp(9px,2vw,14px)}}
 @media(max-width:700px){.boundary-banner.milestone{left:1%;right:1%;height:clamp(86px,24vh,155px)}}
 @media(max-width:460px){.boundary-banner.milestone{left:.5%;right:.5%;height:clamp(75px,23vh,125px)}}
 /* Broadcast-style angled panels, inspired by modern sports score tickers. */
@@ -299,7 +299,7 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
  <div class="live-result-strip" id="liveResultStrip" hidden></div>
 </div>
 <div class="match-finish" id="matchFinish" aria-live="polite"><div class="finish-title">🏆 MATCH RESULT 🏆</div><div class="finish-result" id="finishResult">Match completed</div><div id="finishScorecards"></div><div class="finish-caption">FINAL SCORECARD · CRICKET SCORER BY JCL</div></div>
-<div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span></div>
+<div class="boundary-banner" id="boundaryBanner" aria-hidden="true"><span class="boundary-word" id="boundaryWord">FOUR</span><span class="boundary-sub" id="boundarySub">BOUNDARY!</span><span class="event-detail" id="eventDetail"></span></div>
 <div class="over-card" id="overCard" aria-hidden="true"></div>
 <div class="state" id="state">Connecting to live score…</div>
 <script type="module">
@@ -311,18 +311,18 @@ const safe=(v,fallback="—")=>v===undefined||v===null||v===""?fallback:String(v
 const playerName=(v,fallback="—")=>safe(v,fallback).toLowerCase().replace(/\b[a-z]/g,m=>m.toUpperCase());
 function ballClass(label){const s=String(label||"").toUpperCase();if(s==="W"||s.includes("WICKET"))return"wicket";if(s==="4"||s==="6"||s.startsWith("4")||s.startsWith("6"))return"boundary";if(/WD|NB|B|LB|PEN/.test(s))return"extra";return""}
 let previousSnapshot=null;let boundaryTimer=null;let overCardTimer=null;let finishDelayTimer=null;let completedMatchId=null;
-function showBoundaryBanner(kind, milestoneRuns=0, batterName=""){
+function showBoundaryBanner(kind, milestoneRuns=0, batterName="", batterStats=""){
  const el=$("boundaryBanner");el.classList.remove("four","six","wicket","milestone","show");void el.offsetWidth;
  el.classList.add(kind);
  if(kind==="milestone"){
   const label=milestoneRuns===50?"HALF CENTURY!":milestoneRuns===100?"CENTURY!":milestoneRuns===150?"150 RUNS!":"DOUBLE CENTURY!";
   $("boundaryWord").textContent=String(milestoneRuns);
-  $("boundarySub").textContent=`${label}${batterName?" · "+batterName:""}`;
+  $("boundarySub").textContent=`${label}${batterName?" · "+batterName:""}`;\n  $("eventDetail").textContent=batterStats;
  }else{
   $("boundaryWord").textContent=kind==="wicket"?"WICKET!":kind==="six"?"SIX!":"FOUR!";
-  $("boundarySub").textContent=kind==="wicket"?"WICKET FALLEN":kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";
+  $("boundarySub").textContent=kind==="wicket"?"WICKET FALLEN":kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";\n  $("eventDetail").textContent=batterStats;
  }
- const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},kind==="milestone"?3500:2100);
+ const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},(kind==="milestone"||kind==="wicket")?10000:2100);
 }
 function showOverCard(d){
  const el=$("overCard"),sc=d.LiveScorecard||{};
@@ -363,12 +363,25 @@ function detectEvents(d){
  const newPlayers=[{name:String(d.Striker||""),runs:Number(d.StrikerRuns)||0},{name:String(d.NonStriker||""),runs:Number(d.NonStrikerRuns)||0}];
  let milestoneHit=null;
  for(const op of oldPlayers){const np=newPlayers.find(x=>x.name&&x.name===op.name);if(!np)continue;const m=milestones.find(n=>op.runs<n&&np.runs>=n);if(m){milestoneHit={runs:m,name:np.name};break;}}
- if(milestoneHit){showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name);}
+ if(milestoneHit){
+  const batter=(d.LiveScorecard?.batters||[]).find(b=>String(b.name||"")===milestoneHit.name)||{};
+  const runs=Number(batter.runs)||milestoneHit.runs,balls=Number(batter.balls)||0;
+  const sr=balls?(runs/balls*100).toFixed(2):"0.00";
+  const stats=`${runs} RUNS · ${balls} BALLS · SR ${sr} · 4s ${Number(batter.fours)||0} · 6s ${Number(batter.sixes)||0}`;
+  showBoundaryBanner("milestone",milestoneHit.runs,milestoneHit.name,stats);
+}
  const oldLegal=Number(old.LegalBalls)||0;const newLegal=Number(d.LegalBalls)||0;
  const oldRuns=Number(old.Runs)||0;const newRuns=Number(d.Runs)||0;const oldWickets=Number(old.Wickets)||0;const newWickets=Number(d.Wickets)||0;
  const ballChanged=newBalls.length!==oldBalls.length||JSON.stringify(newBalls[newBalls.length-1]||null)!==JSON.stringify(oldBalls[oldBalls.length-1]||null);
  // Keep the full scorecard visible for its complete 10-second display window.
- if(newWickets>oldWickets){showBoundaryBanner("wicket");}
+ if(newWickets>oldWickets){
+  const dismissed=(d.LiveScorecard?.fallOfWickets||[]).slice(-1)[0];
+  const batter=(d.LiveScorecard?.batters||[]).find(b=>String(b.name||"")===String(dismissed?.batter||""))||{};
+  const runs=Number(batter.runs)||Number(dismissed?.runs)||0,balls=Number(batter.balls)||0;
+  const sr=balls?(runs/balls*100).toFixed(2):"0.00";
+  const stats=dismissed?.batter?`${dismissed.batter} · ${runs} RUNS · ${balls} BALLS · SR ${sr} · 4s ${Number(batter.fours)||0} · 6s ${Number(batter.sixes)||0}`:"WICKET";
+  showBoundaryBanner("wicket",0,dismissed?.batter||"",stats);
+}
  else if(ballChanged||newRuns>oldRuns){
    const latest=newBalls[newBalls.length-1]||{};const label=String(latest.label??latest.result??"").toUpperCase();
    if(label==="6"||label.startsWith("6 ")||label.includes("SIX")){showBoundaryBanner("six");}

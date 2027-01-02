@@ -813,6 +813,7 @@ function syncPowerplayOptions(overs,selected=""){
  const choice=Number(previous);
  select.value=choice>=1&&choice<=n?String(choice):"";
 }
+ syncPowerplayOptions(selectedOvers()||20,String(defaultPowerplayOvers(selectedOvers()||20)));
 function freshState(){let a=$("teamA").value.trim()||"Team 1",b=$("teamB").value.trim()||"Team 2",max=selectedOvers()||20;
 let bat1=$("strikerName").value.trim()||"Love",bat2=$("nonName").value.trim()||"Gurpreet",bow=$("bowlerName").value.trim()||"Aditya";
 const pc=$("playerCount")?.value==="manual"?Number($("manualPlayerCount").value)||11:Number($("playerCount")?.value)||11;
@@ -1052,9 +1053,9 @@ function buildPrintableScorecard(themeOverride){
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JCL Scorecard</title><style>
   @page{size:A4 portrait;margin:8mm}
   *{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:${pdfPalette.text};background:${pdfPalette.body}}
-  body{padding:8px;font-size:10px}.top{background:${pdfPalette.head};color:#fff;padding:10px 13px;display:grid;grid-template-columns:1.25fr 1fr .78fr;justify-content:space-between;align-items:center;gap:10px}
-  .brand{font-size:16px;font-weight:900;letter-spacing:.2px;line-height:1.2;display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap;min-width:0}.toss-line{font-size:10px;font-weight:700;letter-spacing:0;margin:0;line-height:1.35;text-align:center}.match{font-size:9px;text-align:right;line-height:1.5}
-  .result{padding:6px 9px;background:#f3f5f7;color:#e31d45;font-size:12px;font-weight:800;margin:6px 0}
+  body{padding:8px;font-size:10px}.top{background:${pdfPalette.head};color:#fff;padding:12px 15px;display:grid;grid-template-columns:1fr 1.25fr;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-size:19px;font-weight:900;letter-spacing:.2px;line-height:1.2;display:flex;flex-direction:row;align-items:center;white-space:normal;min-width:0}.toss-line{display:none}.match{font-size:9px;text-align:right;line-height:1.55}
+  .result{padding:5px 9px;background:#f7f8f9;color:#77818a;font-size:11px;font-weight:700;margin:5px 0;opacity:.78}
   .team-results{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.team-results div{background:#f6f7f8;padding:6px 8px;font-size:10px;font-weight:800;border-bottom:1px solid #dfe3e6}
   .innings-grid{display:block}.innings-card{border:1px solid #d9dfe3;margin:0 0 10px;min-width:0}
   .innings-head{background:${pdfPalette.head};color:#fff;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}.innings-head strong{font-size:15px}.innings-head small{font-size:9px;font-weight:500}
@@ -1118,7 +1119,7 @@ body.theme-grey-black .home-resume-btn{background:#303030!important;color:#fff!i
 body.theme-grey-black #signOutBtn:hover,
 body.theme-grey-black .home-resume-btn:hover{background:#454545!important}
 </style>
-</head><body><header class="top"><div class="brand"><span>CRICKET SCORER</span><span>BY JCL</span></div><div class="toss-line">TOSS: ${escHtml(state.toss||"Not recorded")}</div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${state.maxOvers} overs<br>${escHtml(state.matchCountry||"India")} ${escHtml(state.matchState||"")} ${escHtml(state.matchCity||"")}</div></header>
+</head><body><header class="top"><div class="brand">Cricket Scorer by JCL</div><div class="match"><b>${escHtml(state.matchName||"JCL Match")}</b><br>${state.maxOvers} overs · ${escHtml(state.matchCountry||"India")} · ${escHtml(state.matchState||"")} · ${escHtml(state.matchCity||"")}<br>Toss won by: ${escHtml(state.toss||"Not recorded")}</div></header>
   <div class="result">${escHtml(result)}</div><div class="team-results"><div>${escHtml(state.teams[0])} &nbsp; ${escHtml(teamScore(state.teams[0]))}</div><div>${escHtml(state.teams[1])} &nbsp; ${escHtml(teamScore(state.teams[1]))}</div></div>
   <div class="innings-grid">${sections}</div><div class="foot">Cricket Scorer by JCL · Official Match Scorecard</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<${"/"}script>
 <style>

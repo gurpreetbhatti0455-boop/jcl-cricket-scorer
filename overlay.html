@@ -356,7 +356,6 @@ function showOverCard(d){
  ${target?`<div class="oc-target">TARGET ${target} · NEED ${need} RUNS FROM ${ballsLeft} BALLS · REQUIRED RR ${ballsLeft?(need/(ballsLeft/6)).toFixed(2):"—"}</div>`:""}
  <div class="oc-section"><h3>Batting</h3><table class="oc-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${battingRows||'<tr><td colspan="6">No batting figures yet</td></tr>'}</tbody></table></div>
  <div class="oc-section"><h3>Bowling</h3><table class="oc-table"><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Eco</th></tr></thead><tbody>${bowlingRows||'<tr><td colspan="5">No bowling figures yet</td></tr>'}</tbody></table></div>
- <div class="oc-grid"><div class="oc-section"><h3>Partnerships</h3>${partnershipRows||'<div class="oc-foot">No partnerships yet</div>'}</div><div class="oc-section"><h3>Fall of Wickets</h3><table class="oc-table"><thead><tr><th>Wkt</th><th>Batter</th><th>Score</th><th>Over</th><th>How out</th></tr></thead><tbody>${fowRows||'<tr><td colspan="5">No wickets yet</td></tr>'}</tbody></table></div></div>
  <div class="oc-foot">POWERPLAY: ${powerplay?`${powerplay} OVERS`:"Not set"} · * NOT OUT · CRICKET SCORER BY JCL</div>`;
  el.classList.add("show");clearTimeout(overCardTimer);overCardTimer=setTimeout(()=>el.classList.remove("show"),10000);
 }

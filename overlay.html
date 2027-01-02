@@ -56,7 +56,10 @@
 /* Batter milestone celebration: 50, 100, 150 and 200 runs. */
 .boundary-banner.milestone{left:1%;right:1%;height:clamp(112px,24vh,190px);border-color:#ffd166;background:linear-gradient(105deg,rgba(8,28,46,.98),rgba(29,76,111,.96));}
 .boundary-banner.milestone .boundary-word{font-size:clamp(48px,10vw,125px);color:#ffd166;text-shadow:0 3px 0 #805000,0 0 24px #ffd166aa;}
-.boundary-banner.milestone .boundary-sub{font-size:clamp(12px,2.2vw,26px);}\n.boundary-banner .event-detail{display:none;font-size:clamp(10px,1.45vw,18px);font-weight:900;line-height:1.35;color:#fff;letter-spacing:.2px;padding:0 10px}\n.boundary-banner.milestone .event-detail,.boundary-banner.wicket .event-detail{display:block}\n@media(max-width:700px){.boundary-banner .event-detail{font-size:clamp(9px,2vw,14px)}}
+.boundary-banner.milestone .boundary-sub{font-size:clamp(12px,2.2vw,26px);}
+.boundary-banner .event-detail{display:none;font-size:clamp(10px,1.45vw,18px);font-weight:900;line-height:1.35;color:#fff;letter-spacing:.2px;padding:0 10px}
+.boundary-banner.milestone .event-detail,.boundary-banner.wicket .event-detail{display:block}
+@media(max-width:700px){.boundary-banner .event-detail{font-size:clamp(9px,2vw,14px)}}
 @media(max-width:700px){.boundary-banner.milestone{left:1%;right:1%;height:clamp(86px,24vh,155px)}}
 @media(max-width:460px){.boundary-banner.milestone{left:.5%;right:.5%;height:clamp(75px,23vh,125px)}}
 /* Broadcast-style angled panels, inspired by modern sports score tickers. */
@@ -317,10 +320,12 @@ function showBoundaryBanner(kind, milestoneRuns=0, batterName="", batterStats=""
  if(kind==="milestone"){
   const label=milestoneRuns===50?"HALF CENTURY!":milestoneRuns===100?"CENTURY!":milestoneRuns===150?"150 RUNS!":"DOUBLE CENTURY!";
   $("boundaryWord").textContent=String(milestoneRuns);
-  $("boundarySub").textContent=`${label}${batterName?" · "+batterName:""}`;\n  $("eventDetail").textContent=batterStats;
+  $("boundarySub").textContent=`${label}${batterName?" · "+batterName:""}`;
+  $("eventDetail").textContent=batterStats;
  }else{
   $("boundaryWord").textContent=kind==="wicket"?"WICKET!":kind==="six"?"SIX!":"FOUR!";
-  $("boundarySub").textContent=kind==="wicket"?"WICKET FALLEN":kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";\n  $("eventDetail").textContent=batterStats;
+  $("boundarySub").textContent=kind==="wicket"?"WICKET FALLEN":kind==="six"?"MAXIMUM · SIX RUNS":"BOUNDARY · FOUR RUNS";
+  $("eventDetail").textContent=batterStats;
  }
  const lower=$("lowerScoreboard");lower?.classList.add("event-covered");el.classList.add("show");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>{el.classList.remove("show");lower?.classList.remove("event-covered");},(kind==="milestone"||kind==="wicket")?10000:2100);
 }

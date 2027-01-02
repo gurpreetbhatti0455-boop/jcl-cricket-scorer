@@ -286,6 +286,24 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
 .event-history-strip .event-chip.wicket{background:#b51e2c;color:#fff;border-radius:4px;text-shadow:none}
 .event-history-strip .event-chip.four{background:#ffd17d}
 .event-history-strip .event-chip.six{background:#ff9d35}
+
+/* JCL bowler panel: name left, wickets/runs and overs.balls on the right. */
+.lower{min-height:calc(clamp(44px,8.55vh,65px) - 4px)!important;max-height:calc(14vh - 4px)!important}
+.bowling{gap:2px!important;padding:2px 5px!important;min-width:0!important}
+.bowling .ball-head{min-height:0!important;margin:0!important;line-height:1!important}
+.bowling .ball-head .section-label{font-size:clamp(6px,.72vw,9px)!important;line-height:1!important;margin:0!important}
+.bowling .over-label{display:none!important}
+.bowler-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:5px!important;min-width:0!important;width:100%!important}
+.bowler-name{min-width:0!important;font-size:clamp(7px,.9vw,12px)!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.bowler-figures{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;min-width:0!important;font-size:clamp(6px,.72vw,9px)!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important}
+.bowler-figures .bowler-wr{color:#fff!important}
+.bowler-figures .bowler-overs{color:var(--gold)!important}
+.this-over-line{margin-top:0!important;gap:4px!important;min-height:0!important;line-height:1!important}
+.this-over-label{font-size:clamp(6px,.7vw,9px)!important;line-height:1!important}
+.this-over-line .ball-row{gap:2px!important}
+.this-over-line .ball{min-width:clamp(9px,1.1vw,14px)!important;height:clamp(9px,1.1vw,14px)!important;font-size:clamp(5px,.6vw,8px)!important}
+@media(max-width:700px){.bowler-main{gap:3px!important}.bowler-name{font-size:clamp(6px,1.45vw,9px)!important}.bowler-figures{font-size:clamp(5px,1.1vw,7px)!important;gap:4px!important}.this-over-label{font-size:clamp(5px,1vw,7px)!important}}
+
 </style>
 </head>
 <body>
@@ -307,9 +325,8 @@ body.theme-purple .team.left,body.theme-purple .team.batting-team{background:lin
  </section>
  <section class="chase-panel"><div class="section-label" id="targetHeading">MATCH TARGET</div><div id="targetCycle" class="target-cycle">TARGET —</div><div id="chaseInfo" class="chase-copy">RUNS / BALLS REMAINING</div><div id="inningsMeta" class="innings-meta">INNINGS 1 · LIVE</div></section>
  <section class="bowling">
-  <div class="ball-head"><div class="section-label">Bowler</div><div class="over-label" id="overLabel">OVER 1</div></div>
-  <div class="bowler-name" id="bowler">Bowler</div>
-  <div class="bowler-figures" id="bowlerFigures">0 W · 0 R · 0.0 OV</div>
+  <div class="ball-head"><div class="section-label">Bowler</div></div>
+  <div class="bowler-main"><div class="bowler-name" id="bowler">Bowler</div><div class="bowler-figures" id="bowlerFigures"><span class="bowler-wr">0 W · 0 R</span><span class="bowler-overs">0.0 OV</span></div></div>
   <div class="this-over-line"><span class="this-over-label">THIS OVER:</span><div class="ball-row" id="ballRow"><span class="ball">—</span></div></div>
  </section>
  <div class="live-result-strip" id="liveResultStrip" hidden></div>
@@ -491,8 +508,7 @@ function render(d){
  else if(bowlerName!==window.__jclLastBowlerName){window.__jclLastBowlerName=bowlerName;const el=$("bowler");el.textContent=`${bowlerName} · BOWLING NOW`;el.classList.add("bowler-announcement");clearTimeout(window.__jclBowlerAnnounceTimer);window.__jclBowlerAnnounceTimer=setTimeout(()=>{if(window.__jclLastBowlerName===bowlerName){el.textContent=bowlerName;el.classList.remove("bowler-announcement");}},2600);}
  else if(!$("bowler").classList.contains("bowler-announcement"))$("bowler").textContent=bowlerName;
  const legal=Number(d.BowlerLegal)||0;const bo=`${Math.floor(legal/6)}.${legal%6}`;
- const econ=legal?((Number(d.BowlerRuns)||0)/(legal/6)).toFixed(2):"0.00";$("bowlerFigures").innerHTML=`<span>${d.BowlerWickets??0} W</span> · ${d.BowlerRuns??0} R · ${bo} OV <span class="bowler-extra">(ECO ${econ} · WD ${d.BowlerWides??0} · NB ${d.BowlerNoBalls??0})</span>`;
- $("overLabel").textContent=`OVER ${d.CurrentOverNo||Math.floor((Number(d.LegalBalls)||0)/6)+1}`;
+ const econ=legal?((Number(d.BowlerRuns)||0)/(legal/6)).toFixed(2):"0.00";$("bowlerFigures").innerHTML=`<span class="bowler-wr">${d.BowlerWickets??0} W · ${d.BowlerRuns??0} R</span><span class="bowler-overs">${bo} OV</span>`;
  let balls=Array.isArray(d.CurrentOverBalls)?d.CurrentOverBalls:[];if(!balls.length&&Array.isArray(d.RecentOverBalls))balls=d.RecentOverBalls.slice(-6);const row=$("ballRow");row.innerHTML="";
  if(!balls.length){row.innerHTML='<span class="ball">WAIT</span>';}else{balls.slice(-6).forEach(b=>{const el=document.createElement("span");el.className=`ball ${ballClass(b.label)}`;el.textContent=safe(b.label,"·");el.title=`Over ${b.over||d.CurrentOverNo||""}, ball ${b.ball||""}: ${b.runs||0} run(s)`;row.appendChild(el);});}
  const finish=$("matchFinish");

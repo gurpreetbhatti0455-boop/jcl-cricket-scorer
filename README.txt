@@ -1,17 +1,20 @@
-Cricket Scorer by JCL - Public Overlay Sync Fix
+Cricket Scorer by JCL — Immediate Public Overlay Sync Fix
 
 Replace these three files in your GitHub repository:
 - index.html
 - overlay.html
 - overlay-silver.html
 
-Main change:
-The live overlay's PublicMatches document is now written independently before the private Matches history document. A failure in the private history write can no longer cancel the public overlay update (the previous writeBatch made both writes atomic).
+Change:
+- Every scoring render requests a fresh PublicMatches write.
+- PublicMatches updates carry a unique SyncVersion and SyncUpdatedAtMs.
+- The public overlay write is completed before the private Matches history write.
+- A failure in private match history cannot block the public overlay update.
+- Overlay records the latest SyncVersion for diagnostic visibility.
 
-Validation performed:
-- ZIP integrity test
-- JavaScript syntax checks for all executable script blocks
+Validation:
+- HTML script blocks are extracted and JavaScript syntax-checked.
+- ZIP integrity is checked.
 
-Not verified here:
-- Live Firebase permissions / Firestore Rules
-- Live browser + PRISM overlay behavior
+Not verified:
+- Live Firebase permissions and real PRISM/browser behavior. Please test one 4, one 6, and one wicket after deployment.

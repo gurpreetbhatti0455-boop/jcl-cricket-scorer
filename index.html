@@ -2368,6 +2368,7 @@ $("googleSignInBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 $("signOutBtn").onclick=async()=>{try{await signOut(auth);showHome();}catch(e){alert(e.message)}};
+let syncWriteVersion=0;
 async function flushLatestFirebaseScore(){
  if(publishInFlight)return;
  publishInFlight=true;
@@ -2379,23 +2380,22 @@ async function flushLatestFirebaseScore(){
    const p=window.__JCL_getFirebasePayload?.(matchId);
    if(!p||!p.MatchCode)continue;
    if(!currentUser)throw new Error("Please sign in with Google before copying a live overlay link.");
-   // Re-read the scorer state immediately before writing, so a slow earlier
-   // Firebase request cannot leave a stale score queued behind a newer ball.
+   // Build the public payload from the newest in-memory scoring state.
+   // SyncVersion is deliberately unique for every publish so Firestore always
+   // emits a document update for each scoring action, including 4, 6 and W.
+   const version=Date.now()*1000+(++syncWriteVersion%1000);
    const privatePayload={...p,OwnerUid:currentUser.uid,OwnerEmail:currentUser.email||"",CreatedAtMs:window.__JCL_createdAtMs||Date.now(),UpdatedAt:serverTimestamp()};
-   const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
-   const comparable=JSON.stringify({...privatePayload,UpdatedAt:null});
-   if(comparable===lastJson)continue;
-   // Publish the public live score independently. The overlay listens only to
-   // PublicMatches; a denied/slow private Matches write must never block it.
+   const publicPayload={OwnerUid:currentUser.uid,MatchCode:p.MatchCode,SyncVersion:version,SyncUpdatedAtMs:Date.now(),AppMode:p.AppMode||"normal",Title:p.Title,MatchCountry:p.MatchCountry||"India",MatchState:p.MatchState||"",MatchCity:p.MatchCity||"",Status:p.Status,ResultText:p.ResultText||"",InningsScorecards:p.InningsScorecards||[],CreatedAtMs:privatePayload.CreatedAtMs,UpdatedAt:serverTimestamp(),TeamA:p.TeamA,TeamB:p.TeamB,Runs:p.Runs,Wickets:p.Wickets,LegalBalls:p.LegalBalls,BattingTeam:p.BattingTeam,BowlingTeam:p.BowlingTeam,Overs:p.Overs,RunRate:p.RunRate,Target:p.Target,InningsNo:p.InningsNo,Striker:p.Striker,StrikerRuns:p.StrikerRuns,StrikerBalls:p.StrikerBalls,StrikerFours:p.StrikerFours,StrikerSixes:p.StrikerSixes,NonStriker:p.NonStriker,NonStrikerRuns:p.NonStrikerRuns,NonStrikerBalls:p.NonStrikerBalls,NonStrikerFours:p.NonStrikerFours,NonStrikerSixes:p.NonStrikerSixes,Bowler:p.Bowler,BowlerRuns:p.BowlerRuns,BowlerWickets:p.BowlerWickets,BowlerLegal:p.BowlerLegal,BowlerWides:p.BowlerWides,BowlerNoBalls:p.BowlerNoBalls,CurrentOverNo:p.CurrentOverNo,CurrentOverBalls:p.CurrentOverBalls,DeliveryCount:p.DeliveryCount||0,RecentDeliveries:p.RecentDeliveries||[],Toss:p.Toss,MaxOvers:p.MaxOvers,BowlerOverLimit:p.BowlerOverLimit,PowerplayOvers:p.PowerplayOvers,LiveScorecard:p.LiveScorecard};
+   // Publish the overlay document first. Do not deduplicate by a cached JSON
+   // string: every scoring action must reach the public document immediately.
    await setDoc(doc(db,"PublicMatches",p.MatchCode),publicPayload,{merge:true});
-   // Keep private match history as a separate best-effort write. A failure here
-   // must not roll back or delay the public overlay update.
+   // Private history is independent and best-effort; it cannot block the overlay.
    try{
     await setDoc(doc(db,"Matches",p.MatchCode),privatePayload,{merge:true});
    }catch(privateWriteError){
     console.warn("Public overlay score was published, but private match history sync failed:",privateWriteError);
    }
-   lastJson=comparable;
+   lastJson="";
   }
  }catch(e){failure=e;lastJson="";console.error("Immediate Firebase score sync failed",e);}
  finally{

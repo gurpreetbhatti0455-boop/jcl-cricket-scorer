@@ -596,6 +596,7 @@ function updateResultBanner(d){
  }
 }
 function render(d){
+ window.__JCL_lastOverlaySyncVersion=d.SyncVersion||null;
  detectEvents(d);
  const ticker=$("jclTickerBalls");
  let tickerEvents=[];

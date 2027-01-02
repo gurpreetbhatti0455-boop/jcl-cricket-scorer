@@ -1,10 +1,18 @@
-CRICKET SCORER BY JCL — REQUESTED UI FIXES
+CRICKET SCORER BY JCL — SOURCE RESTORE + REQUESTED FIXES
 
-Based on 626_Striker_Asterisk_Preview.zip.
-1. Hide the redundant ADD BATTER button on the live scoring screen; the wicket flow's next-batter option remains.
-2. Bowler dialog X and Choose later dismiss the dialog. Bowler selection remains pending; scoring will require a valid next bowler before the next over proceeds.
-3. Custom run entry uses an in-app dialog headed only "Enter runs scored off the bat", removing the browser prompt site/account title.
-4. Hide the actual bottom overlay event strip (#jclEventTicker / .jcl-event-ticker) in both overlays.
-5. Retain scoring calculations, active striker asterisk, and Powerplay initialisation. Firebase/auth/rules are unchanged.
+Source basis: the user's uploaded 02-Jan-2027 index.html, overlay.html and overlay-silver.html. This restores the complete uploaded index rather than the smaller previous 626 package.
 
-ZIP integrity and JavaScript syntax checked. Live Firebase and PRISM behaviour still require real-device testing.
+Preserved from source:
+- Full Firebase queued publisher, PublicMatches-first write, periodic 1-second safety sync.
+- Google login, Match History list and remote restore/resume code.
+- Existing scoring and Powerplay code.
+
+Changes:
+- Bowler X, Choose later and backdrop tap dismiss the bowler dialog.
+- Custom score entry is an in-app dialog labelled "Enter runs scored off the bat".
+- Overlay bowler figures show only runs, wickets and overs.
+- Bottom event ticker strip is hidden on both overlay themes.
+
+Firestore Rules are not changed by this ZIP. History requires authenticated read access to Matches and owner create/update access. Public overlay requires authenticated owner writes to PublicMatches and public reads.
+
+ZIP integrity and inline JavaScript syntax checked. Live Firebase/PRISM integration is not verified here.

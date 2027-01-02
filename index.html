@@ -48,7 +48,7 @@ footer{text-align:center;padding:4px 12px 22px;color:var(--muted);font-size:10px
 .ball-chip{border:1px solid #cfd8cf;border-radius:9px;min-width:38px;padding:7px 9px;text-align:center;font-size:12px;font-weight:800;background:#fff;color:#222}
 .ball-chip.extra{background:#fff5dc;border-color:#e7ca78}.ball-chip.wicket{background:#ffe8e8;border-color:#e2a3a3}
 body.match-live main>.setup,body.match-live main>.overlay-wrap,body.match-live main>.rightcol,body.match-live main>#playerManager{display:none!important}
-body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #labNewBatter,body.match-live #currentBowler,body.match-live #newBatter,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
+body.match-live #controlHeading,body.match-live #labNextBowler,body.match-live #labNewBatter,body.match-live #currentBowler,body.match-live #newBatter,body.match-live #addPendingBatterBtn,body.match-live #changeEnds,body.match-live #endOver,body.match-live #nextInnings,body.match-live #matchRulesNote{display:none!important}
 body.match-live .scorecard{grid-column:1/-1}body.match-live main{max-width:760px}
 
 .delivery-head{align-items:center}
@@ -761,6 +761,14 @@ body.home-mode>header,body.home-mode>main,body.home-mode>footer{display:none!imp
   <label for="nextBowlerName">Next bowler / Add new bowler</label><input id="nextBowlerName" placeholder="Enter bowler name">
   <button id="confirmBowlerBtn" class="btn green run-popup-cancel">Start next over</button>
   <button id="cancelBowlerBtn" class="btn run-popup-cancel">Choose later</button>
+ </div>
+</div>
+<div id="customRunBackdrop" class="run-popup-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customRunTitle">
+ <div class="run-popup">
+  <h2 id="customRunTitle">Enter runs scored off the bat</h2>
+  <input id="customRunValue" type="number" min="0" max="6" step="1" inputmode="numeric" value="5" aria-label="Runs scored off the bat">
+  <button type="button" class="btn green run-popup-cancel" id="confirmCustomRunBtn">OK</button>
+  <button type="button" class="btn run-popup-cancel" id="cancelCustomRunBtn">Cancel</button>
  </div>
 </div>
 <div id="historyBackdrop" class="run-popup-backdrop hidden" role="dialog" aria-modal="true">
@@ -1860,7 +1868,11 @@ if(runButtonContainer){
 }
 $("wicketBtn").onclick=()=>{if(state.status==="innings-complete"||state.status==="completed"||cur().legalBalls>=state.maxOvers*6){if(state.inningsNo===1){finishCurrentInnings();openSecondInningsSetup()}else finishCurrentInnings();return}if(widePending){record("Complete the wide sequence by tapping 0–6, or tap WIDE again to cancel.");return}openWicketDialog()};
 $("wideBtn").onclick=()=>{widePending=!widePending;record(widePending?"Wide selected. Now tap 0 if no runs were completed, or tap 1–6 for completed runs.":"Wide selection cancelled.");$("wideBtn").textContent=widePending?"WIDE ✓":"WIDE";$("wideHelp").style.borderColor=widePending?"#b8860b":"#354d69";render()};
-$("customRunBtn").onclick=()=>{const value=prompt("Enter runs scored off the bat (0–6):","5");if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<0||n>6){alert("Enter a whole number from 0 to 6.");return;}addBatRuns(n);};
+$("customRunBtn").onclick=()=>{$("customRunValue").value="5";$("customRunBackdrop").classList.remove("hidden");$("customRunValue").focus();$("customRunValue").select();};
+function submitCustomRun(){const value=$("customRunValue").value.trim(),n=Number(value);if(value===""||!Number.isInteger(n)||n<0||n>6){record("Enter a whole number from 0 to 6.");$("customRunValue").focus();return;}$("customRunBackdrop").classList.add("hidden");addBatRuns(n);}
+$("confirmCustomRunBtn").onclick=submitCustomRun;
+$("cancelCustomRunBtn").onclick=()=>$("customRunBackdrop").classList.add("hidden");
+$("customRunValue").addEventListener("keydown",e=>{if(e.key==="Enter")submitCustomRun();if(e.key==="Escape")$("customRunBackdrop").classList.add("hidden");});
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("hidden");
 $("moreClose").onclick=()=>$("moreMenu").classList.add("hidden");
 $("moreEndMatch").onclick=()=>{$("moreMenu").classList.add("hidden");$("endFirstInningsBtn").textContent=state.inningsNo===1?"End First Innings / Start Second Innings":"End Current Match";$("endMatchBackdrop").classList.remove("hidden")};
@@ -2099,7 +2111,7 @@ $("dismissalType").addEventListener("change",()=>{
  $("fielderFields").style.display=needs?"block":"none";
 });
 $("confirmBowlerBtn").onclick=confirmBowler;
-$("cancelBowlerBtn").onclick=()=>record("Please select a different bowler or enter a new bowler name.");
+$("cancelBowlerBtn").onclick=closeBowlerDialog;
 $("currentOverTitle").onclick=showFullHistory;
 
 // Universal close control for every in-app dialog (including bowler, wicket, innings and PDF dialogs).
@@ -2111,7 +2123,7 @@ $("currentOverTitle").onclick=showFullHistory;
    x.addEventListener('click',()=>{
     const back=box.closest('.run-popup-backdrop');
     if(!back)return;
-    if(back.id==='bowlerBackdrop' && pendingBowlerSelection){record('Choose a bowler to continue scoring.');return;}
+    if(back.id==='bowlerBackdrop'){closeBowlerDialog();return;}
     back.classList.add('hidden');
    });
    box.appendChild(x);
@@ -2125,7 +2137,7 @@ $("currentOverTitle").onclick=showFullHistory;
 
 $("closeHistoryBtn").onclick=()=>$("historyBackdrop").classList.add("hidden");
 ["wicketBackdrop","historyBackdrop"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)e.target.classList.add("hidden")}));
-$("bowlerBackdrop").addEventListener("click",e=>{if(e.target.id==="bowlerBackdrop")record("Select a bowler before continuing.");});
+$("bowlerBackdrop").addEventListener("click",e=>{if(e.target.id==="bowlerBackdrop")closeBowlerDialog();});
 
 // Auto-open next-bowler selector immediately after the sixth legal delivery.
 const originalLegalDelivery=legalDelivery;
